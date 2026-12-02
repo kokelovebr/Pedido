@@ -4,7 +4,7 @@
 <meta name="description" content="Kokedamas feitas à mão no Rio de Janeiro para presentear quem você ama. Entregamos no Rio e Grande Rio. Your piece of Love & Nature.">
 <meta property="og:title" content="Kokelove · Your piece of Love & Nature.">
 <meta property="og:description" content="Kokedamas feitas à mão para presentear. Rio e Grande Rio.">
-<meta property="og:image" content="assets/fotos/tuia.jpg">
+<meta property="og:image" content="assets/banner-natal-1200.jpg">
 <link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/icone.png">
 <link rel="stylesheet" href="assets/base.css">
 <style>
@@ -18,6 +18,22 @@
 .top nav a:hover{background:#fff;color:var(--v)}
 .top .btn{padding:11px 18px;font-size:14px}
 @media (max-width:820px){.top nav{display:none}.top .btn{margin-left:auto}}
+/* capa (banners) */
+.capa{position:relative;background:#efe6d3;padding:0}
+.slides{position:relative;overflow:hidden}
+.slide{display:none}
+.slide.ativo{display:block;animation:entra .7s ease}
+@keyframes entra{from{opacity:.25}to{opacity:1}}
+.slide img{width:100%;height:auto;display:block}
+.pontos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.65);box-shadow:0 0 0 1px rgba(35,42,23,.25);cursor:pointer}
+.pontos button[aria-current="true"]{background:var(--v);width:22px;border-radius:99px}
+.capa-acoes{padding:22px 0 8px}
+.capa-acoes .w{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.capa-acoes p{font-size:15px;color:var(--s);line-height:1.5;max-width:60ch}
+.capa-acoes .hand{font-size:24px;color:var(--v);margin-right:6px}
+.capa-acoes .acoes{margin-top:0}
+@media (max-width:700px){.capa-acoes .w{flex-direction:column;align-items:stretch;text-align:center}.capa-acoes .acoes{justify-content:center}}
 /* hero */
 .hero{padding:56px 0 64px}
 .hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
@@ -114,16 +130,22 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 </div></header>
 
 <main>
-<section class="hero"><div class="w">
-  <div>
-    <div class="eyebrow">Kokedamas feitas à mão · Rio de Janeiro</div>
-    <h1>Um pedaço de natureza para presentear.</h1>
-    <p class="lead">Cada kokedama é modelada à mão, com musgo, terra e barbante, e chega pronta para presentear quem você ama. Entregamos no Rio e Grande Rio.</p>
-    <p class="en">Your piece of Love &amp; Nature.</p>
-    <div class="acoes"><a class="btn" href="pedido/">Fazer meu pedido</a><a class="btn claro" href="#kokedamas">Ver as kokedamas</a></div>
+<section class="capa" aria-label="Destaques">
+  <div class="slides" id="slides">
+    <!-- Para adicionar um banner: copie um <a class="slide"> e troque as imagens (computador 2400×1000 · celular 1080×1350). -->
+    <a class="slide ativo" href="pedido/" aria-label="Neste Natal, presenteie com natureza, afeto e significado. Encomendas de Natal abertas.">
+      <picture>
+        <!-- <source media="(max-width:700px)" srcset="assets/banner-natal-celular.jpg"> -->
+        <img src="assets/banner-natal.jpg" srcset="assets/banner-natal-1200.jpg 1200w, assets/banner-natal.jpg 1920w" sizes="100vw" width="1920" height="819" alt="Neste Natal, presenteie com natureza, afeto e significado. Encomendas de Natal abertas!">
+      </picture>
+    </a>
   </div>
-  <div class="foto"><img src="assets/fotos/tuia.jpg" alt="Kokedama de tuia sobre base de madeira" width="760" height="432"><div class="tag">feita à mão 🌿</div></div>
-</div></section>
+  <div class="pontos" id="pontos"></div>
+</section>
+<div class="capa-acoes"><div class="w">
+  <p><span class="hand">Your piece of Love &amp; Nature.</span> Kokedamas feitas à mão no Rio de Janeiro, entregues no Rio e Grande Rio.</p>
+  <div class="acoes"><a class="btn" href="pedido/">Fazer meu pedido</a><a class="btn claro" href="#kokedamas">Ver as kokedamas</a></div>
+</div></div>
 
 <section class="branco" id="sobre"><div class="w ess">
   <blockquote>A Kokelove não é sobre kokedamas.<small>It's not about kokedamas. It's about the meeting between nature and us.</small></blockquote>
@@ -220,5 +242,14 @@ function desenha(){G.innerHTML='';
 desenha();
 fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
  n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});desenha()}).catch(()=>{});
+
+/* banners da capa */
+(()=>{const S=[...document.querySelectorAll('#slides .slide')], P=document.getElementById('pontos'); if(S.length<2){P.remove();return}
+ let i=0,t; const vai=n=>{S[i].classList.remove('ativo');P.children[i].removeAttribute('aria-current');i=(n+S.length)%S.length;S[i].classList.add('ativo');P.children[i].setAttribute('aria-current','true')};
+ S.forEach((_,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Banner '+(n+1));b.onclick=()=>{vai(n);re()};P.appendChild(b)});
+ P.children[0].setAttribute('aria-current','true');
+ const re=()=>{clearInterval(t);t=setInterval(()=>vai(i+1),6000)};re();
+ let x0=null;const sl=document.getElementById('slides');sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});sl.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){vai(i+(dx<0?1:-1));re()}x0=null});
+})();
 </script>
 </body></html>
