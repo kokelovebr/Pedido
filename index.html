@@ -23,6 +23,7 @@
 .slides{position:relative;overflow:hidden}
 .slide{display:none}
 .slide.ativo{display:block;animation:entra .7s ease}
+@media (min-width:701px){.slide.so-cel{display:none!important}}
 @keyframes entra{from{opacity:.25}to{opacity:1}}
 .slide img{width:100%;height:auto;display:block}
 .pontos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
@@ -144,11 +145,15 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <section class="capa" aria-label="Destaques">
   <div class="slides" id="slides">
     <!-- Para adicionar um banner: copie um <a class="slide"> e troque as imagens (computador 2400×1000 · celular 1080×1350). -->
-    <a class="slide ativo" href="pedido/" aria-label="Encomendas de Natal abertas: amigo oculto de kokedamas. Presenteie com um encontro vivo com a natureza.">
+    <a class="slide ativo" href="pedido/" aria-label="Neste Natal, presenteie com natureza, afeto e significado. Encomendas de Natal abertas.">
       <picture>
-        <source media="(max-width:700px)" srcset="assets/banner-amigo-celular.jpg" width="1092" height="1440">
+        <source media="(max-width:700px)" srcset="assets/banner-natal-celular.jpg" width="1080" height="1350">
         <img src="assets/banner-natal.jpg" srcset="assets/banner-natal-1200.jpg 1200w, assets/banner-natal.jpg 1920w" sizes="100vw" width="1920" height="819" alt="Neste Natal, presenteie com natureza, afeto e significado. Encomendas de Natal abertas!">
       </picture>
+    </a>
+    <!-- slide só no celular (sem versão de computador ainda) -->
+    <a class="slide so-cel" href="pedido/" aria-label="Amigo oculto de kokedamas. Presenteie com um encontro vivo com a natureza.">
+      <img src="assets/banner-amigo-celular.jpg" width="1080" height="1350" alt="Amigo oculto de kokedamas. Presenteie com um encontro vivo com a natureza.">
     </a>
   </div>
   <div class="pontos" id="pontos"></div>
@@ -257,12 +262,16 @@ fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||
  n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});desenha()}).catch(()=>{});
 
 /* banners da capa */
-(()=>{const S=[...document.querySelectorAll('#slides .slide')], P=document.getElementById('pontos'); if(S.length<2){P.remove();return}
- let i=0,t; const vai=n=>{S[i].classList.remove('ativo');P.children[i].removeAttribute('aria-current');i=(n+S.length)%S.length;S[i].classList.add('ativo');P.children[i].setAttribute('aria-current','true')};
- S.forEach((_,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Banner '+(n+1));b.onclick=()=>{vai(n);re()};P.appendChild(b)});
- P.children[0].setAttribute('aria-current','true');
- const re=()=>{clearInterval(t);t=setInterval(()=>vai(i+1),6000)};re();
- let x0=null;const sl=document.getElementById('slides');sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});sl.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){vai(i+(dx<0?1:-1));re()}x0=null});
+(()=>{const todos=[...document.querySelectorAll('#slides .slide')], P=document.getElementById('pontos'), sl=document.getElementById('slides');
+ const mq=matchMedia('(max-width:700px)'); let S=[],i=0,t;
+ const marca=()=>{[...P.children].forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+ const vai=n=>{S[i].classList.remove('ativo');i=(n+S.length)%S.length;S[i].classList.add('ativo');marca()};
+ const re=()=>{clearInterval(t);if(S.length>1)t=setInterval(()=>vai(i+1),6000)};
+ function monta(){todos.forEach(s=>s.classList.remove('ativo'));S=todos.filter(s=>mq.matches||!s.classList.contains('so-cel'));i=0;S[0].classList.add('ativo');
+  P.innerHTML='';P.style.display=S.length>1?'':'none';
+  S.forEach((_,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Banner '+(n+1));b.onclick=()=>{vai(n);re()};P.appendChild(b)});marca();re()}
+ monta(); mq.addEventListener('change',monta);
+ let x0=null;sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});sl.addEventListener('touchend',e=>{if(x0==null||S.length<2)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){vai(i+(dx<0?1:-1));re()}x0=null});
 })();
 </script>
 </body></html>
