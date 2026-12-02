@@ -113,6 +113,9 @@ section{padding:64px 0}
 .faixa h2{font-family:Caveat;font-weight:700;font-size:clamp(36px,4.6vw,48px);line-height:1}
 .faixa p{font-size:15px;opacity:.85;margin-top:8px;max-width:44ch;line-height:1.55}
 .faixa .btn{background:var(--c);color:var(--v2)}
+.faixa .ig{display:flex;align-items:center;gap:22px}
+.faixa .ig svg{width:64px;height:64px;flex:none}
+@media (max-width:560px){.faixa .ig{gap:16px}.faixa .ig svg{width:48px;height:48px}}
 .faixa .btn:hover{background:#fff}
 /* rodapé */
 footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255,255,.6)}
@@ -205,7 +208,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 <section><div class="w">
   <div class="faixa">
-    <div><h2>Siga a Kokelove</h2><p>Novidades, bastidores da produção e ideias de presente. Acompanhe a gente no Instagram.</p></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg><div><h2>Siga a Kokelove</h2><p>Novidades, bastidores da produção e ideias de presente. Acompanhe a gente no Instagram.</p></div></div>
     <a class="btn" href="siga/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Seguir no Instagram</a>
   </div>
 </div></section>
