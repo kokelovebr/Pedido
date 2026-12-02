@@ -33,7 +33,13 @@
 .capa-acoes p{font-size:15px;color:var(--s);line-height:1.5;max-width:60ch}
 .capa-acoes .hand{font-size:24px;color:var(--v);margin-right:6px}
 .capa-acoes .acoes{margin-top:0}
-@media (max-width:700px){.capa-acoes .w{flex-direction:column;align-items:stretch;text-align:center}.capa-acoes .acoes{justify-content:center}}
+@media (max-width:700px){.capa-acoes .w{flex-direction:column;align-items:stretch;text-align:center}.capa-acoes .acoes{justify-content:center}
+ .capa-acoes{background:linear-gradient(180deg,#4A2A12 0%,#3A2210 100%);padding:22px 0 30px;margin-top:-1px}
+ .capa-acoes p{color:rgba(246,238,221,.82)}
+ .capa-acoes .hand{color:#F6EEDD;display:block;margin:0 0 4px;font-size:28px}
+ .capa-acoes .btn{background:#F6EEDD;color:var(--v2)}
+ .capa-acoes .btn.claro{background:transparent;color:#F6EEDD;box-shadow:inset 0 0 0 1.5px rgba(246,238,221,.6)}
+ .pontos{bottom:16px}}
 /* hero */
 .hero{padding:56px 0 64px}
 .hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
@@ -138,9 +144,9 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <section class="capa" aria-label="Destaques">
   <div class="slides" id="slides">
     <!-- Para adicionar um banner: copie um <a class="slide"> e troque as imagens (computador 2400×1000 · celular 1080×1350). -->
-    <a class="slide ativo" href="pedido/" aria-label="Neste Natal, presenteie com natureza, afeto e significado. Encomendas de Natal abertas.">
+    <a class="slide ativo" href="pedido/" aria-label="Encomendas de Natal abertas: amigo oculto de kokedamas. Presenteie com um encontro vivo com a natureza.">
       <picture>
-        <source media="(max-width:700px)" srcset="assets/banner-natal-celular.jpg" width="1080" height="1350">
+        <source media="(max-width:700px)" srcset="assets/banner-amigo-celular.jpg" width="1092" height="1440">
         <img src="assets/banner-natal.jpg" srcset="assets/banner-natal-1200.jpg 1200w, assets/banner-natal.jpg 1920w" sizes="100vw" width="1920" height="819" alt="Neste Natal, presenteie com natureza, afeto e significado. Encomendas de Natal abertas!">
       </picture>
     </a>
