@@ -42,6 +42,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);padding:12px 16px;z-index:20}
 .barra .in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .barra small{display:block;font-size:12px;color:var(--s)}.barra strong{font-size:18px;color:var(--v)}
+.tabela-link{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 16px;margin-bottom:14px;text-decoration:none;color:inherit;box-shadow:0 1px 0 var(--l)}
+.tabela-link .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:var(--v)}
+.tabela-link b{display:block;color:var(--v);font-size:14px}
+.tabela-link small{display:block;color:var(--s);font-size:12.5px;margin-top:2px}
+.tabela-link .seta{margin-left:auto;flex:none;color:var(--v)}
 /* conta */
 .conta{background:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
 .conta .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:var(--v)}
@@ -75,7 +80,13 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   <header><div class="selo"><img src="../assets/logo.png" alt="kokelove" width="193" height="46"><h1>Faça seu pedido</h1>
   <p>Cada kokedama é feita à mão.<br>Entregamos no Rio e Grande Rio.</p></div></header>
 
-  <div class="sec">Escolha sua kokedama</div><div id="lista"></div>
+  <div class="sec">Escolha sua kokedama</div>
+  <a class="tabela-link" href="../assets/tabela-kokedamas.jpg" target="_blank" rel="noopener">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg></span>
+    <span><b>Tabela de preços e cuidados</b><small>Água, luz, flor e cuidado de cada kokedama</small></span>
+    <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+  </a>
+  <div id="lista"></div>
   <div class="campos"><label for="outra">Outra planta (sob consulta)</label><input id="outra" placeholder="Ex.: 2 jiboias (valor combinado com você)"></div>
 
   <div class="sec">Seus dados</div>
