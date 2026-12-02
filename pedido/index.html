@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokelove · Faça seu pedido</title>
+<meta name="description" content="Faça seu pedido de kokedama Kokelove. Feitas à mão, entregues no Rio e Grande Rio.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 130px}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:14px 0 0;font-size:13px;font-weight:600}
+.topo a{color:var(--v);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+header{text-align:center;padding:18px 0 18px}
+header img{height:46px;margin:0 auto}
+.selo{display:inline-block;background:var(--c);padding:16px 22px 18px;border-radius:24px;max-width:100%}
+header h1{font-family:Caveat;font-weight:700;font-size:40px;color:var(--v);margin-top:10px;line-height:1}
+header p{font-size:14px;color:var(--s);margin-top:8px;line-height:1.5}
+.sec{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--v);margin:26px 0 12px}
+.card{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 0 var(--l)}
+.card img{width:100%;height:auto;aspect-ratio:760/432;object-fit:cover;background:var(--l)}
+.card .b{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.card h3{font-family:Caveat;font-weight:700;font-size:28px;color:var(--v);line-height:1}
+.card .d{font-size:13px;color:var(--s);margin-top:4px}
+.preco{font-size:13px;color:var(--s);margin-top:6px}.preco s{margin-right:6px}.preco b{color:var(--v);font-size:16px}
+.qtd{display:flex;align-items:center;border:1.5px solid var(--l);border-radius:999px;flex:none}
+.qtd button{width:38px;height:38px;border:0;background:none;font-size:20px;color:var(--v);cursor:pointer;font-family:inherit}
+.qtd span{min-width:22px;text-align:center;font-weight:700}
+.card.sel{box-shadow:0 0 0 2px var(--v)}
+.ft{position:relative}.ilu{position:absolute;right:10px;bottom:9px;font-size:10px;font-weight:500;color:#fff;background:rgba(35,42,23,.42);padding:3px 9px;border-radius:999px}
+.campos{background:#fff;border-radius:18px;padding:18px 16px}
+.campos+.campos{margin-top:12px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.campos>label:first-child,#blocoPessoa>label:first-child,#escolhaEnd>label:first-child,#login label:first-child{margin-top:0}
+#escolhaEnd+#blocoEnd>label:first-child{margin-top:12px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--l);border-radius:12px;background:#FFFDF8;color:var(--t)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--v)}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;display:block;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+.req{color:#9C4A2F}
+.aviso{font-size:12.5px;color:#7A5A2E;background:#F3E6CC;border-radius:10px;padding:8px 12px;margin:8px 0 2px;line-height:1.4}
+.info{font-size:13px;color:var(--s);line-height:1.5;margin-top:12px}
+.erro{display:none;background:#F7E1D8;color:#8A3B22;font-size:13px;font-weight:600;border-radius:12px;padding:10px 14px;margin-top:14px;line-height:1.4}
+.ok{background:#E7EEDB;color:var(--v2)}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);padding:12px 16px;z-index:20}
+.barra .in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.barra small{display:block;font-size:12px;color:var(--s)}.barra strong{font-size:18px;color:var(--v)}
+/* conta */
+.conta{background:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
+.conta .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:var(--v)}
+.conta p{font-size:14px;line-height:1.45;flex:1}
+.conta p b{display:block;color:var(--v)}
+.link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--v);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mini{font-size:13px;color:var(--s);margin-top:10px;line-height:1.5}
+.linha{display:flex;gap:8px;align-items:stretch}
+.linha input{flex:1;min-width:0}
+.linha .btn{flex:none;padding:12px 18px}
+#codigo{letter-spacing:6px;font-size:20px;font-weight:700;text-align:center}
+.ola{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ola h2{font-family:Caveat;font-weight:700;font-size:30px;color:var(--v);line-height:1}
+.ola .dados{font-size:13px;color:var(--s);margin-top:6px;line-height:1.5;word-break:break-word}
+.ola .acoes{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;flex:none}
+.op{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--l);border-radius:14px;padding:12px 14px;margin-top:10px;cursor:pointer;font-size:14px;line-height:1.4;font-weight:500}
+.op input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--v);padding:0}
+.op b{display:block;font-weight:700}
+.op small{color:var(--s)}
+.op:has(input:checked){border-color:var(--v);background:#FBFAF4}
+.oculto{display:none!important}
+#fim{display:none;text-align:center;padding:40px 16px 60px;max-width:560px;margin:0 auto}
+#fim h2{font-family:Caveat;font-weight:700;font-size:44px;color:var(--v);line-height:1}
+#fim p{font-size:15px;line-height:1.6;margin:14px auto 0;max-width:420px}
+#fim .resumo{background:#fff;border-radius:18px;padding:16px;margin:22px 0;text-align:left;font-size:14px;line-height:1.7}
+#fim .btn{font-size:16px;padding:16px 26px;margin-top:6px}
+#fim .sig{font-family:Caveat;font-weight:700;font-size:22px;color:var(--v);margin-top:22px;display:inline-block;background:var(--c);padding:6px 18px;border-radius:16px}
+</style></head><body>
+<div class="wrap" id="form">
+  <div class="topo"><a href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Início</a></div>
+  <header><div class="selo"><img src="../assets/logo.png" alt="kokelove" width="193" height="46"><h1>Faça seu pedido</h1>
+  <p>Cada kokedama é feita à mão.<br>Entregamos no Rio e Grande Rio.</p></div></header>
+
+  <div class="sec">Escolha sua kokedama</div><div id="lista"></div>
+  <div class="campos"><label for="outra">Outra planta (sob consulta)</label><input id="outra" placeholder="Ex.: 2 jiboias (valor combinado com você)"></div>
+
+  <div class="sec">Seus dados</div>
+
+  <!-- 1) cliente desconhecido: convite para entrar -->
+  <div class="conta" id="convite">
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+    <p><b>Já comprou com a gente?</b>Entre com seu e-mail e seus dados aparecem preenchidos.</p>
+    <button class="btn claro" id="abrirLogin" type="button">Entrar</button>
+  </div>
+
+  <!-- 2) login por código -->
+  <div class="campos oculto" id="login">
+    <div id="passo1">
+      <label for="loginEmail">Seu e-mail de cadastro</label>
+      <div class="linha"><input id="loginEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"><button class="btn" id="enviarCodigo" type="button">Enviar código</button></div>
+      <p class="mini">Vamos mandar um código de 6 números para esse e-mail. Sem senha para lembrar.</p>
+    </div>
+    <div id="passo2" class="oculto">
+      <label for="codigo">Digite o código enviado para <span id="emailMostra"></span></label>
+      <div class="linha"><input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><button class="btn" id="entrar" type="button">Entrar</button></div>
+      <p class="mini">Não chegou? Confira a caixa de spam ou <button class="link" id="reenviar" type="button">envie de novo</button>.</p>
+    </div>
+    <div class="erro" id="erroLogin"></div>
+    <p class="mini"><button class="link" id="fecharLogin" type="button">Sou cliente nova(o)</button></p>
+  </div>
+
+  <!-- 3) cliente reconhecida -->
+  <div class="campos oculto" id="ola">
+    <div class="ola">
+      <div><h2>Olá, <span id="olaNome"></span>!</h2><div class="dados" id="olaDados"></div></div>
+      <div class="acoes"><button class="link" id="editar" type="button">Editar dados</button><button class="link" id="sair" type="button">Não sou eu</button></div>
+    </div>
+  </div>
+
+  <div class="campos" id="dados">
+    <div id="blocoPessoa">
+      <label for="nome">Nome <span class="req">*</span></label><input id="nome" autocomplete="name" placeholder="Como você gosta de ser chamada(o)?">
+      <label for="zap">WhatsApp <span class="req">*</span></label><input id="zap" inputmode="tel" autocomplete="tel" placeholder="(21) 90000-0000">
+      <label for="email">E-mail <span class="req">*</span></label><input id="email" type="email" autocomplete="email" placeholder="Para enviar o resumo do pedido">
+    </div>
+    <div id="escolhaEnd" class="oculto">
+      <label>Onde entregar?</label>
+      <label class="op"><input type="radio" name="onde" value="cad" checked><span><b>No meu endereço</b><small id="endCad"></small></span></label>
+      <label class="op"><input type="radio" name="onde" value="outro"><span><b>Em outro endereço</b><small>Ex.: entregar o presente direto para alguém</small></span></label>
+    </div>
+    <div id="blocoEnd">
+      <label for="end"><span id="endTitulo">Endereço</span> <span class="req">*</span></label><input id="end" autocomplete="street-address" placeholder="Rua, número e complemento">
+      <label for="bairro">Bairro <span class="req">*</span></label><input id="bairro">
+      <label for="cidade">Cidade</label><select id="cidade"><option>Rio de Janeiro</option><option>Niterói</option><option>São Gonçalo</option><option>Duque de Caxias</option><option>Nova Iguaçu</option><option>São João de Meriti</option><option>Maricá</option><option>Outra cidade do Grande Rio</option></select>
+    </div>
+    <label for="data">Data de entrega <span class="req">*</span></label><input id="data" type="date">
+    <p class="aviso">Prazo mínimo de 1 semana: cada kokedama é feita à mão para você.</p>
+    <label for="obs">Observações</label><textarea id="obs" rows="2" placeholder="Para quem é o presente, horário, portaria… (opcional)"></textarea>
+    <div class="erro" id="erro"></div>
+    <p class="info">Frete à parte: confirmamos o valor pelo WhatsApp e, em seguida, enviamos o Pix para o pagamento.</p>
+  </div>
+</div>
+
+<div class="barra" id="barra"><div class="in"><div><small id="qtdtxt">Nenhuma kokedama escolhida</small><strong id="total">R$ 0,00</strong></div><button class="btn" id="enviar" disabled>Fazer pedido</button></div></div>
+
+<div id="fim">
+  <div class="selo"><h2>Pedido recebido!</h2>
+  <p>Que alegria ter você com a gente. Agora é só enviar o pedido pelo WhatsApp: a gente confirma o valor do frete e, em seguida, passa o Pix para o pagamento.</p></div>
+  <div class="resumo" id="resumo"></div>
+  <a class="btn" id="btnzap" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar meu pedido pelo WhatsApp</a>
+  <p style="font-size:13px;color:var(--s)">Também enviamos o resumo para o seu e-mail.</p>
+  <div class="sig">Your piece of Love &amp; Nature.</div>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/produtos.js"></script>
+<script>
+const API=KL.api, ZAP=KL.zap, CHAVE='kl_cliente';
+const $=id=>document.getElementById(id);
+const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MIN=(()=>{const d=new Date();d.setDate(d.getDate()+7);return iso(d)})();
+const BR=x=>x?x.split('-').reverse().join('/'):'';
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+$('data').min=MIN;
+
+/* ---------- produtos ---------- */
+const D={lista:KL_PRODUTOS.map(p=>Object.assign({},p))}; const q={};
+const L=$('lista');
+const pre=new URLSearchParams(location.search).get('p');
+D.lista.forEach((p,i)=>{q[i]=(pre&&pre===p.nome)?1:0; const c=document.createElement('div'); c.className='card';
+ c.innerHTML='<div class="ft"><img alt="" loading="lazy" width="760" height="432"><span class="ilu">Imagem meramente ilustrativa</span></div><div class="b"><div><h3></h3><div class="d"></div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>0</span><button type="button" aria-label="Mais">+</button></div></div>';
+ c.querySelector('img').src='../assets/fotos/'+p.foto; c.querySelector('img').alt='Kokedama de '+p.nome;
+ c.querySelector('h3').textContent=p.nome; c.querySelector('.d').textContent=p.desc;
+ const [m,s,pl]=c.querySelectorAll('.qtd > *'); s.textContent=q[i];
+ m.onclick=()=>{q[i]=Math.max(0,q[i]-1);s.textContent=q[i];atual()}; pl.onclick=()=>{q[i]++;s.textContent=q[i];atual()};
+ L.appendChild(c)});
+function precos(){D.lista.forEach((p,i)=>{L.children[i].querySelector('.preco').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s>':'')+'<b>'+R(p.atual)+'</b>'})}
+precos();
+fetch(API+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;n.lista.forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i>=0)Object.assign(D.lista[i],{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});
+ D.lista.forEach((p,i)=>{L.children[i].querySelector('.d').textContent=p.desc});precos();atual()}).catch(()=>{});
+function atual(){let n=0,t=0;D.lista.forEach((p,i)=>{n+=q[i];t+=q[i]*p.atual;L.children[i].classList.toggle('sel',q[i]>0)});
+ $('total').textContent=R(t);
+ $('qtdtxt').textContent=n?n+(n>1?' kokedamas':' kokedama'):'Nenhuma kokedama escolhida';
+ $('enviar').disabled=!(n||$('outra').value.trim())}
+$('outra').addEventListener('input',atual); atual();
+if(pre){const i=D.lista.findIndex(p=>p.nome===pre); if(i>=0) setTimeout(()=>L.children[i].scrollIntoView({block:'center'}),300)}
+
+/* ---------- cliente ---------- */
+let cli=null; // {nome,zap,email,end,bairro,cidade}
+function lerCli(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){return null}}
+function gravarCli(c){try{localStorage.setItem(CHAVE,JSON.stringify(c))}catch(e){}}
+function apagarCli(){try{localStorage.removeItem(CHAVE)}catch(e){}}
+function setCidade(v){const s=$('cidade');if(!v)return;if(![...s.options].some(o=>o.value===v)){const o=document.createElement('option');o.textContent=v;s.appendChild(o)}s.value=v}
+function modoConhecido(c){
+ cli=c; ['convite','login'].forEach(id=>$(id).classList.add('oculto')); $('ola').classList.remove('oculto');
+ $('olaNome').textContent=(c.nome||'').split(' ')[0];
+ $('olaDados').textContent=[c.zap,c.email].filter(Boolean).join(' · ');
+ $('nome').value=c.nome||'';$('zap').value=c.zap||'';$('email').value=c.email||'';
+ $('blocoPessoa').classList.add('oculto');
+ const temEnd=!!(c.end&&c.bairro);
+ if(temEnd){$('endCad').textContent=[c.end,c.bairro,c.cidade].filter(Boolean).join(', ');$('escolhaEnd').classList.remove('oculto');document.querySelector('input[name=onde][value=cad]').checked=true}
+ else $('escolhaEnd').classList.add('oculto');
+ onde();
+}
+function modoNovo(){
+ cli=null; $('ola').classList.add('oculto'); $('login').classList.add('oculto'); $('convite').classList.remove('oculto');
+ $('blocoPessoa').classList.remove('oculto'); $('escolhaEnd').classList.add('oculto'); $('blocoEnd').classList.remove('oculto');
+ $('endTitulo').textContent='Endereço';
+ ['nome','zap','email','end','bairro'].forEach(id=>$(id).value=''); $('cidade').selectedIndex=0;
+}
+function onde(){
+ if(!cli||$('escolhaEnd').classList.contains('oculto')){$('blocoEnd').classList.remove('oculto');$('endTitulo').textContent='Endereço';
+   if(cli){$('end').value=cli.end||'';$('bairro').value=cli.bairro||'';setCidade(cli.cidade)} return}
+ const outro=document.querySelector('input[name=onde]:checked').value==='outro';
+ $('blocoEnd').classList.toggle('oculto',!outro); $('endTitulo').textContent=outro?'Endereço de entrega':'Endereço';
+ if(outro){$('end').value='';$('bairro').value='';$('cidade').selectedIndex=0;$('end').focus()}
+}
+document.querySelectorAll('input[name=onde]').forEach(r=>r.addEventListener('change',onde));
+$('editar').onclick=()=>{$('blocoPessoa').classList.remove('oculto');$('escolhaEnd').classList.add('oculto');onde();$('nome').focus()};
+$('sair').onclick=()=>{apagarCli();modoNovo()};
+const salvo=lerCli(); if(salvo&&salvo.email) modoConhecido(salvo);
+
+/* ---------- login por código ---------- */
+const eL=$('erroLogin');
+function erroL(t,ok){eL.textContent=t;eL.className='erro'+(ok?' ok':'');eL.style.display=t?'block':'none'}
+function post(o){return fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(x=>x.json())}
+$('abrirLogin').onclick=()=>{$('convite').classList.add('oculto');$('login').classList.remove('oculto');$('passo1').classList.remove('oculto');$('passo2').classList.add('oculto');erroL('');$('loginEmail').value=$('email').value;$('loginEmail').focus()};
+$('fecharLogin').onclick=()=>{$('login').classList.add('oculto');$('convite').classList.remove('oculto');$('nome').focus()};
+let emailLogin='';
+function pedirCodigo(){
+ const e=$('loginEmail').value.trim().toLowerCase();
+ if(!okEmail(e)){erroL('Confira o e-mail.');return}
+ const b=$('enviarCodigo'); b.disabled=true; b.textContent='Enviando…'; erroL('');
+ post({acao:'codigo',email:e}).then(r=>{
+   b.disabled=false; b.textContent='Enviar código';
+   if(r&&r.novo){erroL('Não encontramos esse e-mail. Sem problema: é só preencher seus dados abaixo, que no próximo pedido você entra direto.');
+     $('email').value=e; setTimeout(()=>{$('login').classList.add('oculto');$('convite').classList.remove('oculto');$('nome').focus()},2600); return}
+   if(r&&r.erro==='limite'){erroL('Muitas tentativas. Espere alguns minutos e tente de novo.');return}
+   if(!r||!r.ok)throw 0;
+   emailLogin=e; $('emailMostra').textContent=e; $('passo1').classList.add('oculto'); $('passo2').classList.remove('oculto'); $('codigo').value=''; $('codigo').focus();
+ }).catch(()=>{b.disabled=false;b.textContent='Enviar código';erroL('Não conseguimos enviar agora. Tente de novo em instantes.')});
+}
+$('enviarCodigo').onclick=pedirCodigo;
+$('loginEmail').addEventListener('keydown',ev=>{if(ev.key==='Enter')pedirCodigo()});
+$('reenviar').onclick=()=>{$('passo2').classList.add('oculto');$('passo1').classList.remove('oculto');pedirCodigo()};
+function entrar(){
+ const c=$('codigo').value.replace(/\D/g,'');
+ if(c.length!==6){erroL('O código tem 6 números.');return}
+ const b=$('entrar'); b.disabled=true; b.textContent='Entrando…'; erroL('');
+ post({acao:'entrar',email:emailLogin,codigo:c}).then(r=>{
+   b.disabled=false; b.textContent='Entrar';
+   if(r&&r.ok&&r.cliente){gravarCli(r.cliente);modoConhecido(r.cliente);return}
+   erroL(r&&r.erro==='expirou'?'O código expirou. Peça um novo.':'Código incorreto. Confira e tente de novo.');
+ }).catch(()=>{b.disabled=false;b.textContent='Entrar';erroL('Não conseguimos entrar agora. Tente de novo em instantes.')});
+}
+$('entrar').onclick=entrar;
+$('codigo').addEventListener('input',()=>{if($('codigo').value.replace(/\D/g,'').length===6)entrar()});
+
+/* ---------- enviar pedido ---------- */
+$('enviar').onclick=()=>{
+ const v=id=>$(id).value.trim();
+ const err=$('erro'); const falta=[];
+ const outro=!!cli&&!$('escolhaEnd').classList.contains('oculto')&&document.querySelector('input[name=onde]:checked').value==='outro';
+ const usaCad=!!cli&&!$('escolhaEnd').classList.contains('oculto')&&!outro;
+ if(!v('nome'))falta.push('nome');
+ if(v('zap').replace(/\D/g,'').length<10)falta.push('WhatsApp com DDD');
+ if(!okEmail(v('email')))falta.push('e-mail');
+ if(!usaCad){if(!v('end'))falta.push('endereço');if(!v('bairro'))falta.push('bairro')}
+ if(!v('data'))falta.push('data de entrega');
+ else if(v('data')<MIN)falta.push('data de entrega (a partir de '+BR(MIN)+')');
+ if(falta.length){
+   if(cli&&$('blocoPessoa').classList.contains('oculto')&&falta.some(f=>/nome|WhatsApp|e-mail/.test(f)))$('blocoPessoa').classList.remove('oculto');
+   err.textContent='Confira: '+falta.join(', ')+'.';err.style.display='block';err.scrollIntoView({block:'center',behavior:'smooth'});return}
+ err.style.display='none';
+ const b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
+ const qtd={}; D.lista.forEach((p,i)=>{if(q[i])qtd[p.nome]=q[i]});
+ const end=usaCad?cli.end:v('end'), bairro=usaCad?cli.bairro:v('bairro'), cidade=usaCad?cli.cidade:v('cidade');
+ const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:v('obs'),outra:v('outra'),qtd:qtd};
+ post(dados).then(r=>{if(!r||!r.os)throw 0;
+   const c={nome:dados.nome,zap:dados.zap,email:dados.email,end:outro?(cli.end||''):end,bairro:outro?(cli.bairro||''):bairro,cidade:outro?(cli.cidade||''):cidade};
+   gravarCli(c); fim(r,dados)})
+ .catch(()=>{b.disabled=false;b.textContent='Fazer pedido';err.textContent='Não conseguimos enviar agora. Tente de novo em instantes ou chame a gente no WhatsApp '+KL.zapTexto+'.';err.style.display='block';err.scrollIntoView({block:'center'})});
+};
+function fim(r,dados){
+ const itens=D.lista.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean).concat(dados.outra?['Sob consulta: '+dados.outra]:[]);
+ let t=0;D.lista.forEach((p,i)=>t+=q[i]*p.atual);
+ const ender=[dados.end,dados.bairro,dados.cidade].filter(Boolean).join(', ');
+ const msg='Oi, Kokelove! 🌿 Acabei de fazer o pedido '+r.os+':\n'+itens.join('\n')+'\n\nSubtotal: '+R(t)+'\nNome: '+dados.nome+'\nData de entrega: '+BR(dados.data)+'\nEntrega: '+ender+(dados.obs?'\nObs.: '+dados.obs:'');
+ const res=$('resumo'); res.innerHTML='';
+ const linha=(x,forte)=>{const d=document.createElement('div');if(forte){const bb=document.createElement('b');bb.textContent=x;d.appendChild(bb)}else d.textContent=x;res.appendChild(d)};
+ linha('Pedido '+r.os,true); itens.forEach(x=>linha(x)); linha('Subtotal: '+R(t),true);
+ linha('Frete: a confirmar pelo WhatsApp'); linha('Pagamento: Pix, depois da confirmação do frete'); linha('Data de entrega: '+BR(dados.data)); linha('Entrega em: '+ender);
+ $('btnzap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg);
+ $('form').style.display='none'; $('barra').style.display='none';
+ $('fim').style.display='block'; scrollTo(0,0);
+}
+</script></body></html>
