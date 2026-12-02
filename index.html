@@ -62,12 +62,13 @@ section{padding:64px 0}
 @media (max-width:900px){.grade{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.grade{grid-template-columns:1fr}}
 .ilu{font-size:12px;color:var(--s);margin-top:14px}
-.tabela-link{display:flex;align-items:center;gap:14px;margin-top:22px;background:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;color:inherit;box-shadow:0 1px 0 var(--l);max-width:560px;transition:box-shadow .2s}
+.tabela-link{display:block;margin-top:22px;background:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;color:inherit;box-shadow:0 1px 0 var(--l);max-width:560px;transition:box-shadow .2s}
 .tabela-link:hover{box-shadow:0 0 0 2px var(--v)}
 .tabela-link .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:var(--v)}
 .tabela-link b{display:block;color:var(--v);font-size:15px}
 .tabela-link small{display:block;color:var(--s);font-size:13px;margin-top:2px;line-height:1.4}
 .tabela-link .seta{margin-left:auto;flex:none;color:var(--v)}
+.tabela-link summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.tabela-link summary::-webkit-details-marker{display:none}.tabela-link .seta{transition:transform .25s}.tabela-link[open] .seta{transform:rotate(180deg)}.tabela-link[open]{max-width:780px}.tab-img{margin-top:14px;border-top:1px solid var(--l);padding-top:14px;text-align:center}.tab-img img{width:100%;height:auto;border-radius:12px}.tab-img a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--v)}
 /* passos */
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;list-style:none;counter-reset:p}
 .passos li{counter-increment:p;background:#fff;border-radius:20px;padding:20px 18px}
@@ -108,7 +109,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 <header class="top"><div class="w">
   <a href="./" aria-label="Kokelove — início"><img src="assets/logo.png" alt="kokelove" width="126" height="30"></a>
-  <nav aria-label="Seções"><a href="#kokedamas">Kokedamas</a><a href="assets/tabela-kokedamas.jpg" target="_blank" rel="noopener">Preços e cuidados</a><a href="#como">Como funciona</a><a href="#cuidados">Cuidados</a><a href="siga/">Instagram</a></nav>
+  <nav aria-label="Seções"><a href="#kokedamas">Kokedamas</a><a href="#tabela" onclick="document.getElementById('tabela').open=true">Preços e cuidados</a><a href="#como">Como funciona</a><a href="#cuidados">Cuidados</a><a href="siga/">Instagram</a></nav>
   <a class="btn" href="pedido/">Fazer pedido</a>
 </div></header>
 
@@ -134,11 +135,12 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 <section id="kokedamas"><div class="w">
   <div class="sec-h"><div class="eyebrow">Nossa linha</div><h2>Escolha a sua kokedama</h2><p>Toque em uma delas para fazer o pedido. Também fazemos com outras plantas, sob consulta.</p></div>
-  <a class="tabela-link" href="assets/tabela-kokedamas.jpg" target="_blank" rel="noopener">
-    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg></span>
+  <details class="tabela-link" id="tabela">
+    <summary><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg></span>
     <span><b>Tabela de preços e cuidados</b><small>Água, luz, flor e cuidado de cada kokedama</small></span>
-    <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-  </a>
+    <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="tab-img"><img src="assets/tabela-kokedamas.jpg" width="2160" height="3132" loading="lazy" alt="Tabela Nossas kokedamas: água, luz, flor, cuidado e preço de cada kokedama."><a href="assets/tabela-kokedamas.jpg" target="_blank" rel="noopener">Abrir em tela cheia</a></div>
+  </details>
   <div class="grade" id="grade"></div>
   <p class="ilu">Imagens meramente ilustrativas. Cada kokedama é única, porque é feita à mão.</p>
 </div></section>
