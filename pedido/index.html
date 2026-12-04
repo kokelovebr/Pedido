@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://kokelovebrasil.com.br/assets/og-pedido.jpg">
 <meta property="og:url" content="https://kokelovebrasil.com.br/pedido/">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/base.css?v=4">
+<link rel="stylesheet" href="../assets/base.css?v=5">
 <style>
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 130px}
 .topo{display:flex;align-items:center;justify-content:space-between;padding:14px 0 0;font-size:13px;font-weight:600}
@@ -182,7 +182,7 @@ const L=$('lista');
 const pre=new URLSearchParams(location.search).get('p');
 D.lista.forEach((p,i)=>{q[i]=(pre&&pre===p.nome)?1:0; const c=document.createElement('div'); c.className='card';
  c.innerHTML='<div class="ft fig"><img alt="" loading="lazy" width="760" height="432"></div><div class="b"><div><h3></h3><div class="d"></div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>0</span><button type="button" aria-label="Mais">+</button></div></div>';
- c.querySelector('img').src='../assets/fotos/'+p.foto; if(/^orquidea/.test(p.foto))c.querySelector('.fig').classList.add('esc'); c.querySelector('img').alt='Kokedama de '+p.nome;
+ c.querySelector('img').src='../assets/fotos/'+p.foto; if(/^(orquidea|anturio|bico-de-papagaio)/.test(p.foto))c.querySelector('.fig').classList.add('esc'); c.querySelector('img').alt='Kokedama de '+p.nome;
  c.querySelector('h3').textContent=p.nome; c.querySelector('.d').textContent=p.desc;
  const [m,s,pl]=c.querySelectorAll('.qtd > *'); s.textContent=q[i];
  m.onclick=()=>{q[i]=Math.max(0,q[i]-1);s.textContent=q[i];atual()}; pl.onclick=()=>{q[i]++;s.textContent=q[i];atual()};

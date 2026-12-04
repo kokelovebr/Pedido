@@ -23,7 +23,7 @@ a{color:inherit}
 
 /* Selo vertical "Imagem meramente ilustrativa" no canto inferior direito das fotos */
 .fig{position:relative;display:block}
-.fig::after{content:'Imagem meramente ilustrativa';position:absolute;right:5px;bottom:8px;writing-mode:vertical-rl;transform:rotate(180deg);font:500 7.5px/1 Quicksand,sans-serif;letter-spacing:.2px;color:rgba(255,255,255,.72);text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none;z-index:2}
-.fig.esc::after{color:rgba(35,42,23,.5);text-shadow:0 0 3px rgba(255,248,235,.7)}
-@media (min-width:701px){.fig::after{font-size:8.5px;right:8px;bottom:12px}}
+.fig::after{content:'Imagem meramente ilustrativa';position:absolute;right:6px;bottom:9px;writing-mode:vertical-rl;transform:rotate(180deg);font:500 8.5px/1 Quicksand,sans-serif;letter-spacing:.2px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.3);pointer-events:none;z-index:2}
+.fig.esc::after{color:rgba(0,0,0,.72);text-shadow:none}
+@media (min-width:701px){.fig::after{font-size:9.5px;right:9px;bottom:13px}}
 .fig>img{display:block}.prod>.fig{flex:none}

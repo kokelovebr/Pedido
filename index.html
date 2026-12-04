@@ -6,7 +6,7 @@
 <meta property="og:description" content="Kokedamas feitas à mão para presentear. Rio e Grande Rio.">
 <meta property="og:image" content="https://kokelovebrasil.com.br/assets/og-pedido.jpg">
 <link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/icone.png">
-<link rel="stylesheet" href="assets/base.css?v=4">
+<link rel="stylesheet" href="assets/base.css?v=5">
 <style>
 .w{max-width:1080px;margin:0 auto;padding:0 20px}
 /* topo */
@@ -154,7 +154,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
       </picture>
     </a>
     <!-- slide só no celular (sem versão de computador ainda) -->
-    <a class="slide so-cel fig esc" href="pedido/" aria-label="Amigo oculto de kokedamas. Presenteie com um encontro vivo com a natureza.">
+    <a class="slide so-cel fig" href="pedido/" aria-label="Amigo oculto de kokedamas. Presenteie com um encontro vivo com a natureza.">
       <img src="assets/banner-amigo-celular.jpg" width="1080" height="1350" alt="Amigo oculto de kokedamas. Presenteie com um encontro vivo com a natureza.">
     </a>
   </div>
@@ -252,7 +252,7 @@ const P=KL_PRODUTOS.map(p=>Object.assign({},p)); const G=document.getElementById
 function desenha(){G.innerHTML='';
  P.forEach(p=>{const a=document.createElement('a');a.className='prod';a.href='pedido/?p='+encodeURIComponent(p.nome);
   a.innerHTML='<div class="fig"><img width="760" height="432" alt=""></div><div class="b"><h3></h3><div class="d"></div><div class="pr"><span></span><i>Pedir</i></div></div>';
-  a.querySelector('img').src='assets/fotos/'+p.foto; if(/^orquidea/.test(p.foto))a.querySelector('.fig').classList.add('esc'); a.querySelector('img').alt='Kokedama de '+p.nome;
+  a.querySelector('img').src='assets/fotos/'+p.foto; if(/^(orquidea|anturio|bico-de-papagaio)/.test(p.foto))a.querySelector('.fig').classList.add('esc'); a.querySelector('img').alt='Kokedama de '+p.nome;
   a.querySelector('h3').textContent=p.nome; a.querySelector('.d').textContent=p.desc;
   a.querySelector('.pr span').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s>':'')+'<b>'+R(p.atual)+'</b>';
   G.appendChild(a)});
