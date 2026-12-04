@@ -54,6 +54,6 @@ window.KL_PRODUTOS = [
   "preco": 69,
   "atual": 59.9,
   "promo": true,
-  "foto": "espadinha.jpg?v=2"
+  "foto": "espadinha.jpg?v=3"
  }
 ];
