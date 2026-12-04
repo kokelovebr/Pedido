@@ -6,7 +6,7 @@ window.KL_PRODUTOS = [
   "preco": 119,
   "atual": 99.9,
   "promo": true,
-  "foto": "tuia.jpg"
+  "foto": "tuia.jpg?v=4"
  },
  {
   "nome": "Orquídea",
@@ -14,7 +14,7 @@ window.KL_PRODUTOS = [
   "preco": 149,
   "atual": 129.9,
   "promo": true,
-  "foto": "orquidea.jpg"
+  "foto": "orquidea.jpg?v=4"
  },
  {
   "nome": "Bromélia",
@@ -22,7 +22,7 @@ window.KL_PRODUTOS = [
   "preco": 109,
   "atual": 89.9,
   "promo": true,
-  "foto": "bromelia.jpg"
+  "foto": "bromelia.jpg?v=4"
  },
  {
   "nome": "Bico-de-papagaio",
@@ -30,7 +30,7 @@ window.KL_PRODUTOS = [
   "preco": 99,
   "atual": 79.9,
   "promo": true,
-  "foto": "bico-de-papagaio.jpg"
+  "foto": "bico-de-papagaio.jpg?v=4"
  },
  {
   "nome": "Antúrio",
@@ -38,7 +38,7 @@ window.KL_PRODUTOS = [
   "preco": 89,
   "atual": 79.9,
   "promo": true,
-  "foto": "anturio.jpg"
+  "foto": "anturio.jpg?v=4"
  },
  {
   "nome": "Kalanchoe",
@@ -46,7 +46,7 @@ window.KL_PRODUTOS = [
   "preco": 69,
   "atual": 59.9,
   "promo": true,
-  "foto": "kalanchoe.jpg"
+  "foto": "kalanchoe.jpg?v=4"
  },
  {
   "nome": "Espadinha",
@@ -54,6 +54,6 @@ window.KL_PRODUTOS = [
   "preco": 69,
   "atual": 59.9,
   "promo": true,
-  "foto": "espadinha.jpg?v=3"
+  "foto": "espadinha.jpg?v=4"
  }
 ];
