@@ -43,7 +43,10 @@ footer span::before{content:'· ';color:var(--k)}
 footer span:first-child::before{content:''}
 @media (orientation:portrait){
  .grade{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
- header .tag{font-size:22px}
+ header .tag{font-size:21px}
+ header .tag small{font-size:12.5px}
+ header img.logo{height:32px}
+ .promo{font-size:14px;padding:8px 14px}
  .card .pr b{font-size:24px}
 }
 @media (max-height:620px) and (orientation:landscape){
@@ -60,10 +63,10 @@ footer span:first-child::before{content:''}
  </header>
  <main class="grade" id="grade"></main>
  <footer>
-  <span>Toque na kokedama para encomendar</span>
-  <span>Encomendas com 1 semana de antecedência</span>
+  <span>Toque na kokedama para comprar</span>
+  <span>Encomendas com entrega: 1 semana de antecedência</span>
   <span>Entregas no Rio e Grande Rio</span>
-  <span>Frete à parte</span>
+  <span>Siga @kokelovebrasil</span>
   <span class="so-baixo" style="display:none">Imagens meramente ilustrativas</span>
  </footer>
 </div>
@@ -76,7 +79,7 @@ const P=KL_PRODUTOS.map(p=>Object.assign({},p)), G=document.getElementById('grad
 function desenha(){
  G.innerHTML='';
  P.forEach(p=>{
-  const a=document.createElement('a');a.className='card';a.href='../pedido/?bazar=1&p='+encodeURIComponent(p.nome);
+  const a=document.createElement('a');a.className='card';a.href='compra/?tablet=1&p='+encodeURIComponent(p.nome);
   a.innerHTML='<div class="fig"><img alt=""></div><div class="b"><h3></h3><div class="d"></div><div class="pr"><span class="v"></span></div></div>';
   a.querySelector('img').src='../assets/fotos/'+p.foto; a.querySelector('img').alt='Kokedama de '+p.nome;
   if(/^(orquidea|anturio|bico-de-papagaio)/.test(p.foto))a.querySelector('.fig').classList.add('esc');
@@ -84,7 +87,7 @@ function desenha(){
   a.querySelector('.v').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s> ':'')+'<b>'+R(p.atual)+'</b>';
   G.appendChild(a)});
  const s=document.createElement('div');s.className='card siga';
- s.innerHTML='<h3>Siga a Kokelove</h3><div class="qr"><img src="../assets/qr-siga.png" alt="QR Code do Instagram"></div><p>@kokelovebrasil</p><a class="bt" href="../pedido/?bazar=1">Fazer encomenda</a>';
+ s.innerHTML='<h3>Compre e leve agora</h3><div class="qr"><img src="../assets/qr-compra.png" alt="QR Code para comprar"></div><p>Aponte a câmera · pague com Pix ou cartão</p><a class="bt" href="compra/?tablet=1">Comprar aqui</a>';
  G.appendChild(s);
  document.getElementById('promo').hidden=!P.some(p=>p.promo);
 }
