@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Kokelove · Tabela de preços</title>
 <link rel="icon" href="../assets/icone.png">
-<link rel="stylesheet" href="../assets/base.css?v=5">
+<link rel="stylesheet" href="../assets/base.css?v=7">
 <style>
 html,body{height:100%}
 body{margin:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -19,30 +19,33 @@ header .tag small{display:block;font-family:Quicksand;font-weight:500;font-size:
 .promo{flex:none;background:var(--v);color:var(--c);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;white-space:nowrap}
 .promo b{color:#E9D9A6}
 .tc{flex:none;border:1.5px solid var(--l);background:#fff;color:var(--s);border-radius:999px;width:38px;height:38px;font-size:18px;line-height:1;cursor:pointer}
-.grade{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:14px;min-height:0}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:12px;min-height:0}
 .card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(53,70,31,.08);min-height:0}
 .card:active{transform:scale(.985)}
 .card .fig{flex:1;min-height:0}
 .card .fig img{width:100%;height:100%;object-fit:cover}
-.card .b{padding:10px 14px 12px;flex:none}
-.card h3{margin:0;font-family:Caveat;font-weight:700;font-size:30px;line-height:1;color:var(--v)}
-.card .d{font-size:13px;color:var(--s);margin-top:3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .b{padding:8px 12px 10px;flex:none}
+.card h3{margin:0;font-family:Caveat;font-weight:700;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1;color:var(--v)}
+.card .d{font-size:12px;color:var(--s);margin-top:3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .pr{display:flex;align-items:center;gap:8px;margin-top:6px}
 .card .pr .v{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .card .pr s{font-size:14px;color:#9a9884}
-.card .pr b{display:inline;font-size:27px;font-weight:700;color:var(--t);letter-spacing:-.3px}
+.card .pr b{display:inline;font-size:24px;font-weight:700;color:var(--t);letter-spacing:-.3px}
 .card .pr i{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:var(--v);border:1.5px solid var(--l);border-radius:999px;padding:5px 12px}
-.siga{background:var(--v);color:var(--c);align-items:center;justify-content:center;text-align:center;padding:14px;gap:8px}
-.siga h3{color:var(--c);font-size:30px}
-.siga .qr{background:#fff;border-radius:14px;padding:8px;width:min(150px,40%);aspect-ratio:1}
+.siga{background:var(--v);color:var(--c);align-items:center;justify-content:center;text-align:center;padding:10px;gap:6px}
+.siga h3{color:var(--c);font-size:24px}
+.siga .qr{background:#fff;border-radius:12px;padding:6px;width:min(98px,30%);aspect-ratio:1}
+.card .fig::after{display:none}
 .siga .qr img{width:100%;height:100%;display:block}
-.siga p{margin:0;font-size:14px;font-weight:600;letter-spacing:.2px}
-.siga .bt{background:var(--c);color:var(--v);border-radius:999px;padding:10px 20px;font-weight:700;font-size:16px;text-decoration:none;margin-top:4px}
+.siga p{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.2px}
+.siga .bt{background:var(--c);color:var(--v);border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px;text-decoration:none;margin-top:2px}
 footer{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;font-size:13px;color:var(--s)}
 footer span::before{content:'· ';color:var(--k)}
 footer span:first-child::before{content:''}
 @media (orientation:portrait){
- .grade{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+ .grade{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
+ .siga .qr{width:min(150px,55%)}
+ .siga h3{font-size:28px}
  header .tag{font-size:21px}
  header .tag small{font-size:12.5px}
  header img.logo{height:32px}
@@ -67,11 +70,11 @@ footer span:first-child::before{content:''}
   <span>Encomendas com entrega: 1 semana de antecedência</span>
   <span>Entregas no Rio e Grande Rio</span>
   <span>Siga @kokelovebrasil</span>
-  <span class="so-baixo" style="display:none">Imagens meramente ilustrativas</span>
+  <span>Imagens meramente ilustrativas</span>
  </footer>
 </div>
 <script src="../assets/config.js"></script>
-<script src="../assets/produtos.js?v=5"></script>
+<script src="../assets/produtos.js?v=6"></script>
 <script>
 try{sessionStorage.setItem('kl_bazar','1');localStorage.removeItem('kl_cliente')}catch(e){}
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
@@ -82,12 +85,12 @@ function desenha(){
   const a=document.createElement('a');a.className='card';a.href='compra/?tablet=1&p='+encodeURIComponent(p.nome);
   a.innerHTML='<div class="fig"><img alt=""></div><div class="b"><h3></h3><div class="d"></div><div class="pr"><span class="v"></span></div></div>';
   a.querySelector('img').src='../assets/fotos/'+p.foto; a.querySelector('img').alt='Kokedama de '+p.nome;
-  if(/^(orquidea|anturio|bico-de-papagaio)/.test(p.foto))a.querySelector('.fig').classList.add('esc');
+  if(/^(orquidea|anturio|bico-de-papagaio|zamioculca|jiboia|filodendro)/.test(p.foto))a.querySelector('.fig').classList.add('esc');
   a.querySelector('h3').textContent=p.nome; a.querySelector('.d').textContent=p.desc;
   a.querySelector('.v').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s> ':'')+'<b>'+R(p.atual)+'</b>';
   G.appendChild(a)});
  const s=document.createElement('div');s.className='card siga';
- s.innerHTML='<h3>Compre e leve agora</h3><div class="qr"><img src="../assets/qr-compra.png" alt="QR Code para comprar"></div><p>Aponte a câmera · pague com Pix ou cartão</p><a class="bt" href="compra/?tablet=1">Comprar aqui</a>';
+ s.innerHTML='<h3>Compre e leve agora</h3><div class="qr"><img src="../assets/qr-compra.png" alt="QR Code para comprar"></div><p>Aponte a câmera · Pix ou cartão</p><a class="bt" href="compra/?tablet=1">Comprar aqui</a>';
  G.appendChild(s);
  document.getElementById('promo').hidden=!P.some(p=>p.promo);
 }

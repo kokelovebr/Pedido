@@ -55,5 +55,41 @@ window.KL_PRODUTOS = [
   "atual": 59.9,
   "promo": true,
   "foto": "espadinha.jpg?v=5"
- }
+ },
+{
+ "nome": "Zamioculca",
+ "desc": "Folhas brilhantes que pedem quase nada.",
+ "preco": 69.9,
+ "atual": 69.9,
+ "promo": false,
+ "novo": true,
+ "foto": "zamioculca.jpg?v=1"
+},
+{
+ "nome": "Jiboia Limão",
+ "desc": "Verde-limão vibrante que alegra qualquer canto.",
+ "preco": 79.9,
+ "atual": 79.9,
+ "promo": false,
+ "novo": true,
+ "foto": "jiboia-limao.jpg?v=1"
+},
+{
+ "nome": "Jiboia Enjoy Mini",
+ "desc": "Pequena, rajada e cheia de charme.",
+ "preco": 39.9,
+ "atual": 39.9,
+ "promo": false,
+ "novo": true,
+ "foto": "jiboia-enjoy.jpg?v=1"
+},
+{
+ "nome": "Filodendro Birkin",
+ "desc": "Listras claras que parecem pintadas à mão.",
+ "preco": 69.9,
+ "atual": 69.9,
+ "promo": false,
+ "novo": true,
+ "foto": "filodendro-birkin.jpg?v=1"
+}
 ];

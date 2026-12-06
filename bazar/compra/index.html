@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F6EEDD">
 <title>Kokelove · Compre no bazar</title>
 <link rel="icon" href="../../assets/icone.png">
-<link rel="stylesheet" href="../../assets/base.css?v=5">
+<link rel="stylesheet" href="../../assets/base.css?v=7">
 <style>
 body{margin:0;padding-bottom:150px}
 .w{max-width:560px;margin:0 auto;padding:18px 16px}
@@ -110,7 +110,7 @@ input{width:100%;box-sizing:border-box;border:1.5px solid var(--l);border-radius
 
 <script src="../../assets/qrcode.js"></script>
 <script src="../../assets/config.js"></script>
-<script src="../../assets/produtos.js?v=5"></script>
+<script src="../../assets/produtos.js?v=6"></script>
 <script>
 const HANDLE='kokelove', CK='https://api.checkout.infinitepay.io';
 const $=id=>document.getElementById(id);
@@ -148,7 +148,7 @@ $('cartao').onclick=async()=>{
  if(outraV()>0)itens.push({quantity:1,price:Math.round(outraV()*100),description:'Kokedama '+outraN()});
  const total=P.reduce((a,p,i)=>a+q[i]*p.atual,0)+outraV();
  const nsu=(TESTE?'TESTE':'BZ')+Date.now().toString(36).toUpperCase();
- const compra={nsu,nome,zap,itens:P.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean).concat(outraV()>0?['1× '+outraN()+' ('+R(outraV())+')']:[]),total,qtd:P.reduce((o,p,i)=>{if(q[i])o[p.nome]=q[i];return o},{})};
+ const compra={nsu,nome,zap,itens:P.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean).concat(outraV()>0?['1× '+outraN()+' ('+R(outraV())+')']:[]),total,qtd:P.reduce((o,p,i)=>{if(q[i]&&!p.novo)o[p.nome]=q[i];return o},{}),novos:P.map((p,i)=>q[i]&&p.novo?q[i]+'× '+p.nome+' ('+R(p.atual)+')':'').filter(Boolean)};
  try{localStorage.setItem('kl_bz_'+nsu,JSON.stringify(compra))}catch(e){}
  const b=$('cartao'); b.disabled=true; b.textContent='Abrindo pagamento com cartão…';
  const volta=location.origin+location.pathname+(quiosque?'?tablet=1':'');
@@ -176,10 +176,10 @@ $('pagar').onclick=()=>{
  $('pixValor').textContent=R(total);
  const itens=P.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean); if(outraV()>0)itens.push('1× '+outraN()+' ('+R(outraV())+')');
  $('pixPassos').innerHTML='<b>1.</b> Abra o app do seu banco → <b>Pix → Ler QR Code</b><br><b>2.</b> Confira o valor e o nome <b>Marcelo Tristão</b> e confirme<br><b>3.</b> Mostre o comprovante do Pix para a Kokelove 🌿<br><span style="color:var(--s);font-size:13px">'+itens.join(' · ')+'</span>';
- atualPix={nsu,code,total,itens,outra:outraV()>0?outraN()+' — '+R(outraV()):'',nome:d.nome,zap:d.zap,qtd:P.reduce((o,p,i)=>{if(q[i])o[p.nome]=q[i];return o},{})};
+ atualPix={nsu,code,total,itens,outra:outraV()>0?outraN()+' — '+R(outraV()):'',nome:d.nome,zap:d.zap,qtd:P.reduce((o,p,i)=>{if(q[i]&&!p.novo)o[p.nome]=q[i];return o},{}),novos:P.map((p,i)=>q[i]&&p.novo?q[i]+'× '+p.nome+' ('+R(p.atual)+')':'').filter(Boolean)};
  $('loja').style.display='none';$('barra').style.display='none';$('pix').style.display='block';scrollTo(0,0);
  const c=atualPix;
- if(!TESTE)fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:c.nome,zap:c.zap,email:'',end:'Retirada no bazar',bairro:'',cidade:'Rio de Janeiro',outro_end:false,data:new Date().toISOString().slice(0,10),obs:'[Bazar] Pix gerado — confirmar recebimento no app · '+c.nsu+' · '+R(c.total),outra:c.outra||'',qtd:c.qtd})}).catch(()=>{});
+ if(!TESTE)fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:c.nome,zap:c.zap,email:'',end:'Retirada no bazar',bairro:'',cidade:'Rio de Janeiro',outro_end:false,data:new Date().toISOString().slice(0,10),obs:'[Bazar] Pix gerado — confirmar recebimento no app · '+c.nsu+' · '+R(c.total),outra:(c.novos||[]).concat(c.outra?[c.outra]:[]).join(' · '),qtd:c.qtd})}).catch(()=>{});
  if(quiosque){clearTimeout(window._tv);window._tv=setTimeout(()=>location.href='../',180000)}
 };
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(atualPix.code);$('copiar').textContent='Código copiado ✓'}catch(e){prompt('Copie o código Pix:',atualPix.code)}};
@@ -206,7 +206,7 @@ $('nova').onclick=e=>{e.preventDefault();location.href=location.pathname+(quiosq
   $('okIcon').textContent='✓'; $('fimTit').textContent='Pagamento confirmado!'; $('fimSub').textContent='Mostre esta tela para retirar sua kokedama. Obrigado! 🌿';
   if(u.get('receipt_url'))a('Ver comprovante',u.get('receipt_url'),'claro');
   if(c.nome&&!c.reg&&!/^TESTE/.test(nsu)){ // registra na planilha (melhor esforço)
-   fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:c.nome,zap:c.zap,email:'',end:'Retirada no bazar',bairro:'',cidade:'Rio de Janeiro',outro_end:false,data:new Date().toISOString().slice(0,10),obs:'[Bazar] Pago na hora pela InfinitePay ('+(info.capture_method||'')+') · '+nsu,outra:'',qtd:c.qtd})}).catch(()=>{});
+   fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:c.nome,zap:c.zap,email:'',end:'Retirada no bazar',bairro:'',cidade:'Rio de Janeiro',outro_end:false,data:new Date().toISOString().slice(0,10),obs:'[Bazar] Pago na hora pela InfinitePay ('+(info.capture_method||'')+') · '+nsu,outra:(c.novos||[]).join(' · '),qtd:c.qtd})}).catch(()=>{});
    c.reg=1; try{localStorage.setItem('kl_bz_'+nsu,JSON.stringify(c))}catch(e){}
   }
  }else{
