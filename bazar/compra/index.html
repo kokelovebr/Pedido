@@ -82,7 +82,8 @@ input{width:100%;box-sizing:border-box;border:1.5px solid var(--l);border-radius
 const HANDLE='kokelove', CK='https://api.checkout.infinitepay.io';
 const $=id=>document.getElementById(id);
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
-const P=KL_PRODUTOS.map(p=>Object.assign({},p)); const q=P.map(()=>0);
+const TESTE=/[?&]teste=1/.test(location.search);
+const P=(TESTE?[{nome:'Teste do caixa',desc:'',preco:1,atual:1,promo:false,foto:'espadinha.jpg?v=5'}]:KL_PRODUTOS).map(p=>Object.assign({},p)); const q=P.map(()=>0);
 const pre=new URLSearchParams(location.search).get('p'); if(pre){const i=P.findIndex(p=>p.nome===pre); if(i>=0)q[i]=1}
 const quiosque=/[?&]tablet=1/.test(location.search)||(()=>{try{return sessionStorage.getItem('kl_bazar')==='1'}catch(e){return false}})();
 if(quiosque)$('linkEnc').href='../../pedido/?bazar=1';
@@ -99,7 +100,7 @@ function lista(){const L=$('lista');L.innerHTML='';
  $('pagar').disabled=!n; $('pagar').textContent=n?'Pagar '+R(t):'Pagar';
 }
 lista();
-fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
+if(!TESTE)fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
  n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{preco:x.preco,atual:x.atual,promo:x.promo})});if($('loja').style.display!=='none')lista()}).catch(()=>{});
 
 $('pagar').onclick=async()=>{
@@ -108,7 +109,7 @@ $('pagar').onclick=async()=>{
  err.style.display='none';
  const itens=P.map((p,i)=>q[i]?{quantity:q[i],price:Math.round(p.atual*100),description:'Kokedama '+p.nome}:null).filter(Boolean);
  const total=P.reduce((a,p,i)=>a+q[i]*p.atual,0);
- const nsu='BZ'+Date.now().toString(36).toUpperCase();
+ const nsu=(TESTE?'TESTE':'BZ')+Date.now().toString(36).toUpperCase();
  const compra={nsu,nome,zap,itens:P.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean),total,qtd:P.reduce((o,p,i)=>{if(q[i])o[p.nome]=q[i];return o},{})};
  try{localStorage.setItem('kl_bz_'+nsu,JSON.stringify(compra))}catch(e){}
  const b=$('pagar'); b.disabled=true; b.textContent='Abrindo pagamento…';
@@ -138,7 +139,7 @@ $('pagar').onclick=async()=>{
  if(pago){
   $('okIcon').textContent='✓'; $('fimTit').textContent='Pagamento confirmado!'; $('fimSub').textContent='Mostre esta tela para retirar sua kokedama. Obrigado! 🌿';
   if(u.get('receipt_url'))a('Ver comprovante',u.get('receipt_url'),'claro');
-  if(c.nome&&!c.reg){ // registra na planilha (melhor esforço)
+  if(c.nome&&!c.reg&&!/^TESTE/.test(nsu)){ // registra na planilha (melhor esforço)
    fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:c.nome,zap:c.zap,email:'',end:'Retirada no bazar',bairro:'',cidade:'Rio de Janeiro',outro_end:false,data:new Date().toISOString().slice(0,10),obs:'[Bazar] Pago na hora pela InfinitePay ('+(info.capture_method||'')+') · '+nsu,outra:'',qtd:c.qtd})}).catch(()=>{});
    c.reg=1; try{localStorage.setItem('kl_bz_'+nsu,JSON.stringify(c))}catch(e){}
   }
