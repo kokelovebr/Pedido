@@ -81,7 +81,7 @@ input{width:100%;box-sizing:border-box;border:1.5px solid var(--l);border-radius
   <p class="rec">Quem recebe: <b>Marcelo Tristão</b> (Kokelove)<br>conta InfinitePay</p>
   <div class="passos" id="pixPassos"></div>
   <button class="btn" id="copiar" type="button">Copiar código Pix</button>
-  <button class="btn claro" id="pago" type="button">Já paguei</button>
+  <a class="btn claro" id="nova" href="#">Nova compra</a>
   <button class="alt" id="voltarPix" type="button">Voltar e alterar</button>
  </div>
 
@@ -159,21 +159,16 @@ $('pagar').onclick=()=>{
  const qr=qrcode(0,'M');qr.addData(code);qr.make();$('pixQr').src=qr.createDataURL(8,2);
  $('pixValor').textContent=R(total);
  const itens=P.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean);
- $('pixPassos').innerHTML='<b>1.</b> Abra o app do seu banco → <b>Pix → Ler QR Code</b><br><b>2.</b> Confira o valor e o nome <b>Marcelo Tristão</b> e confirme<br><b>3.</b> Mostre o comprovante para a Kokelove 🌿<br><span style="color:var(--s);font-size:13px">'+itens.join(' · ')+'</span>';
+ $('pixPassos').innerHTML='<b>1.</b> Abra o app do seu banco → <b>Pix → Ler QR Code</b><br><b>2.</b> Confira o valor e o nome <b>Marcelo Tristão</b> e confirme<br><b>3.</b> Mostre o comprovante do Pix para a Kokelove 🌿<br><span style="color:var(--s);font-size:13px">'+itens.join(' · ')+'</span>';
  atualPix={nsu,code,total,itens,nome:d.nome,zap:d.zap,qtd:P.reduce((o,p,i)=>{if(q[i])o[p.nome]=q[i];return o},{})};
  $('loja').style.display='none';$('barra').style.display='none';$('pix').style.display='block';scrollTo(0,0);
+ const c=atualPix;
+ if(!TESTE)fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:c.nome,zap:c.zap,email:'',end:'Retirada no bazar',bairro:'',cidade:'Rio de Janeiro',outro_end:false,data:new Date().toISOString().slice(0,10),obs:'[Bazar] Pix gerado — confirmar recebimento no app · '+c.nsu+' · '+R(c.total),outra:'',qtd:c.qtd})}).catch(()=>{});
+ if(quiosque){clearTimeout(window._tv);window._tv=setTimeout(()=>location.href='../',180000)}
 };
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(atualPix.code);$('copiar').textContent='Código copiado ✓'}catch(e){prompt('Copie o código Pix:',atualPix.code)}};
 $('voltarPix').onclick=()=>{$('pix').style.display='none';$('loja').style.display='';$('barra').style.display='';lista()};
-$('pago').onclick=()=>{
- const c=atualPix; $('pix').style.display='none'; $('fim').style.display='block'; scrollTo(0,0);
- $('okIcon').textContent='✓'; $('fimTit').textContent='Obrigado, '+c.nome.split(' ')[0]+'!'; $('fimSub').textContent='Mostre o comprovante do Pix para a Kokelove e leve sua kokedama. 🌿';
- const res=$('res');res.innerHTML='';const l=(x,cl)=>{const d=document.createElement('div');if(cl)d.className=cl;d.textContent=x;res.appendChild(d)};
- l('Compra '+c.nsu,'grande');c.itens.forEach(x=>l(x));l('Total: '+R(c.total));l('Pagamento: Pix');
- if(!/^TESTE/.test(c.nsu))fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nome:c.nome,zap:c.zap,email:'',end:'Retirada no bazar',bairro:'',cidade:'Rio de Janeiro',outro_end:false,data:new Date().toISOString().slice(0,10),obs:'[Bazar] Pix direto (conferir no app) · '+c.nsu+' · '+R(c.total),outra:'',qtd:c.qtd})}).catch(()=>{});
- const bt=$('fimBts');bt.innerHTML='';const a=document.createElement('a');a.className='btn claro';a.textContent='Nova compra';a.href=location.pathname+(quiosque?'?tablet=1':'')+(TESTE?(quiosque?'&':'?')+'teste=1':'');bt.appendChild(a);
- if(quiosque)setTimeout(()=>location.href='../',120000);
-};
+$('nova').onclick=e=>{e.preventDefault();location.href=location.pathname+(quiosque?'?tablet=1':'')+(TESTE?(quiosque?'&':'?')+'teste=1':'')};
 
 /* volta do pagamento */
 (async()=>{
