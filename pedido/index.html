@@ -168,6 +168,15 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 <script src="../assets/produtos.js?v=5"></script>
 <script>
 const API=KL.api, ZAP=KL.zap, CHAVE='kl_cliente';
+/* Modo bazar (tablet compartilhado): não lembra o cliente no aparelho e volta para a tabela */
+const BAZAR=(()=>{try{if(/[?&]bazar=1/.test(location.search))sessionStorage.setItem('kl_bazar','1');return sessionStorage.getItem('kl_bazar')==='1'}catch(e){return /[?&]bazar=1/.test(location.search)}})();
+if(BAZAR){try{localStorage.removeItem('kl_cliente')}catch(e){}
+ addEventListener('DOMContentLoaded',()=>{const b=document.createElement('a');b.href='../bazar/';b.textContent='← Voltar à tabela';
+  b.style.cssText='position:fixed;left:14px;bottom:96px;z-index:60;background:#fff;color:#35461F;border:1.5px solid #35461F;border-radius:999px;padding:10px 18px;font:600 15px Quicksand,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)';
+  document.body.appendChild(b)});
+ let tI;const zera=()=>{clearTimeout(tI);tI=setTimeout(()=>location.href='../bazar/',180000)};
+ ['touchstart','click','keydown','scroll'].forEach(e=>addEventListener(e,zera,{passive:true}));zera();
+}
 const $=id=>document.getElementById(id);
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -200,8 +209,8 @@ if(pre){const i=D.lista.findIndex(p=>p.nome===pre); if(i>=0) setTimeout(()=>L.ch
 
 /* ---------- cliente ---------- */
 let cli=null; // {nome,zap,email,end,bairro,cidade}
-function lerCli(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){return null}}
-function gravarCli(c){try{localStorage.setItem(CHAVE,JSON.stringify(c))}catch(e){}}
+function lerCli(){if(BAZAR)return null;try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){return null}}
+function gravarCli(c){if(BAZAR)return;try{localStorage.setItem(CHAVE,JSON.stringify(c))}catch(e){}}
 function apagarCli(){try{localStorage.removeItem(CHAVE)}catch(e){}}
 function setCidade(v){const s=$('cidade');if(!v)return;if(![...s.options].some(o=>o.value===v)){const o=document.createElement('option');o.textContent=v;s.appendChild(o)}s.value=v}
 function modoConhecido(c){
@@ -288,7 +297,7 @@ $('enviar').onclick=()=>{
  const b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
  const qtd={}; D.lista.forEach((p,i)=>{if(q[i])qtd[p.nome]=q[i]});
  const end=usaCad?cli.end:v('end'), bairro=usaCad?cli.bairro:v('bairro'), cidade=usaCad?cli.cidade:v('cidade');
- const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:v('obs'),outra:v('outra'),qtd:qtd};
+ const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:(BAZAR?'[Bazar] ':'')+v('obs'),outra:v('outra'),qtd:qtd};
  post(dados).then(r=>{if(!r||!r.os)throw 0;
    const c={nome:dados.nome,zap:dados.zap,email:dados.email,end:outro?(cli.end||''):end,bairro:outro?(cli.bairro||''):bairro,cidade:outro?(cli.cidade||''):cidade};
    gravarCli(c); fim(r,dados)})
@@ -306,5 +315,11 @@ function fim(r,dados){
  $('btnzap').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg);
  $('form').style.display='none'; $('barra').style.display='none';
  $('fim').style.display='block'; scrollTo(0,0);
+ if(BAZAR){
+  $('fim').querySelector('.selo p').textContent='Que alegria ter você com a gente! A Kokelove vai te chamar no WhatsApp para confirmar o frete e enviar o Pix.';
+  $('btnzap').style.display='none'; const sp=$('btnzap').nextElementSibling; if(sp&&sp.tagName==='P')sp.textContent='Também enviamos o resumo para o seu e-mail.';
+  const v=document.createElement('a'); v.className='btn'; v.href='../bazar/'; v.textContent='Voltar à tabela'; v.style.marginTop='10px'; $('btnzap').after(v);
+  setTimeout(()=>location.href='../bazar/',90000);
+ }
 }
 </script></body></html>

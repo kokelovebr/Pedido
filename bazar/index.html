@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6EEDD">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kokelove · Tabela de preços</title>
+<link rel="icon" href="../assets/icone.png">
+<link rel="stylesheet" href="../assets/base.css?v=5">
+<style>
+html,body{height:100%}
+body{margin:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tela{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:16px 20px 12px;box-sizing:border-box}
+header{display:flex;align-items:center;gap:18px}
+header img.logo{height:38px;flex:none}
+header .tag{font-family:Caveat;font-weight:700;font-size:30px;color:var(--v);line-height:1;flex:1}
+header .tag small{display:block;font-family:Quicksand;font-weight:500;font-size:14px;color:var(--s);margin-top:4px;letter-spacing:.2px}
+.promo{flex:none;background:var(--v);color:var(--c);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;white-space:nowrap}
+.promo b{color:#E9D9A6}
+.tc{flex:none;border:1.5px solid var(--l);background:#fff;color:var(--s);border-radius:999px;width:38px;height:38px;font-size:18px;line-height:1;cursor:pointer}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:14px;min-height:0}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(53,70,31,.08);min-height:0}
+.card:active{transform:scale(.985)}
+.card .fig{flex:1;min-height:0}
+.card .fig img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:10px 14px 12px;flex:none}
+.card h3{margin:0;font-family:Caveat;font-weight:700;font-size:30px;line-height:1;color:var(--v)}
+.card .d{font-size:13px;color:var(--s);margin-top:3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .pr{display:flex;align-items:center;gap:8px;margin-top:6px}
+.card .pr .v{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.card .pr s{font-size:14px;color:#9a9884}
+.card .pr b{display:inline;font-size:27px;font-weight:700;color:var(--t);letter-spacing:-.3px}
+.card .pr i{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:var(--v);border:1.5px solid var(--l);border-radius:999px;padding:5px 12px}
+.siga{background:var(--v);color:var(--c);align-items:center;justify-content:center;text-align:center;padding:14px;gap:8px}
+.siga h3{color:var(--c);font-size:30px}
+.siga .qr{background:#fff;border-radius:14px;padding:8px;width:min(150px,40%);aspect-ratio:1}
+.siga .qr img{width:100%;height:100%;display:block}
+.siga p{margin:0;font-size:14px;font-weight:600;letter-spacing:.2px}
+.siga .bt{background:var(--c);color:var(--v);border-radius:999px;padding:10px 20px;font-weight:700;font-size:16px;text-decoration:none;margin-top:4px}
+footer{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;font-size:13px;color:var(--s)}
+footer span::before{content:'· ';color:var(--k)}
+footer span:first-child::before{content:''}
+@media (orientation:portrait){
+ .grade{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+ header .tag{font-size:22px}
+ .card .pr b{font-size:24px}
+}
+@media (max-height:620px) and (orientation:landscape){
+ .card h3{font-size:24px}.card .d{display:none}.card .fig::after{display:none}.so-baixo{display:inline!important}.card .pr b{font-size:22px}.siga .qr{width:min(110px,40%)}
+}
+</style>
+</head><body>
+<div class="tela">
+ <header>
+  <img class="logo" src="../assets/logo.png" alt="Kokelove">
+  <div class="tag">Kokedamas feitas à mão para presentear<small>Your piece of Love &amp; Nature.</small></div>
+  <div class="promo" id="promo" hidden>Preços especiais até <b>10/12</b></div>
+  <button class="tc" id="tc" type="button" aria-label="Tela cheia">⛶</button>
+ </header>
+ <main class="grade" id="grade"></main>
+ <footer>
+  <span>Toque na kokedama para encomendar</span>
+  <span>Encomendas com 1 semana de antecedência</span>
+  <span>Entregas no Rio e Grande Rio</span>
+  <span>Frete à parte</span>
+  <span class="so-baixo" style="display:none">Imagens meramente ilustrativas</span>
+ </footer>
+</div>
+<script src="../assets/config.js"></script>
+<script src="../assets/produtos.js?v=5"></script>
+<script>
+try{sessionStorage.setItem('kl_bazar','1');localStorage.removeItem('kl_cliente')}catch(e){}
+const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
+const P=KL_PRODUTOS.map(p=>Object.assign({},p)), G=document.getElementById('grade');
+function desenha(){
+ G.innerHTML='';
+ P.forEach(p=>{
+  const a=document.createElement('a');a.className='card';a.href='../pedido/?bazar=1&p='+encodeURIComponent(p.nome);
+  a.innerHTML='<div class="fig"><img alt=""></div><div class="b"><h3></h3><div class="d"></div><div class="pr"><span class="v"></span></div></div>';
+  a.querySelector('img').src='../assets/fotos/'+p.foto; a.querySelector('img').alt='Kokedama de '+p.nome;
+  if(/^(orquidea|anturio|bico-de-papagaio)/.test(p.foto))a.querySelector('.fig').classList.add('esc');
+  a.querySelector('h3').textContent=p.nome; a.querySelector('.d').textContent=p.desc;
+  a.querySelector('.v').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s> ':'')+'<b>'+R(p.atual)+'</b>';
+  G.appendChild(a)});
+ const s=document.createElement('div');s.className='card siga';
+ s.innerHTML='<h3>Siga a Kokelove</h3><div class="qr"><img src="../assets/qr-siga.png" alt="QR Code do Instagram"></div><p>@kokelovebrasil</p><a class="bt" href="../pedido/?bazar=1">Fazer encomenda</a>';
+ G.appendChild(s);
+ document.getElementById('promo').hidden=!P.some(p=>p.promo);
+}
+desenha();
+const atual=()=>fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
+ n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});desenha()}).catch(()=>{});
+atual(); setInterval(atual,15*60*1000);
+/* tela sempre acesa e tela cheia */
+let wl=null;const acorda=async()=>{try{if('wakeLock' in navigator&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};
+acorda();document.addEventListener('visibilitychange',acorda);addEventListener('pointerdown',acorda,{once:true});
+document.getElementById('tc').onclick=()=>{const d=document.documentElement;(document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d))};
+</script>
+</body></html>
