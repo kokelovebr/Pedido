@@ -78,7 +78,7 @@ input{width:100%;box-sizing:border-box;border:1.5px solid var(--l);border-radius
   <h1>Pague com Pix</h1>
   <div class="valor" id="pixValor"></div>
   <div class="qrbox"><img id="pixQr" alt="QR Code Pix"></div>
-  <p class="rec">Quem recebe: <b>kokelove</b> · InfinitePay</p>
+  <p class="rec">Quem recebe: <b>Marcelo Tristão</b> (Kokelove)<br>conta InfinitePay</p>
   <div class="passos" id="pixPassos"></div>
   <button class="btn" id="copiar" type="button">Copiar código Pix</button>
   <button class="btn claro" id="pago" type="button">Já paguei</button>
@@ -159,7 +159,7 @@ $('pagar').onclick=()=>{
  const qr=qrcode(0,'M');qr.addData(code);qr.make();$('pixQr').src=qr.createDataURL(8,2);
  $('pixValor').textContent=R(total);
  const itens=P.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean);
- $('pixPassos').innerHTML='<b>1.</b> Abra o app do seu banco → <b>Pix → Ler QR Code</b><br><b>2.</b> Confira o valor e o nome <b>kokelove</b> e confirme<br><b>3.</b> Mostre o comprovante para a Kokelove 🌿<br><span style="color:var(--s);font-size:13px">'+itens.join(' · ')+'</span>';
+ $('pixPassos').innerHTML='<b>1.</b> Abra o app do seu banco → <b>Pix → Ler QR Code</b><br><b>2.</b> Confira o valor e o nome <b>Marcelo Tristão</b> e confirme<br><b>3.</b> Mostre o comprovante para a Kokelove 🌿<br><span style="color:var(--s);font-size:13px">'+itens.join(' · ')+'</span>';
  atualPix={nsu,code,total,itens,nome:d.nome,zap:d.zap,qtd:P.reduce((o,p,i)=>{if(q[i])o[p.nome]=q[i];return o},{})};
  $('loja').style.display='none';$('barra').style.display='none';$('pix').style.display='block';scrollTo(0,0);
 };
