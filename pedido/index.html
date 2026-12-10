@@ -179,7 +179,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 </div>
 
 <script src="../assets/config.js?v=2"></script>
-<script src="../assets/produtos.js?v=8"></script>
+<script src="../assets/produtos.js?v=9"></script>
 <script src="../assets/kit.js?v=1"></script>
 <script src="../assets/carrinho.js?v=1" data-ui="0"></script>
 <script>
@@ -230,7 +230,7 @@ function montaCores(c,p,i){
  c.appendChild(box);
  const k0=qc[i].findIndex(x=>x>0); if(k0>=0)c.querySelector('img').src='../assets/fotos/'+p.cores[k0].foto;
 }
-function corTxt(i){const p=D.lista[i];if(!p.cores||!qc[i])return'';return p.cores.map((c,k)=>qc[i][k]?qc[i][k]+' '+c.nome.toLowerCase()+(qc[i][k]>1?'s':''):'').filter(Boolean).join(', ')}
+function corTxt(i){const p=D.lista[i];if(!p.cores||!qc[i])return'';return p.cores.map((c,k)=>qc[i][k]?qc[i][k]+' '+(qc[i][k]>1?c.nome.toLowerCase().replace(/m$/,'n')+'s':c.nome.toLowerCase()):'').filter(Boolean).join(', ')}
 function coresObs(){return D.lista.map((p,i)=>q[i]&&corTxt(i)?p.nome+': '+corTxt(i):'').filter(Boolean).join(' · ')}
 function precos(){D.lista.forEach((p,i)=>{L.children[i].querySelector('.preco').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s>':'')+'<b>'+R(p.atual)+'</b>'})}
 precos();

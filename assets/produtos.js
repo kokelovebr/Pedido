@@ -18,7 +18,8 @@ window.KL_PRODUTOS = [
   "cores": [
    {"nome": "Rosa", "hex": "#C2399B", "foto": "orquidea.jpg?v=5"},
    {"nome": "Branca", "hex": "#F7F4EC", "foto": "orquidea-branca.jpg?v=1"},
-   {"nome": "Amarela", "hex": "#E9C43F", "foto": "orquidea-amarela.jpg?v=1"}
+   {"nome": "Amarela", "hex": "#E9C43F", "foto": "orquidea-amarela.jpg?v=1"},
+   {"nome": "Arlequim", "hex": "radial-gradient(circle at 30% 32%, #A3247A 0 1.6px, transparent 2.2px), radial-gradient(circle at 66% 40%, #A3247A 0 1.8px, transparent 2.4px), radial-gradient(circle at 45% 70%, #A3247A 0 1.6px, transparent 2.2px), radial-gradient(circle at 72% 74%, #A3247A 0 1.2px, transparent 1.8px), #F7F4EC", "foto": "orquidea-arlequim.jpg?v=1"}
   ]
  },
  {
