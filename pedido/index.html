@@ -173,6 +173,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 <script src="../assets/config.js"></script>
 <script src="../assets/produtos.js?v=6"></script>
 <script src="../assets/kit.js?v=1"></script>
+<script src="../assets/carrinho.js?v=1" data-ui="0"></script>
 <script>
 const API=KL.api, ZAP=KL.zap, CHAVE='kl_cliente';
 /* Modo bazar (tablet compartilhado): não lembra o cliente no aparelho e volta para a tabela */
@@ -212,12 +213,17 @@ function atual(){let n=0,t=0;D.lista.forEach((p,i)=>{n+=q[i];t+=q[i]*p.atual;L.c
  $('total').textContent=(k&&!KIT.preco)?(t?R(t)+' + kit':'Kit: valor a confirmar'):R(t);
  const partes=[]; if(k)partes.push(k+(k>1?' kits':' kit')); if(n)partes.push(n+(n>1?' kokedamas':' kokedama'));
  $('qtdtxt').textContent=partes.length?partes.join(' + '):'Nenhuma kokedama escolhida';
- $('enviar').disabled=!(n||k||$('outra').value.trim())}
+ $('enviar').disabled=!(n||k||$('outra').value.trim());
+ if(typeof DASAC!=='undefined'&&DASAC){const l=[];if(k)l.push({tipo:'kit',qtd:k,planta:$('kitPlanta').value,vale:!!($('kitVale')&&$('kitVale').checked)});
+  D.lista.forEach((p,i)=>{if(q[i])l.push({tipo:'p',nome:p.nome,qtd:q[i],preco:p.atual})});Sacola.set(l)}}
 /* ---------- kit Kokelove Guardião (só com ?kit=1) ---------- */
 const KS=new URLSearchParams(location.search);
-const KIT=(KS.get('kit')==='1'&&window.KL_KIT)?KL_KIT:null; let kq=0;
-if(KIT){kq=1; const c=document.createElement('div'); c.className='card kitc sel';
- c.innerHTML='<div class="ft fig esc"><img alt="Kit Kokelove Guardião" width="760" height="432"></div><div class="b"><div><h3></h3><div class="d">Koke mini, tigelinha de banho e diário de 14 missões.</div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>1</span><button type="button" aria-label="Mais">+</button></div></div>'+
+const DASAC=!!(window.Sacola&&Sacola.ativo&&KS.get('sacola')==='1'); const SAC=DASAC?Sacola.itens():[];
+const kitS=SAC.find(x=>x.tipo==='kit');
+const KIT=((KS.get('kit')==='1'||kitS)&&window.KL_KIT)?KL_KIT:null; let kq=0;
+if(DASAC){SAC.filter(x=>x.tipo==='p').forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i<0)return;q[i]=x.qtd;L.children[i].querySelector('.qtd span').textContent=x.qtd})}
+if(KIT){kq=kitS?kitS.qtd:1; const c=document.createElement('div'); c.className='card kitc sel';
+ c.innerHTML='<div class="ft fig esc"><img alt="Kit Kokelove Guardião" width="760" height="432"></div><div class="b"><div><h3></h3><div class="d">Koke mini, tigelinha de banho e diário de 14 missões.</div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>'+kq+'</span><button type="button" aria-label="Mais">+</button></div></div>'+
   '<div class="opc"><div><label for="kitPlanta">Planta da Koke mini</label><select id="kitPlanta"></select></div>'+
   (KIT.vale?'<label class="op"><input type="checkbox" id="kitVale"><span><b>É vale-presente de Natal</b><small>Você recebe o vale por e-mail para entregar no Natal. O kit chega em janeiro, na data que você escolher abaixo.</small></span></label>':'')+'</div>';
  c.querySelector('img').src='../assets/'+KIT.foto; c.querySelector('h3').textContent=KIT.nome;
@@ -226,7 +232,9 @@ if(KIT){kq=1; const c=document.createElement('div'); c.className='card kitc sel'
  const [m,s,pl]=c.querySelectorAll('.qtd > *');
  m.onclick=()=>{kq=Math.max(0,kq-1);s.textContent=kq;c.classList.toggle('sel',kq>0);atual()}; pl.onclick=()=>{kq++;s.textContent=kq;c.classList.toggle('sel',kq>0);atual()};
  $('kitBox').appendChild(c);
- if(KS.get('vale')==='1'&&c.querySelector('#kitVale'))c.querySelector('#kitVale').checked=true;
+ if((KS.get('vale')==='1'||(kitS&&kitS.vale))&&c.querySelector('#kitVale'))c.querySelector('#kitVale').checked=true;
+ if(kitS&&kitS.planta)sel.value=kitS.planta;
+ sel.onchange=atual; if(c.querySelector('#kitVale'))c.querySelector('#kitVale').onchange=atual;
  document.querySelector('.sec').textContent='Seu kit';
  const s2=document.createElement('div');s2.className='sec';s2.textContent='Quer incluir uma kokedama?';$('lista').before(s2); s2.after($('tabela'));
 }
@@ -330,7 +338,7 @@ $('enviar').onclick=()=>{
  const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:(BAZAR?'[Bazar] ':'')+v('obs'),outra:novos.concat(v('outra')?[v('outra')]:[]).join(' · '),qtd:qtd};
  post(dados).then(r=>{if(!r||!r.os)throw 0;
    const c={nome:dados.nome,zap:dados.zap,email:dados.email,end:outro?(cli.end||''):end,bairro:outro?(cli.bairro||''):bairro,cidade:outro?(cli.cidade||''):cidade};
-   gravarCli(c); fim(r,dados)})
+   gravarCli(c); if(window.Sacola)Sacola.limpar(); fim(r,dados)})
  .catch(()=>{b.disabled=false;b.textContent='Fazer pedido';err.textContent='Não conseguimos enviar agora. Tente de novo em instantes ou chame a gente no WhatsApp '+KL.zapTexto+'.';err.style.display='block';err.scrollIntoView({block:'center'})});
 };
 function fim(r,dados){

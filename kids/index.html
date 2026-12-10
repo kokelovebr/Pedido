@@ -96,7 +96,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <a href="../" aria-label="Kokelove — início"><img src="../assets/logo.png" alt="kokelove" width="126" height="30"></a>
   <span class="kids">for Kids</span>
   <nav aria-label="Seções"><a href="#kit">O kit</a><a href="#como">Como funciona</a><a href="../turma/">A turma</a><a href="#escola">Escolas</a></nav>
-  <a class="btn" href="../pedido/?kit=1">Quero o kit</a>
+  <a class="btn" href="../pedido/?kit=1" data-kit-btn>Quero o kit</a>
 </div></header>
 
 <main>
@@ -107,7 +107,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
       <div class="eyebrow">Kokelove for Kids</div>
       <h1>Tela Off,<br>Natureza On!</h1>
       <p class="lead">Um kit para a criança desligar a tela por alguns minutos e cuidar de uma plantinha de verdade. Quem cuida vira Kokelove Guardião.</p>
-      <div class="acoes"><a class="btn" href="../pedido/?kit=1">Quero o kit</a><a class="btn claro" href="#kit">O que vem no kit</a></div>
+      <div class="acoes"><a class="btn" href="../pedido/?kit=1" data-kit-btn>Quero o kit</a><a class="btn claro" href="#kit">O que vem no kit</a></div>
     </div>
     <p class="preco" id="preco"></p>
   </div>
@@ -159,7 +159,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <section id="vale" hidden><div class="w">
   <div class="vale">
     <div><h2>Vai dar de presente no Natal?</h2><p>Peça como vale-presente. Você recebe o vale por e-mail para imprimir e entregar no Natal, e o kit chega em janeiro, fresquinho.</p></div>
-    <a class="btn" href="../pedido/?kit=1&amp;vale=1">Quero o vale-presente</a>
+    <a class="btn" href="../pedido/?kit=1&amp;vale=1" data-kit-btn="vale">Quero o vale-presente</a>
   </div>
 </div></section>
 
@@ -186,7 +186,9 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <a class="zapfix" id="zapfix" href="#" target="_blank" rel="noopener" aria-label="Fale com a Kokelove no WhatsApp"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
 <script src="../assets/config.js"></script>
+<script src="../assets/produtos.js?v=6"></script>
 <script src="../assets/kit.js?v=1"></script>
+<script src="../assets/carrinho.js?v=1"></script>
 <script>
 const zap=t=>'https://wa.me/'+KL.zap+'?text='+encodeURIComponent(t);
 const z=zap('Oi, Kokelove! 🌿 Vim pela página do Kit Kokelove Guardião.');
@@ -197,5 +199,6 @@ const K=window.KL_KIT||{};
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 document.getElementById('preco').innerHTML=K.preco?'<b>'+R(K.preco)+'</b>Kit completo. Frete à parte.':'<b>Valor em breve</b>Kit completo. Frete à parte.';
 if(K.vale) document.getElementById('vale').hidden=false;
+if(window.Sacola&&Sacola.ativo) document.querySelectorAll('[data-kit-btn]').forEach(b=>{if(!b.closest('.top'))b.setAttribute('data-sacola-kit',b.dataset.kitBtn||'')});
 </script>
 </body></html>

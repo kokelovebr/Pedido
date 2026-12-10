@@ -244,6 +244,8 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 <script src="assets/config.js"></script>
 <script src="assets/produtos.js?v=6"></script>
+<script src="assets/kit.js?v=1"></script>
+<script src="assets/carrinho.js?v=1"></script>
 <script>
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const zapUrl='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Vim pelo site.');
@@ -256,10 +258,12 @@ function desenha(){G.innerHTML='';
   a.querySelector('img').src='assets/fotos/'+p.foto; if(p.novo){const s=document.createElement('span');s.className='novo';s.textContent='Novidade';a.querySelector('.fig').appendChild(s)} if(/^(orquidea|anturio|bico-de-papagaio|zamioculca|jiboia|filodendro)/.test(p.foto))a.querySelector('.fig').classList.add('esc'); a.querySelector('img').alt='Kokedama de '+p.nome;
   a.querySelector('h3').textContent=p.nome; a.querySelector('.d').textContent=p.desc;
   a.querySelector('.pr span').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s>':'')+'<b>'+R(p.atual)+'</b>';
+  if(window.Sacola&&Sacola.ativo){a.querySelector('.pr i').textContent='Adicionar';a.onclick=e=>{e.preventDefault();Sacola.add({tipo:'p',nome:p.nome,preco:p.atual})}}
   G.appendChild(a)});
  const c=document.createElement('a');c.className='prod consulta';c.href=zapUrl;c.target='_blank';c.rel='noopener';
  c.innerHTML='<h3>Outra planta?</h3><p>Samambaia, jabuticabeira, costela-de-adão… Fazemos kokedamas com outras plantas, sob consulta.</p><div class="pr"><i>Consultar no WhatsApp</i></div>';
  G.appendChild(c)}
+if(window.Sacola&&Sacola.ativo)G.classList.add('com-sacola');
 desenha();
 fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
  n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});desenha()}).catch(()=>{});
