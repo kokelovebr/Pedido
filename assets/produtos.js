@@ -14,7 +14,12 @@ window.KL_PRODUTOS = [
   "preco": 149,
   "atual": 129.9,
   "promo": true,
-  "foto": "orquidea.jpg?v=5"
+  "foto": "orquidea.jpg?v=5",
+  "cores": [
+   {"nome": "Rosa", "hex": "#C2399B", "foto": "orquidea.jpg?v=5"},
+   {"nome": "Branca", "hex": "#F7F4EC", "foto": "orquidea-branca.jpg?v=1"},
+   {"nome": "Amarela", "hex": "#E9C43F", "foto": "orquidea-amarela.jpg?v=1"}
+  ]
  },
  {
   "nome": "Bromélia",

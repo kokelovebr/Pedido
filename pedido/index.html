@@ -29,6 +29,14 @@ header p{font-size:14px;color:var(--s);margin-top:8px;line-height:1.5}
 .qtd button{width:38px;height:38px;border:0;background:none;font-size:20px;color:var(--v);cursor:pointer;font-family:inherit}
 .qtd span{min-width:22px;text-align:center;font-weight:700}
 .card.sel{box-shadow:0 0 0 2px var(--v)}
+.card .cores{border-top:1px solid var(--l);padding:6px 16px 10px}
+.card .cor{display:flex;align-items:center;gap:10px;padding:6px 0}
+.card .cor + .cor{border-top:1px dashed var(--l)}
+.card .cor i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(35,42,23,.18)}
+.card .cor span.n{flex:1;font-size:15px;font-weight:600;color:var(--t)}
+.card .cor .qtd{transform:scale(.88);transform-origin:right center}
+.card .cores .tit{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--s);padding:6px 0 2px}
+
 .ft{position:relative}.ilu{position:absolute;right:10px;bottom:9px;font-size:10px;font-weight:500;color:#fff;background:rgba(35,42,23,.42);padding:3px 9px;border-radius:999px}
 .campos{background:#fff;border-radius:18px;padding:18px 16px}
 .campos+.campos{margin-top:12px}
@@ -171,7 +179,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 </div>
 
 <script src="../assets/config.js?v=2"></script>
-<script src="../assets/produtos.js?v=7"></script>
+<script src="../assets/produtos.js?v=8"></script>
 <script src="../assets/kit.js?v=1"></script>
 <script src="../assets/carrinho.js?v=1" data-ui="0"></script>
 <script>
@@ -194,7 +202,7 @@ const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 $('data').min=MIN;
 
 /* ---------- produtos ---------- */
-const D={lista:KL_PRODUTOS.map(p=>Object.assign({},p))}; const q={};
+const D={lista:KL_PRODUTOS.map(p=>Object.assign({},p))}; const q={}; const qc={};
 const L=$('lista');
 const pre=new URLSearchParams(location.search).get('p');
 D.lista.forEach((p,i)=>{q[i]=(pre&&pre===p.nome)?1:0; const c=document.createElement('div'); c.className='card';
@@ -203,7 +211,27 @@ D.lista.forEach((p,i)=>{q[i]=(pre&&pre===p.nome)?1:0; const c=document.createEle
  c.querySelector('h3').textContent=p.nome; c.querySelector('.d').textContent=p.desc;
  const [m,s,pl]=c.querySelectorAll('.qtd > *'); s.textContent=q[i];
  m.onclick=()=>{q[i]=Math.max(0,q[i]-1);s.textContent=q[i];atual()}; pl.onclick=()=>{q[i]++;s.textContent=q[i];atual()};
+ if(p.cores&&p.cores.length)montaCores(c,p,i);
  L.appendChild(c)});
+/* cores (ex.: orquídea rosa, branca, amarela) — a lista fica em assets/produtos.js */
+function montaCores(c,p,i){
+ qc[i]=p.cores.map(()=>0);
+ const corPre=new URLSearchParams(location.search).get('cor');
+ if(q[i]){let k=p.cores.findIndex(x=>corPre&&x.nome.toLowerCase()===corPre.toLowerCase());qc[i][k<0?0:k]=q[i]}
+ c.querySelector('.b .qtd').style.display='none';
+ const box=document.createElement('div');box.className='cores';box.innerHTML='<div class="tit">Escolha a cor</div>';
+ p.cores.forEach((cor,k)=>{const r=document.createElement('div');r.className='cor';
+  r.innerHTML='<i></i><span class="n"></span><div class="qtd"><button type="button" aria-label="Menos">−</button><span>'+qc[i][k]+'</span><button type="button" aria-label="Mais">+</button></div>';
+  r.querySelector('i').style.background=cor.hex||'#ccc'; r.querySelector('.n').textContent=cor.nome;
+  const [a,n,b]=r.querySelectorAll('.qtd > *');
+  const muda=d=>{qc[i][k]=Math.max(0,qc[i][k]+d);n.textContent=qc[i][k];q[i]=qc[i].reduce((x,y)=>x+y,0);if(d>0)c.querySelector('img').src='../assets/fotos/'+cor.foto;atual()};
+  a.onclick=()=>muda(-1); b.onclick=()=>muda(1); r.querySelector('i').onclick=r.querySelector('.n').onclick=()=>{c.querySelector('img').src='../assets/fotos/'+cor.foto};
+  box.appendChild(r)});
+ c.appendChild(box);
+ const k0=qc[i].findIndex(x=>x>0); if(k0>=0)c.querySelector('img').src='../assets/fotos/'+p.cores[k0].foto;
+}
+function corTxt(i){const p=D.lista[i];if(!p.cores||!qc[i])return'';return p.cores.map((c,k)=>qc[i][k]?qc[i][k]+' '+c.nome.toLowerCase()+(qc[i][k]>1?'s':''):'').filter(Boolean).join(', ')}
+function coresObs(){return D.lista.map((p,i)=>q[i]&&corTxt(i)?p.nome+': '+corTxt(i):'').filter(Boolean).join(' · ')}
 function precos(){D.lista.forEach((p,i)=>{L.children[i].querySelector('.preco').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s>':'')+'<b>'+R(p.atual)+'</b>'})}
 precos();
 fetch(API+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;n.lista.forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i>=0)Object.assign(D.lista[i],{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});KL.semPromo(D.lista);
@@ -215,13 +243,13 @@ function atual(){let n=0,t=0;D.lista.forEach((p,i)=>{n+=q[i];t+=q[i]*p.atual;L.c
  $('qtdtxt').textContent=partes.length?partes.join(' + '):'Nenhuma kokedama escolhida';
  $('enviar').disabled=!(n||k||$('outra').value.trim());
  if(typeof DASAC!=='undefined'&&DASAC){const l=[];if(k)l.push({tipo:'kit',qtd:k,planta:$('kitPlanta').value,vale:!!($('kitVale')&&$('kitVale').checked)});
-  D.lista.forEach((p,i)=>{if(q[i])l.push({tipo:'p',nome:p.nome,qtd:q[i],preco:p.atual})});Sacola.set(l)}}
+  D.lista.forEach((p,i)=>{if(q[i])l.push(Object.assign({tipo:'p',nome:p.nome,qtd:q[i],preco:p.atual},qc[i]?{cores:qc[i].slice()}:{}))});Sacola.set(l)}}
 /* ---------- kit Kokelove Guardião (só com ?kit=1) ---------- */
 const KS=new URLSearchParams(location.search);
 const DASAC=!!(window.Sacola&&Sacola.ativo&&KS.get('sacola')==='1'); const SAC=DASAC?Sacola.itens():[];
 const kitS=SAC.find(x=>x.tipo==='kit');
 const KIT=((KS.get('kit')==='1'||kitS)&&window.KL_KIT)?KL_KIT:null; let kq=0;
-if(DASAC){SAC.filter(x=>x.tipo==='p').forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i<0)return;q[i]=x.qtd;L.children[i].querySelector('.qtd span').textContent=x.qtd})}
+if(DASAC){SAC.filter(x=>x.tipo==='p').forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i<0)return;q[i]=x.qtd;L.children[i].querySelector('.qtd span').textContent=x.qtd;if(qc[i]){const cs=x.cores&&x.cores.length===qc[i].length?x.cores:qc[i].map((_,k)=>k?0:x.qtd);qc[i]=cs.slice();L.children[i].querySelectorAll('.cor .qtd span').forEach((e,k)=>e.textContent=cs[k]);const k0=cs.findIndex(v=>v>0);if(k0>=0)L.children[i].querySelector('img').src='../assets/fotos/'+D.lista[i].cores[k0].foto}})}
 if(KIT){kq=kitS?kitS.qtd:1; const c=document.createElement('div'); c.className='card kitc sel';
  c.innerHTML='<div class="ft fig esc"><img alt="Kit Kokelove Guardião" width="760" height="432"></div><div class="b"><div><h3></h3><div class="d">Koke mini, tigelinha de banho e diário de 14 missões.</div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>'+kq+'</span><button type="button" aria-label="Mais">+</button></div></div>'+
   '<div class="opc"><div><label for="kitPlanta">Planta da Koke mini</label><select id="kitPlanta"></select></div>'+
@@ -335,7 +363,7 @@ $('enviar').onclick=()=>{
  const qtd={}; const novos=[]; D.lista.forEach((p,i)=>{if(!q[i])return; if(p.novo)novos.push(q[i]+'× '+p.nome+' ('+R(p.atual)+' cada)'); else qtd[p.nome]=q[i]});
  if(kitTxt())novos.unshift(kitTxt());
  const end=usaCad?cli.end:v('end'), bairro=usaCad?cli.bairro:v('bairro'), cidade=usaCad?cli.cidade:v('cidade');
- const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:(BAZAR?'[Bazar] ':'')+v('obs'),outra:novos.concat(v('outra')?[v('outra')]:[]).join(' · '),qtd:qtd};
+ const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:(BAZAR?'[Bazar] ':'')+[coresObs(),v('obs')].filter(Boolean).join(' · '),outra:novos.concat(v('outra')?[v('outra')]:[]).join(' · '),qtd:qtd};
  post(dados).then(r=>{if(!r||!r.os)throw 0;
    const c={nome:dados.nome,zap:dados.zap,email:dados.email,end:outro?(cli.end||''):end,bairro:outro?(cli.bairro||''):bairro,cidade:outro?(cli.cidade||''):cidade};
    gravarCli(c); if(window.Sacola)Sacola.limpar(); fim(r,dados)})
@@ -343,7 +371,7 @@ $('enviar').onclick=()=>{
 };
 function fim(r,dados){
  const kt=kitTxt(); const resto=dados.outra&&kt?dados.outra.replace(kt,'').replace(/^ · /,''):dados.outra;
- const itens=(kt?[kt]:[]).concat(D.lista.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean)).concat(resto?['Sob consulta: '+resto]:[]);
+ const itens=(kt?[kt]:[]).concat(D.lista.map((p,i)=>q[i]?q[i]+'× '+p.nome+(corTxt(i)?' ('+corTxt(i)+')':''):'').filter(Boolean)).concat(resto?['Sob consulta: '+resto]:[]);
  let t=kitTotal();D.lista.forEach((p,i)=>t+=q[i]*p.atual);
  const ender=[dados.end,dados.bairro,dados.cidade].filter(Boolean).join(', ');
  const msg='Oi, Kokelove! 🌿 Acabei de fazer o pedido '+r.os+':\n'+itens.join('\n')+'\n\nSubtotal: '+R(t)+'\nNome: '+dados.nome+'\nData de entrega: '+BR(dados.data)+'\nEntrega: '+ender+(dados.obs?'\nObs.: '+dados.obs:'');
