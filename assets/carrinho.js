@@ -100,7 +100,7 @@
   const p=(window.KL_PRODUTOS||[]).find(y=>y.nome===x.nome);return p?BASE+'assets/fotos/'+p.foto:''}
  function desenha(){
   const l=ler(), L=pn.querySelector('.sac-lista'), pe=pn.querySelector('.sac-pe');L.innerHTML='';
-  if(!l.length){L.innerHTML='<div class="sac-vazia"><b>Sua sacola está vazia</b>Escolha uma kokedama ou o Kit Kokelove Guardião.<br><a class="btn" href="'+BASE+'#kokedamas">Ver kokedamas</a></div>';pe.hidden=true;return}
+  if(!l.length){L.innerHTML='<div class="sac-vazia"><b>Sua sacola está vazia</b>Escolha a sua kokedama.<br><a class="btn" href="'+BASE+'#kokedamas">Ver kokedamas</a></div>';pe.hidden=true;return}
   pe.hidden=false;let t=0,sem=false;
   l.forEach((x,i)=>{const d=document.createElement('div');d.className='sac-it';
    const nome=x.tipo==='kit'?((window.KL_KIT&&KL_KIT.nome)||'Kit Kokelove Guardião'):x.nome;
