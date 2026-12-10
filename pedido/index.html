@@ -74,6 +74,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .op small{color:var(--s)}
 .op:has(input:checked){border-color:var(--v);background:#FBFAF4}
 .oculto{display:none!important}
+/* kit (só aparece com ?kit=1) */
+.kitc .opc{padding:0 16px 16px;display:grid;gap:10px}
+.kitc .opc label{margin:0}
+.kitc .opc .op{margin-top:0}
+.kitc .pend{font-size:12.5px;color:#7A5A2E}
 #fim{display:none;text-align:center;padding:40px 16px 60px;max-width:560px;margin:0 auto}
 #fim h2{font-family:Caveat;font-weight:700;font-size:44px;color:var(--v);line-height:1}
 #fim p{font-size:15px;line-height:1.6;margin:14px auto 0;max-width:420px}
@@ -93,6 +98,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="tab-img"><img src="../assets/tabela-kokedamas.jpg?v=promo17" width="2160" height="3132" loading="lazy" alt="Tabela Nossas kokedamas: água, luz, flor, cuidado e preço de cada kokedama."><a href="../assets/tabela-kokedamas.jpg?v=pets2" target="_blank" rel="noopener">Abrir em tela cheia</a></div>
   </details>
+  <div id="kitBox"></div>
   <div id="lista"></div>
   <div class="campos"><label for="outra">Outra planta (sob consulta)</label><input id="outra" placeholder="Ex.: 2 samambaias (valor combinado com você)"></div>
 
@@ -166,6 +172,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 
 <script src="../assets/config.js"></script>
 <script src="../assets/produtos.js?v=6"></script>
+<script src="../assets/kit.js?v=1"></script>
 <script>
 const API=KL.api, ZAP=KL.zap, CHAVE='kl_cliente';
 /* Modo bazar (tablet compartilhado): não lembra o cliente no aparelho e volta para a tabela */
@@ -201,9 +208,31 @@ precos();
 fetch(API+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;n.lista.forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i>=0)Object.assign(D.lista[i],{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});
  D.lista.forEach((p,i)=>{L.children[i].querySelector('.d').textContent=p.desc});precos();atual()}).catch(()=>{});
 function atual(){let n=0,t=0;D.lista.forEach((p,i)=>{n+=q[i];t+=q[i]*p.atual;L.children[i].classList.toggle('sel',q[i]>0)});
- $('total').textContent=R(t);
- $('qtdtxt').textContent=n?n+(n>1?' kokedamas':' kokedama'):'Nenhuma kokedama escolhida';
- $('enviar').disabled=!(n||$('outra').value.trim())}
+ const k=(typeof kq!=='undefined'&&KIT)?kq:0; t+=k?kitTotal():0;
+ $('total').textContent=(k&&!KIT.preco)?(t?R(t)+' + kit':'Kit: valor a confirmar'):R(t);
+ const partes=[]; if(k)partes.push(k+(k>1?' kits':' kit')); if(n)partes.push(n+(n>1?' kokedamas':' kokedama'));
+ $('qtdtxt').textContent=partes.length?partes.join(' + '):'Nenhuma kokedama escolhida';
+ $('enviar').disabled=!(n||k||$('outra').value.trim())}
+/* ---------- kit Kokelove Guardião (só com ?kit=1) ---------- */
+const KS=new URLSearchParams(location.search);
+const KIT=(KS.get('kit')==='1'&&window.KL_KIT)?KL_KIT:null; let kq=0;
+if(KIT){kq=1; const c=document.createElement('div'); c.className='card kitc sel';
+ c.innerHTML='<div class="ft fig esc"><img alt="Kit Kokelove Guardião" width="760" height="432"></div><div class="b"><div><h3></h3><div class="d">Koke mini, tigelinha de banho e diário de 14 missões.</div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>1</span><button type="button" aria-label="Mais">+</button></div></div>'+
+  '<div class="opc"><div><label for="kitPlanta">Planta da Koke mini</label><select id="kitPlanta"></select></div>'+
+  (KIT.vale?'<label class="op"><input type="checkbox" id="kitVale"><span><b>É vale-presente de Natal</b><small>Você recebe o vale por e-mail para entregar no Natal. O kit chega em janeiro, na data que você escolher abaixo.</small></span></label>':'')+'</div>';
+ c.querySelector('img').src='../assets/'+KIT.foto; c.querySelector('h3').textContent=KIT.nome;
+ c.querySelector('.preco').innerHTML=KIT.preco?'<b>'+R(KIT.preco)+'</b>':'<span class="pend">Valor a confirmar no WhatsApp</span>';
+ const sel=c.querySelector('#kitPlanta'); KIT.plantas.forEach(n=>{const o=document.createElement('option');o.textContent=n;sel.appendChild(o)});
+ const [m,s,pl]=c.querySelectorAll('.qtd > *');
+ m.onclick=()=>{kq=Math.max(0,kq-1);s.textContent=kq;c.classList.toggle('sel',kq>0);atual()}; pl.onclick=()=>{kq++;s.textContent=kq;c.classList.toggle('sel',kq>0);atual()};
+ $('kitBox').appendChild(c);
+ if(KS.get('vale')==='1'&&c.querySelector('#kitVale'))c.querySelector('#kitVale').checked=true;
+ document.querySelector('.sec').textContent='Seu kit';
+ const s2=document.createElement('div');s2.className='sec';s2.textContent='Quer incluir uma kokedama?';$('lista').before(s2); s2.after($('tabela'));
+}
+function kitTxt(){if(!KIT||!kq)return'';const v=$('kitVale')&&$('kitVale').checked;
+ return kq+'× '+KIT.nome+' (Koke mini: '+$('kitPlanta').value+(v?' · vale-presente de Natal, kit em janeiro':'')+')'+(KIT.preco?' ('+R(KIT.preco)+' cada)':' (valor a confirmar)')}
+function kitTotal(){return KIT&&KIT.preco?kq*KIT.preco:0}
 $('outra').addEventListener('input',atual); atual();
 if(pre){const i=D.lista.findIndex(p=>p.nome===pre); if(i>=0) setTimeout(()=>L.children[i].scrollIntoView({block:'center'}),300)}
 
@@ -296,6 +325,7 @@ $('enviar').onclick=()=>{
  err.style.display='none';
  const b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
  const qtd={}; const novos=[]; D.lista.forEach((p,i)=>{if(!q[i])return; if(p.novo)novos.push(q[i]+'× '+p.nome+' ('+R(p.atual)+' cada)'); else qtd[p.nome]=q[i]});
+ if(kitTxt())novos.unshift(kitTxt());
  const end=usaCad?cli.end:v('end'), bairro=usaCad?cli.bairro:v('bairro'), cidade=usaCad?cli.cidade:v('cidade');
  const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:(BAZAR?'[Bazar] ':'')+v('obs'),outra:novos.concat(v('outra')?[v('outra')]:[]).join(' · '),qtd:qtd};
  post(dados).then(r=>{if(!r||!r.os)throw 0;
@@ -304,8 +334,9 @@ $('enviar').onclick=()=>{
  .catch(()=>{b.disabled=false;b.textContent='Fazer pedido';err.textContent='Não conseguimos enviar agora. Tente de novo em instantes ou chame a gente no WhatsApp '+KL.zapTexto+'.';err.style.display='block';err.scrollIntoView({block:'center'})});
 };
 function fim(r,dados){
- const itens=D.lista.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean).concat(dados.outra?['Sob consulta: '+dados.outra]:[]);
- let t=0;D.lista.forEach((p,i)=>t+=q[i]*p.atual);
+ const kt=kitTxt(); const resto=dados.outra&&kt?dados.outra.replace(kt,'').replace(/^ · /,''):dados.outra;
+ const itens=(kt?[kt]:[]).concat(D.lista.map((p,i)=>q[i]?q[i]+'× '+p.nome:'').filter(Boolean)).concat(resto?['Sob consulta: '+resto]:[]);
+ let t=kitTotal();D.lista.forEach((p,i)=>t+=q[i]*p.atual);
  const ender=[dados.end,dados.bairro,dados.cidade].filter(Boolean).join(', ');
  const msg='Oi, Kokelove! 🌿 Acabei de fazer o pedido '+r.os+':\n'+itens.join('\n')+'\n\nSubtotal: '+R(t)+'\nNome: '+dados.nome+'\nData de entrega: '+BR(dados.data)+'\nEntrega: '+ender+(dados.obs?'\nObs.: '+dados.obs:'');
  const res=$('resumo'); res.innerHTML='';

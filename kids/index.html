@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PÁGINA EM TESTE: o noindex abaixo impede que apareça no Google. Tirar no lançamento. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Kokelove for Kids · Tela Off, Natureza On!</title>
+<meta name="description" content="Kit Kokelove Guardião: uma Koke mini, uma tigelinha de banho e um diário de 14 missões para a criança desligar a tela e cuidar de uma plantinha de verdade.">
+<meta property="og:title" content="Kokelove for Kids · Tela Off, Natureza On!">
+<meta property="og:description" content="Kit Kokelove Guardião: Koke mini, tigelinha de banho e diário de 14 missões.">
+<meta property="og:image" content="https://kokelovebrasil.com.br/assets/kids/testeira.jpg">
+<link rel="icon" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/icone.png">
+<link rel="stylesheet" href="../assets/base.css?v=7">
+<style>
+:root{--ceu:#DCEFFA;--lima:#C8DA4A}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(246,238,221,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
+.top .w{display:flex;align-items:center;gap:18px;height:66px}
+.top img{height:30px;width:auto}
+.top .kids{font-family:Caveat;font-weight:700;font-size:26px;color:var(--v);line-height:1;margin-left:-8px;transform:translateY(3px)}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{font-size:14px;font-weight:600;color:var(--s);text-decoration:none;padding:8px 12px;border-radius:999px}
+.top nav a:hover{background:#fff;color:var(--v)}
+.top .btn{padding:11px 18px;font-size:14px}
+@media (max-width:820px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:420px){.top .kids{display:none}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--v)}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+section{padding:64px 0}
+.branco{background:rgba(255,255,255,.72)}
+.sec-h{max-width:660px}
+.sec-h h2{font-family:Caveat;font-weight:700;font-size:clamp(38px,5vw,52px);line-height:1;color:var(--v);margin-top:10px}
+.sec-h p{font-size:16px;line-height:1.6;color:var(--s);margin-top:12px}
+/* hero */
+.hero{padding:28px 0 60px;background:linear-gradient(180deg,var(--ceu) 0%,rgba(220,239,250,0) 100%)}
+.testeira{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(35,42,23,.55)}
+.testeira img{width:100%;height:auto}
+.hero-txt{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-top:34px}
+.hero h1{font-family:Caveat;font-weight:700;font-size:clamp(46px,6.4vw,74px);line-height:.95;color:var(--v);margin-top:12px}
+.hero .lead{font-size:17px;line-height:1.6;margin-top:16px;max-width:48ch}
+.hero .preco{font-size:15px;color:var(--s);line-height:1.6}
+.hero .preco b{display:block;font-family:Caveat;font-size:40px;line-height:1;color:var(--v)}
+@media (max-width:820px){.hero{padding:16px 0 44px}.testeira{border-radius:18px}.hero-txt{grid-template-columns:1fr;gap:24px;margin-top:22px}}
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.kit article{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--l)}
+.kit img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.kit .b{padding:18px 18px 20px}
+.kit .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lima);color:var(--v2);font-weight:700;font-size:14px}
+.kit h3{font-family:Caveat;font-weight:700;font-size:32px;line-height:1;color:var(--v);margin-top:10px}
+.kit p{font-size:14.5px;color:var(--s);line-height:1.6;margin-top:8px}
+@media (max-width:820px){.kit{grid-template-columns:1fr}.kit article{display:grid;grid-template-columns:130px 1fr}.kit img{height:100%}.kit .b{padding:14px 16px}}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;background:#fff;border-radius:20px;padding:22px 20px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--v);color:var(--c);font-weight:700;margin-bottom:12px}
+.passos b{display:block;font-size:16px;color:var(--v)}
+.passos span{display:block;font-size:14.5px;color:var(--s);margin-top:6px;line-height:1.55}
+@media (max-width:820px){.passos{grid-template-columns:1fr}}
+/* turma */
+.turma{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.turma a{background:#fff;border-radius:22px;padding:18px 16px 20px;text-align:center;text-decoration:none;color:inherit;box-shadow:0 1px 0 var(--l);transition:transform .2s,box-shadow .2s}
+.turma a:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(35,42,23,.45)}
+.turma img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto;border:4px solid var(--ceu)}
+.turma h3{font-family:Caveat;font-weight:700;font-size:30px;line-height:1;color:var(--v);margin-top:12px}
+.turma small{display:block;font-size:13px;font-weight:600;color:var(--s);margin-top:4px}
+@media (max-width:820px){.turma{grid-template-columns:1fr 1fr}}
+.mais{margin-top:22px}
+/* pais */
+.pais{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.pais .foto{border-radius:24px;overflow:hidden;box-shadow:0 26px 50px -34px rgba(35,42,23,.55)}
+.pais .foto img{width:100%;height:auto}
+.pais ul{list-style:none;margin-top:18px}
+.pais li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--l);font-size:15px;line-height:1.5}
+.pais li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--k);transform:translateY(-1px)}
+@media (max-width:820px){.pais{grid-template-columns:1fr}}
+/* vale */
+.vale{background:var(--v2);color:var(--c);border-radius:28px;padding:36px clamp(22px,5vw,52px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.vale h2{font-family:Caveat;font-weight:700;font-size:clamp(34px,4.4vw,46px);line-height:1}
+.vale p{font-size:15px;opacity:.88;margin-top:8px;max-width:52ch;line-height:1.55}
+.vale .btn{background:var(--c);color:var(--v2)}.vale .btn:hover{background:#fff}
+/* escola */
+.escola{background:#fff;border-radius:28px;padding:34px clamp(22px,5vw,52px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1.5px dashed var(--k)}
+.escola h2{font-family:Caveat;font-weight:700;font-size:clamp(34px,4.4vw,44px);line-height:1;color:var(--v)}
+.escola p{font-size:15px;color:var(--s);margin-top:8px;max-width:54ch;line-height:1.55}
+/* rodapé */
+footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255,255,.6)}
+.rod{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font-size:14px;color:var(--s);line-height:1.7}
+.rod img{height:34px;width:auto}
+.rod .sig{font-family:Caveat;font-weight:700;font-size:24px;color:var(--v);margin-top:10px}
+.rod h4{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--v);margin-bottom:8px}
+.rod a{text-decoration:none}.rod a:hover{color:var(--v);text-decoration:underline}
+.copy{font-size:12px;color:var(--s);margin-top:30px}
+@media (max-width:720px){.rod{grid-template-columns:1fr}}
+</style></head><body>
+
+<header class="top"><div class="w">
+  <a href="../" aria-label="Kokelove — início"><img src="../assets/logo.png" alt="kokelove" width="126" height="30"></a>
+  <span class="kids">for Kids</span>
+  <nav aria-label="Seções"><a href="#kit">O kit</a><a href="#como">Como funciona</a><a href="../turma/">A turma</a><a href="#escola">Escolas</a></nav>
+  <a class="btn" href="../pedido/?kit=1">Quero o kit</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <div class="testeira fig esc"><img src="../assets/kids/testeira.jpg" width="1297" height="505" alt="Kokelove for Kids. Turma do Kokelovio em: Tela Off, Natureza On! Ilustração com Tuiah, Kokelovio, Orkidea e Topete sob um céu azul."></div>
+  <div class="hero-txt">
+    <div>
+      <div class="eyebrow">Kokelove for Kids</div>
+      <h1>Tela Off,<br>Natureza On!</h1>
+      <p class="lead">Um kit para a criança desligar a tela por alguns minutos e cuidar de uma plantinha de verdade. Quem cuida vira Kokelove Guardião.</p>
+      <div class="acoes"><a class="btn" href="../pedido/?kit=1">Quero o kit</a><a class="btn claro" href="#kit">O que vem no kit</a></div>
+    </div>
+    <p class="preco" id="preco"></p>
+  </div>
+</div></section>
+
+<section id="kit"><div class="w">
+  <div class="sec-h"><div class="eyebrow">Kit Kokelove Guardião</div><h2>O que vem no kit</h2><p>Tudo o que a criança precisa para começar a cuidar, numa caixa pronta para presentear.</p></div>
+  <div class="kit">
+    <article><div class="fig esc"><img src="../assets/kids/mini.jpg" width="600" height="600" loading="lazy" alt="Kokedama mini com laço e tag de coração"></div><div class="b"><span class="n">1</span><h3>Koke mini</h3><p>Uma kokedama pequena, feita à mão, com planta considerada não tóxica: peperômia, fitônia, clorofito ou pilea.</p></div></article>
+    <article><div class="fig esc"><img src="../assets/kids/tigela.jpg" width="600" height="600" loading="lazy" alt="Tigelinha creme com a logo kokelove, 300 ml"></div><div class="b"><span class="n">2</span><h3>Tigelinha de banho</h3><p>Uma tigelinha de 300 ml para o banho da Koke. A criança aprende a regar sem bagunça e sem ajuda.</p></div></article>
+    <article><div class="fig esc"><img src="../assets/kids/diario.jpg" width="600" height="600" loading="lazy" alt="Capa do diário Tela Off, Natureza On! com a turma do Kokelovio"></div><div class="b"><span class="n">3</span><h3>Diário de 14 missões</h3><p>Missões curtas para olhar, tocar, contar, desenhar e perceber que a planta muda porque alguém cuidou dela.</p></div></article>
+  </div>
+</div></section>
+
+<section class="branco" id="como"><div class="w">
+  <div class="sec-h"><div class="eyebrow">Como funciona</div><h2>Cuidar sem obrigação</h2><p>Não é uma tarefa para terminar. É um convite para a criança se conectar com a natureza, no ritmo dela.</p></div>
+  <ol class="passos">
+    <li><b>A Koke chega</b><span>A Koke mini é apresentada pela turma do Kokelovio. A criança vira Kokelove Guardião dela.</span></li>
+    <li><b>Missões no seu ritmo</b><span>Uma missão curta por dia, ou quando der vontade. Cada página tem uma caixinha para marcar "Missão cumprida!".</span></li>
+    <li><b>Mostre a sua Koke</b><span>Os adultos podem postar a Koke com #KokeloveGuardiao. Mostre a planta e as mãos, sem o rosto da criança.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="w">
+  <div class="sec-h"><div class="eyebrow">Quem apresenta</div><h2>Kokelovio e sua turma</h2><p>Os personagens da Kokelove acompanham a criança nas missões do diário.</p></div>
+  <div class="turma">
+    <a href="../turma/#kokelovio"><img src="../assets/kids/kokelovio.jpg" width="480" height="480" loading="lazy" alt="Kokelovio"><h3>Kokelovio</h3><small>o desbravador</small></a>
+    <a href="../turma/#orkidea"><img src="../assets/kids/orkidea.jpg" width="480" height="480" loading="lazy" alt="Orkidea"><h3>Orkidea</h3><small>a exuberante</small></a>
+    <a href="../turma/#tuiah"><img src="../assets/kids/tuiah.jpg" width="480" height="480" loading="lazy" alt="Tuiah"><h3>Tuiah</h3><small>o tranquilo</small></a>
+    <a href="../turma/#topete"><img src="../assets/kids/topete.jpg" width="480" height="480" loading="lazy" alt="Topete"><h3>Topete</h3><small>o companheiro</small></a>
+  </div>
+  <div class="mais"><a class="btn claro" href="../turma/">Conheça a turma</a></div>
+</div></section>
+
+<section class="branco"><div class="w pais">
+  <div class="foto fig esc"><img src="../assets/kids/display.jpg" width="1434" height="1097" loading="lazy" alt="Display Kokelove for Kids com kokedamas mini, diários e a tigelinha"></div>
+  <div>
+    <div class="eyebrow">Para pais, avós e padrinhos</div>
+    <div class="sec-h"><h2>Um presente sem tela</h2></div>
+    <ul>
+      <li>Plantas consideradas não tóxicas, escolhidas para mãos pequenas</li>
+      <li>Kokedama feita à mão: pedidos com no mínimo 1 semana de antecedência</li>
+      <li>Entrega no Rio de Janeiro e Grande Rio, frete à parte</li>
+      <li>Chega embalado para presente, com tag "De / Para"</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="vale" hidden><div class="w">
+  <div class="vale">
+    <div><h2>Vai dar de presente no Natal?</h2><p>Peça como vale-presente. Você recebe o vale por e-mail para imprimir e entregar no Natal, e o kit chega em janeiro, fresquinho.</p></div>
+    <a class="btn" href="../pedido/?kit=1&amp;vale=1">Quero o vale-presente</a>
+  </div>
+</div></section>
+
+<section id="escola" style="padding-top:0"><div class="w">
+  <div class="escola">
+    <div><h2>Leve para a sua escola</h2><p>O Tela Off, Natureza On! também funciona em sala de aula, com uma Koke por criança e o diário como roteiro. Fale com a gente para montar o projeto.</p></div>
+    <a class="btn" id="zapEscola" href="#" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Falar sobre escolas</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="rod">
+    <div><img src="../assets/logo.png" alt="kokelove" width="143" height="34"><div class="sig">Your piece of Love &amp; Nature.</div><p>Kokedamas feitas à mão no Rio de Janeiro.</p></div>
+    <div><h4>Fale com a gente</h4>
+      <a id="rodZap" href="#" target="_blank" rel="noopener">WhatsApp (21) 97437-3020</a><br>
+      <a href="mailto:kokelove.br@gmail.com">kokelove.br@gmail.com</a><br>
+      <a href="../siga/">Instagram @kokelovebrasil</a></div>
+    <div><h4>Entregas</h4>Rio de Janeiro e Grande Rio.<br>Frete combinado no WhatsApp.<br>Pedidos com no mínimo 1 semana.</div>
+  </div>
+  <p class="copy">© <span id="ano">2026</span> Kokelove · Imagens meramente ilustrativas.</p>
+</div></footer>
+
+<a class="zapfix" id="zapfix" href="#" target="_blank" rel="noopener" aria-label="Fale com a Kokelove no WhatsApp"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/kit.js?v=1"></script>
+<script>
+const zap=t=>'https://wa.me/'+KL.zap+'?text='+encodeURIComponent(t);
+const z=zap('Oi, Kokelove! 🌿 Vim pela página do Kit Kokelove Guardião.');
+document.getElementById('zapfix').href=z; document.getElementById('rodZap').href=z;
+document.getElementById('zapEscola').href=zap('Oi, Kokelove! 🌿 Quero levar o Tela Off, Natureza On! para uma escola.');
+document.getElementById('ano').textContent=new Date().getFullYear();
+const K=window.KL_KIT||{};
+const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
+document.getElementById('preco').innerHTML=K.preco?'<b>'+R(K.preco)+'</b>Kit completo. Frete à parte.':'<b>Valor em breve</b>Kit completo. Frete à parte.';
+if(K.vale) document.getElementById('vale').hidden=false;
+</script>
+</body></html>
