@@ -16,6 +16,8 @@
  let contaFn=()=>{},avisoFn=()=>{};
  const gravar=l=>{set(localStorage,CH,JSON.stringify(l));contaFn()};
  const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
+ // Kit Guardião em teste: na sacola ele só aparece em /kids/ e no /pedido/. Para liberar no lançamento, troque por: const kitOk=true;
+ const kitOk=/\/(kids|pedido)\//.test(location.pathname), vis=x=>x.tipo!=='kit'||kitOk;
  const chave=x=>x.tipo==='kit'?'kit':'p:'+x.nome;
  const S=window.Sacola={ativo,base:BASE,
   itens:ler,
@@ -24,7 +26,7 @@
   add(it){if(!ativo)return;const l=ler();const e=l.find(x=>chave(x)===chave(it));
    if(e){e.qtd+=it.qtd||1;if(it.tipo==='kit'){if(it.vale)e.vale=true}}else l.push(Object.assign({qtd:1},it));
    gravar(l);avisoFn(it.tipo==='kit'?'Kit na sacola':it.nome+' na sacola')},
-  total(){return ler().reduce((n,x)=>n+x.qtd,0)},
+  total(){return ler().filter(vis).reduce((n,x)=>n+x.qtd,0)},
   abrir(){abrir()}
  };
  if(!ativo||!UI)return;
@@ -100,9 +102,9 @@
   const p=(window.KL_PRODUTOS||[]).find(y=>y.nome===x.nome);return p?BASE+'assets/fotos/'+p.foto:''}
  function desenha(){
   const l=ler(), L=pn.querySelector('.sac-lista'), pe=pn.querySelector('.sac-pe');L.innerHTML='';
-  if(!l.length){L.innerHTML='<div class="sac-vazia"><b>Sua sacola está vazia</b>Escolha a sua kokedama.<br><a class="btn" href="'+BASE+'#kokedamas">Ver kokedamas</a></div>';pe.hidden=true;return}
+  if(!l.filter(vis).length){L.innerHTML='<div class="sac-vazia"><b>Sua sacola está vazia</b>Escolha a sua kokedama.<br><a class="btn" href="'+BASE+'#kokedamas">Ver kokedamas</a></div>';pe.hidden=true;return}
   pe.hidden=false;let t=0,sem=false;
-  l.forEach((x,i)=>{const d=document.createElement('div');d.className='sac-it';
+  l.forEach((x,i)=>{if(!vis(x))return;const d=document.createElement('div');d.className='sac-it';
    const nome=x.tipo==='kit'?((window.KL_KIT&&KL_KIT.nome)||'Kit Kokelove Guardião'):x.nome;
    const pu=x.tipo==='kit'?(window.KL_KIT&&KL_KIT.preco):x.preco;
    if(pu)t+=pu*x.qtd;else sem=true;
