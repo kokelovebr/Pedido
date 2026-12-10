@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Kokelove · Tabela de preços</title>
 <link rel="icon" href="../assets/icone.png">
-<link rel="stylesheet" href="../assets/base.css?v=7">
+<link rel="stylesheet" href="../assets/base.css?v=8">
 <style>
 html,body{height:100%}
 body{margin:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -61,7 +61,7 @@ footer span:first-child::before{content:''}
  <header>
   <img class="logo" src="../assets/logo.png" alt="Kokelove">
   <div class="tag">Kokedamas feitas à mão para presentear<small>Your piece of Love &amp; Nature.</small></div>
-  <div class="promo" id="promo" hidden>Preços especiais até <b>17/12</b></div>
+  <div class="promo" id="promo" hidden>Preços especiais até <b class="promo-data">17/12</b></div>
   <button class="tc" id="tc" type="button" aria-label="Tela cheia">⛶</button>
  </header>
  <main class="grade" id="grade"></main>
@@ -73,8 +73,8 @@ footer span:first-child::before{content:''}
   <span>Imagens meramente ilustrativas</span>
  </footer>
 </div>
-<script src="../assets/config.js"></script>
-<script src="../assets/produtos.js?v=6"></script>
+<script src="../assets/config.js?v=2"></script>
+<script src="../assets/produtos.js?v=7"></script>
 <script>
 try{sessionStorage.setItem('kl_bazar','1');localStorage.removeItem('kl_cliente')}catch(e){}
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
@@ -96,7 +96,7 @@ function desenha(){
 }
 desenha();
 const atual=()=>fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
- n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});desenha()}).catch(()=>{});
+ n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});KL.semPromo(P);desenha()}).catch(()=>{});
 atual(); setInterval(atual,15*60*1000);
 /* tela sempre acesa e tela cheia */
 let wl=null;const acorda=async()=>{try{if('wakeLock' in navigator&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};

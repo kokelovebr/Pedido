@@ -93,3 +93,4 @@ window.KL_PRODUTOS = [
  "foto": "filodendro-birkin.jpg?v=1"
 }
 ];
+if(window.KL&&KL.semPromo)KL.semPromo(window.KL_PRODUTOS);

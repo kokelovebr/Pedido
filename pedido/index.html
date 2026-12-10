@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://kokelovebrasil.com.br/assets/og-pedido.jpg">
 <meta property="og:url" content="https://kokelovebrasil.com.br/pedido/">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/base.css?v=7">
+<link rel="stylesheet" href="../assets/base.css?v=8">
 <style>
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 130px}
 .topo{display:flex;align-items:center;justify-content:space-between;padding:14px 0 0;font-size:13px;font-weight:600}
@@ -153,6 +153,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     </div>
     <label for="data">Data de entrega <span class="req">*</span></label><input id="data" type="date">
     <p class="aviso">Prazo mínimo de 1 semana: cada kokedama é feita à mão para você.</p>
+    <p class="aviso aviso-natal so-promo" hidden>Para receber antes do Natal, faça seu pedido até <b class="promo-data">17/12</b>. Até lá, valem os preços da Promo Festas.</p>
     <label for="obs">Observações</label><textarea id="obs" rows="2" placeholder="Para quem é o presente, horário, portaria… (opcional)"></textarea>
     <div class="erro" id="erro"></div>
     <p class="info">Frete à parte: confirmamos o valor pelo WhatsApp e, em seguida, enviamos o Pix para o pagamento.</p>
@@ -170,8 +171,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   <div class="sig">Your piece of Love &amp; Nature.</div>
 </div>
 
-<script src="../assets/config.js"></script>
-<script src="../assets/produtos.js?v=6"></script>
+<script src="../assets/config.js?v=2"></script>
+<script src="../assets/produtos.js?v=7"></script>
 <script src="../assets/kit.js?v=1"></script>
 <script src="../assets/carrinho.js?v=1" data-ui="0"></script>
 <script>
@@ -206,7 +207,7 @@ D.lista.forEach((p,i)=>{q[i]=(pre&&pre===p.nome)?1:0; const c=document.createEle
  L.appendChild(c)});
 function precos(){D.lista.forEach((p,i)=>{L.children[i].querySelector('.preco').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s>':'')+'<b>'+R(p.atual)+'</b>'})}
 precos();
-fetch(API+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;n.lista.forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i>=0)Object.assign(D.lista[i],{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});
+fetch(API+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;n.lista.forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i>=0)Object.assign(D.lista[i],{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});KL.semPromo(D.lista);
  D.lista.forEach((p,i)=>{L.children[i].querySelector('.d').textContent=p.desc});precos();atual()}).catch(()=>{});
 function atual(){let n=0,t=0;D.lista.forEach((p,i)=>{n+=q[i];t+=q[i]*p.atual;L.children[i].classList.toggle('sel',q[i]>0)});
  const k=(typeof kq!=='undefined'&&KIT)?kq:0; t+=k?kitTotal():0;

@@ -7,5 +7,16 @@ window.KL = {
   zap: '5521974373020',
   zapTexto: '(21) 97437-3020',
   email: 'kokelove.br@gmail.com',
+  // Último dia da Promo Festas (horário do Rio). No dia seguinte o site volta sozinho ao preço cheio.
+  promoAte: '2026-12-17',
   api: 'https://script.google.com/macros/s/AKfycbyNbGJhBDS9WP8kTfOo0nV-3DLWWVVq2QpuI9a8ksqDs1ItTk-Hz6CmSTRB_de2BrMU-Q/exec'
 };
+
+// Promoção: ativa até o fim do dia KL.promoAte (Rio, UTC-3).
+KL.promoAtiva=function(){return Date.now()<new Date(KL.promoAte+'T23:59:59-03:00').getTime()};
+// Depois da data, preço cheio: atual = preco e sem riscado.
+KL.semPromo=function(lista){if(KL.promoAtiva())return lista;lista.forEach(function(p){if(p.promo){p.atual=p.preco;p.promo=false}});return lista};
+// Avisos da promoção: elementos com a classe "so-promo" só aparecem enquanto ela vale.
+document.addEventListener('DOMContentLoaded',function(){var on=KL.promoAtiva();
+ document.querySelectorAll('.so-promo').forEach(function(e){e.hidden=!on});
+ document.querySelectorAll('.promo-data').forEach(function(e){var d=KL.promoAte.split('-');e.textContent=d[2]+'/'+d[1]})});
