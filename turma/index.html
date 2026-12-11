@@ -24,12 +24,12 @@ body{background-color:var(--c)}
 .p{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;background:#fff;border-radius:26px;padding:22px;box-shadow:0 1px 0 var(--l);scroll-margin-top:20px}
 .p:nth-child(even){grid-template-columns:1fr 200px}
 .p:nth-child(even) img{order:2}
-.p img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid var(--ceu)}
+.p img{display:block;width:200px;height:280px;object-fit:contain;object-position:center bottom;background:var(--ceu);border-radius:20px;padding:16px 12px 8px}
 .p h2{font-family:Caveat;font-weight:700;font-size:48px;line-height:1;color:var(--v)}
 .p .ap{display:inline-block;background:var(--lima);color:var(--v2);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-top:8px}
 .p p{font-size:15.5px;line-height:1.6;margin-top:12px}
 .p .fala{font-family:Caveat;font-weight:700;font-size:24px;color:var(--v);margin-top:10px;line-height:1.15}
-@media (max-width:640px){.p,.p:nth-child(even){grid-template-columns:1fr;text-align:center}.p:nth-child(even) img{order:0}.p img{margin:0 auto;width:160px;height:160px}}
+@media (max-width:640px){.p,.p:nth-child(even){grid-template-columns:1fr;text-align:center}.p:nth-child(even) img{order:0}.p img{margin:0 auto;width:190px;height:260px}}
 .vem{text-align:center;font-size:15px;color:var(--s);padding:16px 0 6px}
 .vem b{font-family:Caveat;font-size:26px;color:var(--v);display:block}
 .adultos{margin:34px 0 0;background:var(--v2);color:var(--c);border-radius:26px;padding:30px clamp(20px,5vw,44px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -53,22 +53,22 @@ footer a{text-decoration:none;color:var(--v);font-weight:600}
 
 <main class="w">
   <div class="lista">
-    <article class="p" id="kokelovio"><img src="../assets/kids/kokelovio.jpg" width="480" height="480" alt="Kokelovio, de cabelo de folhas pontudas e mochila amarela, segurando uma Koke mini">
+    <article class="p" id="kokelovio"><img src="../assets/kids/kokelovio-corpo.webp" width="430" height="680" alt="Kokelovio, de cabelo de folhas pontudas e mochila amarela, segurando uma Koke mini">
       <div><h2>Kokelovio</h2><span class="ap">o desbravador</span>
       <p>Curioso, inquieto e corajoso. Quer sempre saber o que existe depois da próxima curva. É ele quem faz as perguntas e chama a turma para a aventura.</p>
       <div class="fala">"Bora descobrir o que tem ali?"</div></div></article>
 
-    <article class="p" id="orkidea"><img src="../assets/kids/orkidea.jpg" width="480" height="480" alt="Orkidea, com uma orquídea rosa na cabeça e as mãos no rosto">
+    <article class="p" id="orkidea"><img src="../assets/kids/orkidea-corpo.webp" width="430" height="680" alt="Orkidea, com uma orquídea rosa na cabeça e as mãos no rosto">
       <div><h2>Orkidea</h2><span class="ap">a exuberante</span>
       <p>Criativa e cheia de energia. Ama flores, cores e uma boa novidade. Quando alguma coisa é bonita, ela é a primeira a notar.</p>
       <div class="fala">"Olha que cor linda essa folha nova!"</div></div></article>
 
-    <article class="p" id="tuiah"><img src="../assets/kids/tuiah.jpg" width="480" height="480" alt="Tuiah, de cabelo de tuia, sorrindo com os braços cruzados">
+    <article class="p" id="tuiah"><img src="../assets/kids/tuiah-corpo.webp" width="430" height="680" alt="Tuiah, de cabelo de tuia, sorrindo com os braços cruzados">
       <div><h2>Tuiah</h2><span class="ap">o tranquilo</span>
       <p>Sereno e observador. Fala pouco, mas quando fala, todo mundo ri. Lembra a turma que o caminho também faz parte da aventura.</p>
       <div class="fala">"Sem pressa. A planta também não tem."</div></div></article>
 
-    <article class="p" id="topete"><img src="../assets/kids/topete.jpg" width="480" height="480" alt="Topete, um pica-pau branco de asas verdes e topete vermelho">
+    <article class="p" id="topete"><img src="../assets/kids/topete-corpo.webp" width="430" height="680" alt="Topete, um pica-pau branco de asas verdes e topete vermelho">
       <div><h2>Topete</h2><span class="ap">o companheiro</span>
       <p>Um pica-pau esperto e levado, inseparável do Kokelovio. Não fala nada, mas adora aparecer. Dá para achar o Topete escondido nas ilustrações do diário?</p></div></article>
   </div>
