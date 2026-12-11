@@ -3,7 +3,8 @@
 <script>
 const f=new URLSearchParams(location.search).get('f')||'Kokelove-post4-promo-prorrogada.jpg';
 fetch(f+'?x='+Date.now()).then(r=>r.blob()).then(b=>{
- if(!window.opener){document.getElementById('s').textContent='Sem janela de origem.';return}
- window.opener.postMessage({kl:1,name:f,blob:b},'https://www.instagram.com');
- document.getElementById('s').textContent='Imagem enviada ('+b.size+' bytes).';setTimeout(()=>window.close(),800)});
+ const alvo=window.opener||(window.parent!==window?window.parent:null);
+ if(!alvo){document.getElementById('s').textContent='Sem janela de origem.';return}
+ alvo.postMessage({kl:1,name:f,blob:b},'https://www.instagram.com');
+ document.getElementById('s').textContent='Imagem enviada ('+b.size+' bytes).';if(window.opener)setTimeout(()=>window.close(),800)});
 </script>
