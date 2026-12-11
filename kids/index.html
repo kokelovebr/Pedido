@@ -143,6 +143,33 @@ section{padding:64px 0}
 @media (max-width:980px){.memoria{grid-template-columns:repeat(4,1fr);max-width:560px}}
 @media (max-width:420px){.memoria{gap:8px}.mc .lado{border-radius:10px;border-width:2px}}
 @media (prefers-reduced-motion:reduce){.mc .in{transition:none}.mc.par .rosto,.mc.erro .rosto{animation:none}}
+/* encontre o Topete */
+.ot{margin-top:72px}
+.ot-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ot-h h2{font-family:Caveat;font-weight:700;font-size:48px;line-height:1;color:var(--v);margin-top:6px}
+.ot-h p{color:var(--s);margin-top:10px;max-width:520px}
+.ot-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ot-status span{font-size:14px;font-weight:600;color:var(--s)}
+.ot-cena{position:relative;margin-top:24px;border-radius:24px;overflow:hidden;cursor:crosshair;box-shadow:0 30px 60px -40px rgba(35,42,23,.6);border:4px solid #fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:none}
+.ot-cena:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+.ot-cena img{display:block;width:100%;height:auto}
+.ot-cena .cor{position:absolute;inset:0;clip-path:circle(0% at var(--x,26%) var(--y,27%));transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
+.ot-cena.achou .cor{clip-path:circle(150% at var(--x,26%) var(--y,27%))}
+.ot-cena.achou{cursor:default}
+.ot-achou{position:absolute;left:26%;top:27.2%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;border:4px solid var(--lima);box-shadow:0 0 0 6px rgba(255,255,255,.75);opacity:0;pointer-events:none;transition:opacity .4s .2s,transform .6s .2s cubic-bezier(.2,1.6,.4,1)}
+.ot-cena.achou .ot-achou{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.ot-cena.dica .ot-achou{opacity:.9;transform:translate(-50%,-50%) scale(2.6);border-style:dashed;box-shadow:none;transition:opacity .4s,transform .6s}
+.ot-erro{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #E0584C;pointer-events:none;animation:oterro .6s ease-out forwards}
+@keyframes oterro{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.ot-fim{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;background:var(--v2);color:var(--c);border-radius:20px;padding:16px 22px}
+.ot-fim[hidden],.ot-status .btn[hidden]{display:none}
+.ot-status .pisca{animation:pisca 1.2s ease-in-out 3}
+@keyframes pisca{50%{transform:scale(1.08);background:var(--lima)}}
+.ot-fim strong{font-family:Caveat;font-size:32px;line-height:1}
+.ot-fim span{font-size:14px;opacity:.9}
+.ot-fim .btn{margin-left:auto;background:var(--c);color:var(--v2)}
+@media (max-width:600px){.ot-h h2{font-size:38px}.ot-cena{border-radius:16px;border-width:3px}.ot-fim .btn{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.ot-cena .cor,.ot-achou{transition:none}}
 /* pais */
 .pais{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
 .pais .foto{border-radius:24px;overflow:hidden;box-shadow:0 26px 50px -34px rgba(35,42,23,.55)}
@@ -264,6 +291,19 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     <button class="btn" type="button" id="m-de-novo">Jogar de novo</button>
   </div>
   <div class="m-acoes"><button class="btn claro" type="button" id="m-reinicia">Embaralhar de novo</button></div>
+
+  <div class="ot" id="ot">
+    <div class="ot-h">
+      <div><div class="eyebrow">Área Fun</div><h2>Onde está o Topete?</h2><p>O Topete se escondeu no meio das plantas. Ache ele e toque em cima: a cena inteira ganha cor!</p></div>
+      <div class="ot-status" aria-live="polite"><span id="ot-msg">Procurando…</span><button class="btn claro" type="button" id="ot-dica">Me dá uma dica</button></div>
+    </div>
+    <div class="ot-cena" id="ot-cena" role="button" tabindex="0" aria-label="Cena para encontrar o Topete. Toque onde você acha que ele está.">
+      <img class="pb" src="../assets/kids/topete-pb.webp" width="1536" height="1024" loading="lazy" alt="Desenho em preto e branco do viveiro com a turma do Kokelovio procurando o Topete">
+      <img class="cor" src="../assets/kids/topete-cor.webp" width="1536" height="1024" loading="lazy" alt="A mesma cena colorida">
+      <span class="ot-achou" aria-hidden="true"></span>
+    </div>
+    <div class="ot-fim" id="ot-fim" hidden><strong>Achou o Topete!</strong> <span id="ot-res"></span> <button class="btn" type="button" id="ot-de-novo">Brincar de novo</button></div>
+  </div>
 </div></section>
 
 <section class="branco"><div class="w pais">
@@ -403,6 +443,36 @@ document.querySelectorAll('.carta').forEach(function(c){
   });
   var img=box.querySelector('img');if(img.complete)desenha();else img.addEventListener('load',desenha);
   window.addEventListener('resize',desenha);if(document.fonts)document.fonts.ready.then(desenha);
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById('ot-cena');if(!c)return;
+  var msg=document.getElementById('ot-msg'),fim=document.getElementById('ot-fim'),res=document.getElementById('ot-res'),dica=document.getElementById('ot-dica');
+  var ALVO={x:400/1536,y:279/1024,r:68/1536},tent=0,feito=false;
+  var frases=['Hmm, aí não…','Quase! Continua procurando.','O Topete é bom de esconde-esconde!','Olha bem no meio das folhas…'];
+  function achou(px,py){
+    feito=true;c.style.setProperty('--x',(px*100)+'%');c.style.setProperty('--y',(py*100)+'%');
+    c.classList.remove('dica');c.classList.add('achou');msg.textContent='Você achou!';dica.hidden=true;
+    res.textContent=tent===0?'De primeira! Olho de Guardião.':'Foram '+(tent+1)+' toques. A cena ganhou cor!';
+    setTimeout(function(){fim.hidden=false},1200);
+  }
+  function toque(e){
+    if(feito)return;
+    var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    var dx=(px-ALVO.x)*r.width,dy=(py-ALVO.y)*r.height,lim=Math.max(ALVO.r*r.width,26);
+    if(Math.sqrt(dx*dx+dy*dy)<=lim){achou(px,py);return}
+    tent++;msg.textContent=frases[(tent-1)%frases.length];
+    var o=document.createElement('span');o.className='ot-erro';o.style.left=(px*100)+'%';o.style.top=(py*100)+'%';c.appendChild(o);setTimeout(function(){o.remove()},650);
+    if(tent===4)dica.classList.add('pisca');
+  }
+  c.addEventListener('click',toque);
+  c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!feito){e.preventDefault();var r=c.getBoundingClientRect();achou(ALVO.x,ALVO.y)}});
+  dica.addEventListener('click',function(){c.classList.add('dica');msg.textContent='Ele está dentro do círculo tracejado!'});
+  document.getElementById('ot-de-novo').addEventListener('click',function(){
+    feito=false;tent=0;c.classList.remove('achou','dica');fim.hidden=true;dica.hidden=false;msg.textContent='Procurando…';
+    c.scrollIntoView({behavior:'smooth',block:'center'});
+  });
 })();
 </script>
 </body></html>
