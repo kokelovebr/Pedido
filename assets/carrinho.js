@@ -116,7 +116,7 @@
    m.onclick=()=>{l[i].qtd=Math.max(0,l[i].qtd-1);S.set(l);desenha()};p.onclick=()=>{l[i].qtd++;S.set(l);desenha()};
    d.querySelector('.sac-rm').onclick=()=>{l[i].qtd=0;S.set(l);desenha()};
    if(x.tipo==='kit'&&window.KL_KIT){const o=document.createElement('div');o.className='sac-op';
-    o.innerHTML='<label>Planta da Koke mini<select></select></label>'+(KL_KIT.vale?'<label class="ck"><input type="checkbox"><span>É vale-presente de Natal (o kit chega em janeiro)</span></label>':'');
+    o.innerHTML='<label>Planta da Mini Kokedama<select></select></label>'+(KL_KIT.vale?'<label class="ck"><input type="checkbox"><span>É vale-presente de Natal (o kit chega em janeiro)</span></label>':'');
     const s=o.querySelector('select');KL_KIT.plantas.forEach(n=>{const op=document.createElement('option');op.textContent=n;s.appendChild(op)});
     if(x.planta)s.value=x.planta;s.onchange=()=>{l[i].planta=s.value;S.set(l)};
     const c=o.querySelector('input');if(c){c.checked=!!x.vale;c.onchange=()=>{l[i].vale=c.checked;S.set(l)}}

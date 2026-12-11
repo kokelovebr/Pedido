@@ -181,7 +181,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 <script src="../assets/config.js?v=2"></script>
 <script src="../assets/produtos.js?v=9"></script>
 <script src="../assets/kit.js?v=1"></script>
-<script src="../assets/carrinho.js?v=3" data-ui="0"></script>
+<script src="../assets/carrinho.js?v=4" data-ui="0"></script>
 <script>
 const API=KL.api, ZAP=KL.zap, CHAVE='kl_cliente';
 /* Modo bazar (tablet compartilhado): não lembra o cliente no aparelho e volta para a tabela */
@@ -251,8 +251,8 @@ const kitS=SAC.find(x=>x.tipo==='kit');
 const KIT=((KS.get('kit')==='1'||kitS)&&window.KL_KIT)?KL_KIT:null; let kq=0;
 if(DASAC){SAC.filter(x=>x.tipo==='p').forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);if(i<0)return;q[i]=x.qtd;L.children[i].querySelector('.qtd span').textContent=x.qtd;if(qc[i]){const cs=x.cores&&x.cores.length===qc[i].length?x.cores:qc[i].map((_,k)=>k?0:x.qtd);qc[i]=cs.slice();L.children[i].querySelectorAll('.cor .qtd span').forEach((e,k)=>e.textContent=cs[k]);const k0=cs.findIndex(v=>v>0);if(k0>=0)L.children[i].querySelector('img').src='../assets/fotos/'+D.lista[i].cores[k0].foto}})}
 if(KIT){kq=kitS?kitS.qtd:1; const c=document.createElement('div'); c.className='card kitc sel';
- c.innerHTML='<div class="ft fig esc"><img alt="Kit Kokelove Guardião" width="760" height="432"></div><div class="b"><div><h3></h3><div class="d">Koke mini, tigelinha de banho e diário de 14 missões.</div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>'+kq+'</span><button type="button" aria-label="Mais">+</button></div></div>'+
-  '<div class="opc"><div><label for="kitPlanta">Planta da Koke mini</label><select id="kitPlanta"></select></div>'+
+ c.innerHTML='<div class="ft fig esc"><img alt="Kit Kokelove Guardião" width="760" height="432"></div><div class="b"><div><h3></h3><div class="d">Mini Kokedama, cumbuca de banho e livreto Koke Guardião, com 14 missões.</div><div class="preco"></div></div><div class="qtd"><button type="button" aria-label="Menos">−</button><span>'+kq+'</span><button type="button" aria-label="Mais">+</button></div></div>'+
+  '<div class="opc"><div><label for="kitPlanta">Planta da Mini Kokedama</label><select id="kitPlanta"></select></div>'+
   (KIT.vale?'<label class="op"><input type="checkbox" id="kitVale"><span><b>É vale-presente de Natal</b><small>Você recebe o vale por e-mail para entregar no Natal. O kit chega em janeiro, na data que você escolher abaixo.</small></span></label>':'')+'</div>';
  c.querySelector('img').src='../assets/'+KIT.foto; c.querySelector('h3').textContent=KIT.nome;
  c.querySelector('.preco').innerHTML=KIT.preco?'<b>'+R(KIT.preco)+'</b>':'<span class="pend">Valor a confirmar no WhatsApp</span>';
@@ -267,7 +267,7 @@ if(KIT){kq=kitS?kitS.qtd:1; const c=document.createElement('div'); c.className='
  const s2=document.createElement('div');s2.className='sec';s2.textContent='Quer incluir uma kokedama?';$('lista').before(s2); s2.after($('tabela'));
 }
 function kitTxt(){if(!KIT||!kq)return'';const v=$('kitVale')&&$('kitVale').checked;
- return kq+'× '+KIT.nome+' (Koke mini: '+$('kitPlanta').value+(v?' · vale-presente de Natal, kit em janeiro':'')+')'+(KIT.preco?' ('+R(KIT.preco)+' cada)':' (valor a confirmar)')}
+ return kq+'× '+KIT.nome+' (Mini Kokedama: '+$('kitPlanta').value+(v?' · vale-presente de Natal, kit em janeiro':'')+')'+(KIT.preco?' ('+R(KIT.preco)+' cada)':' (valor a confirmar)')}
 function kitTotal(){return KIT&&KIT.preco?kq*KIT.preco:0}
 $('outra').addEventListener('input',atual); atual();
 if(pre){const i=D.lista.findIndex(p=>p.nome===pre); if(i>=0) setTimeout(()=>L.children[i].scrollIntoView({block:'center'}),300)}
