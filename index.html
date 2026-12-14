@@ -94,6 +94,24 @@ section{padding:64px 0}
 .tabela-link small{display:block;color:var(--s);font-size:13px;margin-top:2px;line-height:1.4}
 .tabela-link .seta{margin-left:auto;flex:none;color:var(--v)}
 .tabela-link summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.tabela-link summary::-webkit-details-marker{display:none}.tabela-link .seta{transition:transform .25s}.tabela-link[open] .seta{transform:rotate(180deg)}.tabela-link[open]{max-width:780px}.tab-img{margin-top:14px;border-top:1px solid var(--l);padding-top:14px;text-align:center}.tab-img img{width:100%;height:auto;border-radius:12px}.tab-img a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--v)}
+/* onde a kokelove mora */
+.moradas[hidden]{display:none}
+.mor-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mor-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px;list-style:none}
+.mor-grade li{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--l)}
+.mor-grade img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--l)}
+.mor-grade .leg{padding:12px 16px 14px}
+.mor-grade b{display:block;font-family:Caveat;font-weight:700;font-size:26px;line-height:1;color:var(--v)}
+.mor-grade small{display:block;font-size:13px;color:var(--s);margin-top:5px;line-height:1.4}
+.mor-envie{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-top:22px;background:var(--c);border:1.5px dashed var(--k);border-radius:20px;padding:16px 20px}
+.mor-envie p{font-size:14.5px;color:var(--s);line-height:1.5}
+.mor-envie p b{color:var(--v)}
+.mor-envie .btn{padding:11px 18px;font-size:14px}
+@media (max-width:900px){.mor-grade{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.mor-grade{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:14px;margin:26px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+ .mor-grade::-webkit-scrollbar{display:none}
+ .mor-grade li{flex:0 0 72%;scroll-snap-align:start}
+ .mor-envie{flex-direction:column;align-items:stretch;text-align:center}}
 /* passos */
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;list-style:none;counter-reset:p}
 .passos li{counter-increment:p;background:#fff;border-radius:20px;padding:20px 18px}
@@ -146,7 +164,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <nav aria-label="Seções"><a href="#kokedamas">Kokedamas</a><a href="#tabela" onclick="document.getElementById('tabela').open=true">Preços e cuidados</a><a href="#como">Como funciona</a><a href="#cuidados">Cuidados</a><a href="siga/">Instagram</a></nav>
   <a class="btn" href="pedido/">Fazer pedido</a>
 </div></header>
-<a class="aviso-promo so-promo" href="pedido/" hidden><span class="hand">Promo Festas prorrogada!</span> <span>Preços especiais até <b class="promo-data">17/12</b>.</span> <i>Fazer pedido &rarr;</i></a>
+<a class="aviso-promo so-promo" href="pedido/" hidden><span class="hand">Pedidos de Natal até <span class="promo-data">17/12</span>!</span> <span>Último dia para receber a tempo e com o preço da Promo Festas.</span> <i>Garantir a minha &rarr;</i></a>
 
 <main>
 <section class="capa" aria-label="Destaques">
@@ -191,6 +209,15 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   </details>
   <div class="grade" id="grade"></div>
   <p class="ilu">Imagens meramente ilustrativas. Cada kokedama é única, porque é feita à mão.</p>
+</div></section>
+
+<section class="moradas" id="moradas" hidden><div class="w">
+  <div class="mor-topo">
+    <div class="sec-h"><div class="eyebrow">Quem já recebeu</div><h2>Onde a Kokelove mora</h2><p>Cada kokedama vai morar numa casa diferente. Estas são algumas delas, nas fotos de quem recebeu.</p></div>
+    <a class="btn claro" href="siga/">Ver mais no Instagram</a>
+  </div>
+  <ul class="mor-grade" id="morGrade"></ul>
+  <div class="mor-envie"><p><b>Recebeu a sua?</b> Manda uma foto de onde ela foi morar. A gente adora ver e pode aparecer aqui.</p><a class="btn" id="morZap" href="#" target="_blank" rel="noopener">Enviar minha foto</a></div>
 </div></section>
 
 <section class="branco" id="como"><div class="w">
@@ -251,6 +278,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <script src="assets/produtos.js?v=9"></script>
 <script src="assets/kit.js?v=1"></script>
 <script src="assets/carrinho.js?v=4"></script>
+<script src="assets/moradas.js?v=1"></script>
 <script>
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const zapUrl='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Vim pelo site.');
@@ -276,6 +304,19 @@ if(window.Sacola&&Sacola.ativo)G.classList.add('com-sacola');
 desenha();
 fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
  n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});KL.semPromo(P);desenha()}).catch(()=>{});
+
+/* onde a kokelove mora: só aparece quando houver fotos em assets/moradas.js */
+(()=>{const L=window.KL_MORADAS||[], s=document.getElementById('moradas'); if(!L.length)return;
+ const g=document.getElementById('morGrade');
+ L.forEach(m=>{const li=document.createElement('li');
+  li.innerHTML='<img loading="lazy" width="1080" height="1080"><div class="leg"><b></b><small></small></div>';
+  li.querySelector('img').src='assets/moradas/'+m.foto;
+  li.querySelector('img').alt='Kokedama de '+m.planta+(m.quem?' na casa de '+m.quem:'')+(m.onde?', em '+m.onde:'');
+  li.querySelector('b').textContent=m.planta;
+  li.querySelector('small').textContent=[m.quem,m.onde].filter(Boolean).join(' · ')||'Rio de Janeiro';
+  g.appendChild(li)});
+ document.getElementById('morZap').href='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Quero mandar a foto de onde a minha kokedama foi morar.');
+ s.hidden=false})();
 
 /* banners da capa */
 (()=>{const todos=[...document.querySelectorAll('#slides .slide')], P=document.getElementById('pontos'), sl=document.getElementById('slides');
