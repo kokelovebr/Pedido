@@ -10,6 +10,6 @@ window.KL_MORADAS = [
   { foto: 'sacola-kokelove.jpg', planta: 'Jiboia Enjoy Mini', quem: 'Dani Bucard', onde: 'Niterói' },
   { foto: 'bico-de-papagaio-arvore.jpg', planta: 'Bico-de-papagaio', quem: 'Maria Alice Carvalho', onde: 'Niterói' },
   { foto: 'espadinha.jpg', planta: 'Espadinha', quem: 'Rodrigo Machado', onde: 'Icaraí, Niterói' },
-  { foto: 'bico-de-papagaio-rena.jpg', planta: 'Bico-de-papagaio', quem: 'Jeane de Carvalho', onde: 'Tijuca' },
+  { foto: 'bico-de-papagaio-rena.jpg', planta: 'Bico-de-papagaio', quem: 'Jeane Cayres', onde: 'Tijuca' },
   // { foto: 'kl-1003-tuia.jpg', planta: 'Tuia', quem: 'Ana', onde: 'Icaraí, Niterói' },
 ];
