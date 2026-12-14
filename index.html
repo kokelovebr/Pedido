@@ -102,7 +102,7 @@ section{padding:64px 0}
 .mor-grade img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--l)}
 .mor-grade .leg{padding:12px 16px 14px}
 .mor-grade b{display:block;font-family:Caveat;font-weight:700;font-size:26px;line-height:1;color:var(--v)}
-.mor-grade small{display:block;font-size:13px;color:var(--s);margin-top:5px;line-height:1.4}
+.mor-grade small{display:block;font-size:13px;color:var(--s);margin-top:6px;line-height:1.45;white-space:pre-line}
 .mor-envie{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-top:22px;background:var(--c);border:1.5px dashed var(--k);border-radius:20px;padding:16px 20px}
 .mor-envie p{font-size:14.5px;color:var(--s);line-height:1.5}
 .mor-envie p b{color:var(--v)}
@@ -278,7 +278,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <script src="assets/produtos.js?v=9"></script>
 <script src="assets/kit.js?v=1"></script>
 <script src="assets/carrinho.js?v=4"></script>
-<script src="assets/moradas.js?v=2"></script>
+<script src="assets/moradas.js?v=3"></script>
 <script>
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const zapUrl='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Vim pelo site.');
@@ -313,7 +313,7 @@ fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||
   li.querySelector('img').src='assets/moradas/'+m.foto;
   li.querySelector('img').alt='Kokedama Kokelove: '+m.planta+(m.quem?' na casa de '+m.quem:'')+(m.onde?', em '+m.onde:'');
   li.querySelector('b').textContent=m.planta;
-  const sub=[m.quem,m.onde].filter(Boolean).join(' · '); if(sub)li.querySelector('small').textContent=sub; else li.querySelector('small').remove();
+  const sub=[m.quem,m.onde].filter(Boolean).join('\n'); if(sub)li.querySelector('small').textContent=sub; else li.querySelector('small').remove();
   g.appendChild(li)});
  if(L.length<=5)g.style.setProperty('--n',L.length);
  document.getElementById('morZap').href='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Quero mandar a foto de onde a minha kokedama foi morar.');
