@@ -264,6 +264,9 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .st-placar span{background:#fff;border:1px solid var(--l);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--s)}
 .st-placar b{color:var(--v);font-weight:700;font-size:15px;margin-left:4px}
 .st-placar .mesa{background:transparent;border-style:dashed}
+.st-placar span{white-space:nowrap;text-align:center}
+@media (max-width:600px){.st-placar{display:grid;grid-template-columns:1fr 1fr;gap:6px}.st-placar span{padding:7px 10px;font-size:12.5px}}
+.st-placar .st-r{background:var(--v);color:var(--c);border-color:var(--v)}.st-placar .st-r b{color:var(--c)}
 .st-arena{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;max-width:720px;margin:18px auto 0}
 .st-quem{text-align:center;font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--v);margin-bottom:8px}
 .st-vs{font-family:Caveat;font-weight:700;font-size:40px;color:var(--k);line-height:1}
@@ -541,19 +544,20 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
   <div class="st" id="trunfo">
     <div class="ot-h">
-      <div><div class="eyebrow">Área Fun</div><h2>Super Trunfo da Turma</h2><p>Escolha a característica mais forte da sua carta. Quem tiver o número maior leva as duas! O Kokelovio é o Super Trunfo: ganha de todo mundo, menos da família (cartas A).</p></div>
+      <div><div class="eyebrow">Área Fun</div><h2>Super Trunfo da Turma</h2><p>Uma partida tem 10 rodadas. Escolha a característica mais forte da sua carta: quem tiver o número maior ganha 1 ponto. No fim, vence quem somar mais pontos! O Kokelovio é o Super Trunfo: ganha de todo mundo, menos da família (cartas A).</p></div>
       <div class="ot-status"><button class="btn claro" type="button" id="st-regras" aria-expanded="false" aria-controls="st-como">Como jogar</button><button class="btn claro" type="button" id="st-reinicia">Embaralhar de novo</button></div>
     </div>
     <div class="st-como" id="st-como" hidden>
       <ol>
-        <li>As 9 cartas são embaralhadas: 4 para você, 4 para o computador e 1 fica na mesa, de bônus.</li>
+        <li>A partida tem 10 rodadas. Em cada uma, você e o computador recebem uma carta sorteada da turma.</li>
         <li>Na sua vez, toque na característica da sua carta que você acha mais forte. Na vez do computador, ele escolhe.</li>
-        <li>Quem tiver o número maior leva as duas cartas e escolhe na próxima rodada. Se der empate, as cartas ficam na mesa para o próximo vencedor.</li>
+        <li>Quem tiver o número maior ganha 1 ponto e escolhe na próxima rodada.</li>
+        <li>Se der empate, ninguém pontua e o ponto fica acumulado: quem ganhar a rodada seguinte leva os pontos acumulados também.</li>
         <li>O Kokelovio (ST) vence qualquer carta, menos as da família: Sr. Antúrio, Dona Bromélia e Tobby (A1, A2 e A3).</li>
-        <li>Ganha quem ficar com a turma toda!</li>
+        <li>No fim das 10 rodadas, vence quem tiver mais pontos!</li>
       </ol>
     </div>
-    <div class="st-placar" aria-live="polite"><span>Você <b id="st-n1">4</b></span><span class="mesa">Mesa <b id="st-nm">1</b></span><span>Computador <b id="st-n2">4</b></span></div>
+    <div class="st-placar" aria-live="polite"><span class="st-r">Rodada <b id="st-rod">1</b>/10</span><span>Você <b id="st-n1">0</b> pts</span><span class="mesa">Acumulado <b id="st-nm">0</b></span><span>Computador <b id="st-n2">0</b> pts</span></div>
     <div class="st-arena">
       <div class="st-lado"><div class="st-quem">Sua carta</div><div class="st-slot" id="st-c1"></div></div>
       <div class="st-vs" aria-hidden="true">VS</div>
@@ -871,7 +875,7 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
   ];
   var $=function(id){return document.getElementById(id)};
   var s1=$('st-c1'),s2=$('st-c2'),msg=$('st-msg'),prox=$('st-prox'),fim=$('st-fim');
-  var eu,pc,mesa,vez,rod,trava;
+  var eu,pc,mesa,vez,rod,trava,pt1,pt2,cartas;
   function art(c){return '../assets/kids/'+c.k+'-corpo.webp?v=5'}
   function carta(c,minha){
     var d=document.createElement('div');d.className='tc'+(c.c==='ST'?' super':'');d.style.setProperty('--bg',c.bg);
@@ -880,20 +884,21 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
     if(minha)d.querySelectorAll('li button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('jogavel'))joga(+b.dataset.i)})});
     return d;
   }
-  function placar(){$('st-n1').textContent=eu.length;$('st-n2').textContent=pc.length;$('st-nm').textContent=mesa.length}
+  function placar(){$('st-n1').textContent=pt1;$('st-n2').textContent=pt2;$('st-nm').textContent=mesa;$('st-rod').textContent=Math.max(rod,1)}
   function diz(h){msg.innerHTML=h}
   function novo(){
-    var d=C.slice();for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=d[i];d[i]=d[j];d[j]=x}
-    eu=[d[0],d[2],d[4],d[6]];pc=[d[1],d[3],d[5],d[7]];mesa=[d[8]];vez='eu';rod=0;trava=false;
+    pt1=0;pt2=0;mesa=0;vez='eu';rod=0;trava=false;
     fim.hidden=true;placar();rodada();
   }
   function rodada(){
     prox.hidden=true;rod++;
+    var d=C.slice();for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=d[i];d[i]=d[j];d[j]=x}
+    eu=[d[0]];pc=[d[1]];placar();
     var a=carta(eu[0],true),b=carta(pc[0],false);b.classList.add('oculta');
     s1.innerHTML='';s2.innerHTML='';s1.appendChild(a);s2.appendChild(b);
     if(vez==='eu'){
       a.classList.add('jogavel');a.querySelectorAll('li button').forEach(function(x){x.tabIndex=0});
-      diz(rod===1?'<strong>Sua vez!</strong> Toque na característica mais forte da sua carta. A carta da mesa vai para quem ganhar a rodada.':'<strong>Sua vez!</strong> Escolha uma característica da sua carta.');
+      diz(rod===1?'<strong>Sua vez!</strong> Toque na característica mais forte da sua carta.':'<strong>Sua vez!</strong> Escolha uma característica da sua carta.');
     }else{
       diz('<strong>Vez do computador…</strong> Ele está escolhendo.');trava=true;
       setTimeout(function(){joga(escolhe(pc[0]))},1300);
@@ -916,25 +921,26 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
     setTimeout(function(){resolve(r,i,por,a,b)},750);
   }
   function resolve(r,i,por,a,b){
-    var m=eu.shift(),t=pc.shift(),at=AT[i];
+    var m=eu[0],t=pc[0],at=AT[i],vale=1+mesa;
     var detalhe=por==='super'?'O Kokelovio é o Super Trunfo!':por==='familia'?'A família vence o Super Trunfo!':at+': '+m.v[i]+' contra '+t.v[i]+'.';
-    if(r===1){a.classList.add('ganha');b.classList.add('perde');eu.push(m,t);eu=eu.concat(mesa);var bon=mesa.length;mesa=[];vez='eu';
-      diz('<strong>Você ganhou!</strong> '+detalhe+(bon?' E levou '+(bon>1?'as '+bon+' cartas':'a carta')+' da mesa.':''))}
-    else if(r===-1){b.classList.add('ganha');a.classList.add('perde');pc.push(t,m);pc=pc.concat(mesa);mesa=[];vez='pc';
-      diz('<strong>O computador ganhou.</strong> '+detalhe)}
-    else{a.classList.add('empata');b.classList.add('empata');mesa.push(m,t);
-      diz('<strong>Empate!</strong> '+detalhe+' As duas cartas ficam na mesa para quem ganhar a próxima.')}
+    var pts=vale>1?vale+' pontos, contando o acumulado.':'1 ponto.';
+    if(r===1){a.classList.add('ganha');b.classList.add('perde');pt1+=vale;mesa=0;vez='eu';
+      diz('<strong>Você ganhou!</strong> '+detalhe+' Você fez '+pts)}
+    else if(r===-1){b.classList.add('ganha');a.classList.add('perde');pt2+=vale;mesa=0;vez='pc';
+      diz('<strong>O computador ganhou.</strong> '+detalhe+' Ele fez '+pts)}
+    else{a.classList.add('empata');b.classList.add('empata');mesa+=1;
+      diz('<strong>Empate!</strong> '+detalhe+' O ponto fica acumulado para quem ganhar a próxima rodada.')}
     placar();trava=false;
-    if(!eu.length||!pc.length||rod>=40){acaba();return}
-    prox.hidden=false;
+    if(rod>=10){prox.hidden=false;prox.textContent='Ver resultado';return}
+    prox.textContent='Próxima rodada';prox.hidden=false;
   }
   function acaba(){
-    var ganhei=eu.length>pc.length;
-    $('st-fim-t').textContent=ganhei?'Você ficou com a turma toda!':eu.length===pc.length?'Deu empate!':'O computador ganhou desta vez.';
-    $('st-fim-r').textContent=rod>=40&&eu.length&&pc.length?'Depois de 40 rodadas, você terminou com '+eu.length+' cartas e o computador com '+pc.length+'.':'Foram '+rod+' rodadas.'+(ganhei?'':' Que tal a revanche?');
-    fim.hidden=false;prox.hidden=true;
+    var ganhei=pt1>pt2;
+    $('st-fim-t').textContent=ganhei?'Você venceu!':pt1===pt2?'Deu empate!':'O computador venceu desta vez.';
+    $('st-fim-r').textContent='Placar final: você '+pt1+' × '+pt2+' computador'+(mesa?' ('+mesa+(mesa>1?' pontos ficaram':' ponto ficou')+' acumulado sem dono)':'')+'.'+(ganhei?' Mandou bem!':' Que tal a revanche?');
+    fim.hidden=false;prox.hidden=true;diz('');
   }
-  prox.addEventListener('click',rodada);
+  prox.addEventListener('click',function(){if(rod>=10)acaba();else rodada()});
   $('st-de-novo').addEventListener('click',novo);
   $('st-reinicia').addEventListener('click',novo);
   $('st-regras').addEventListener('click',function(){var c=$('st-como');c.hidden=!c.hidden;this.setAttribute('aria-expanded',!c.hidden)});
