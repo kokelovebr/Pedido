@@ -510,7 +510,7 @@ document.querySelectorAll('.carta').forEach(function(c){
     var d=T.concat(T);for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=d[i];d[i]=d[j];d[j]=x}
     box.innerHTML='';
     d.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='mc';b.dataset.k=p[0];b.setAttribute('aria-label','Carta virada');
-      b.innerHTML='<span class="in"><span class="lado costas"><i></i></span><span class="lado rosto"><img src="../assets/kids/memoria/'+p[0]+'.jpg" width="310" height="384" alt="'+p[1]+'"></span></span>';
+      b.innerHTML='<span class="in"><span class="lado costas"><i></i></span><span class="lado rosto"><img src="../assets/kids/memoria/'+p[0]+'.jpg?v=4" width="310" height="384" alt="'+p[1]+'"></span></span>';
       b.addEventListener('click',function(){abre(b,p[1])});box.appendChild(b)});
   }
   function abre(b,nome){
