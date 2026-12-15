@@ -373,6 +373,45 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .qz-fim-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 @media (max-width:600px){.qz-niveis{grid-template-columns:1fr}.qz-nv{padding:14px 16px}.qz-ops{grid-template-columns:1fr}.qz-op{padding:11px 12px;font-size:14.5px}.qz-pers{width:calc((100% - 32px)/5)}.qz-pers img{width:48px;height:48px}.qz-fim{flex-direction:column;text-align:center;gap:12px}.qz-fim img{width:96px}.qz-fim-b{justify-content:center}.qz-top{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.qz-pers.indica img{animation:none}}
+/* menu de jogos */
+.jg-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
+.jg-card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--l),0 18px 34px -28px rgba(35,42,23,.55);transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.jg-card:hover,.jg-card:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 2px var(--lima),0 24px 40px -26px rgba(35,42,23,.6)}
+.jg-arte{display:block;background:var(--bg);height:150px;padding:14px 10px 0}
+.jg-arte img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:transform .35s}
+.jg-card:hover .jg-arte img{transform:scale(1.06) rotate(-2deg)}
+.jg-txt{display:block;padding:12px 14px 16px}
+.jg-txt b{display:block;font-family:Caveat;font-weight:700;font-size:27px;line-height:1;color:var(--v)}
+.jg-txt small{display:block;font-size:12.5px;line-height:1.45;color:var(--s);margin-top:6px}
+.jg-tag{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--v);background:var(--bg);padding:4px 9px;border-radius:999px}
+.jg-seta{position:absolute;right:12px;bottom:14px;width:30px;height:30px;border-radius:50%;background:var(--v);transition:transform .3s,background .3s}
+.jg-seta::before{content:"";position:absolute;left:50%;top:45%;width:8px;height:8px;border:solid var(--c);border-width:0 2px 2px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.jg-card[aria-expanded="true"]{box-shadow:0 0 0 3px var(--lima),0 24px 40px -26px rgba(35,42,23,.6);transform:translateY(-4px)}
+.jg-card[aria-expanded="true"] .jg-seta{transform:rotate(180deg);background:#6E9A35}
+.jg-card[aria-expanded="true"]::after{content:"";position:absolute;left:50%;bottom:-1px;width:18px;height:9px;transform:translateX(-50%);background:var(--lima);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.jg-palco{scroll-margin-top:80px;margin-top:18px;background:rgba(255,255,255,.55);border:2px solid var(--lima);border-radius:30px;padding:8px clamp(14px,3vw,30px) 30px;animation:jgabre .45s cubic-bezier(.2,.8,.2,1)}
+.jg-palco[hidden],.jogo[hidden]{display:none}
+@keyframes jgabre{from{opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0 round 30px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 30px)}}
+.jg-barra{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:10px 0 4px}
+.jg-barra span{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--v)}
+.jg-fecha{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--v);background:#fff;border-radius:999px;padding:8px 14px;box-shadow:inset 0 0 0 1.5px var(--l)}
+.jg-fecha:hover,.jg-fecha:focus-visible{background:var(--c2)}
+.jg-fecha i{font-style:normal;font-size:12px}
+.jg-palco .ot,.jg-palco .se,.jg-palco .st,.jg-palco .qz{margin-top:0}
+.jg-palco .eyebrow{display:none}
+.jg-palco .sec-h h2,.jg-palco .ot-h h2{margin-top:2px}
+.jogo{animation:jgabre .45s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:900px){.jg-menu{grid-template-columns:1fr;gap:10px}
+  .jg-card{flex-direction:row;align-items:stretch;border-radius:20px}
+  .jg-arte{flex:none;width:96px;height:auto;min-height:96px;padding:8px 6px 0}
+  .jg-arte img{height:100%;max-height:110px;position:relative;top:0}
+  .jg-txt{align-self:center}
+  .jg-txt{padding:10px 52px 10px 14px}
+  .jg-txt b{font-size:25px}.jg-txt small{font-size:12px;margin-top:3px}.jg-tag{margin-top:6px;font-size:9.5px}
+  .jg-seta{top:50%;bottom:auto;margin-top:-15px;right:14px}
+  .jg-card[aria-expanded="true"]::after{display:none}
+  .jg-palco{border-radius:24px;padding:6px 12px 24px}}
+@media (prefers-reduced-motion:reduce){.jg-palco,.jogo{animation:none}}
 </style></head><body>
 
 <header class="top"><div class="w">
@@ -505,6 +544,37 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <div class="av-lb" id="av-lb" hidden><button type="button" aria-label="Fechar">×</button><img alt=""></div>
 
 <section id="fun"><div class="w">
+  <div class="sec-h"><div class="eyebrow">Área Fun</div><h2>Escolha um jogo</h2><p>Toque em um jogo para abrir. E depois de brincar na tela, que tal brincar lá fora?</p></div>
+  <div class="jg-menu" id="jg-menu">
+    <button type="button" class="jg-card" data-jogo="memoria" aria-expanded="false" aria-controls="memoria-jogo" style="--bg:#FCE1EC">
+      <span class="jg-arte"><img src="../assets/kids/orkidea-corpo.webp?v=5" alt="" loading="lazy"></span>
+      <span class="jg-txt"><b>Jogo da Memória</b><small>Encontre os pares e conheça a turma toda.</small><span class="jg-tag">9 pares</span></span>
+      <span class="jg-seta" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="jg-card" data-jogo="topete" aria-expanded="false" aria-controls="ot" style="--bg:#FCDDD7">
+      <span class="jg-arte"><img src="../assets/kids/topete-corpo.webp?v=5" alt="" loading="lazy"></span>
+      <span class="jg-txt"><b>Onde está o Topete?</b><small>Ache o Topete escondido no viveiro.</small><span class="jg-tag">Ache e colora</span></span>
+      <span class="jg-seta" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="jg-card" data-jogo="erros" aria-expanded="false" aria-controls="se" style="--bg:#DCEAFB">
+      <span class="jg-arte"><img src="../assets/kids/tuiah-corpo.webp?v=5" alt="" loading="lazy"></span>
+      <span class="jg-txt"><b>Jogo dos 7 erros</b><small>Compare os desenhos e ache as diferenças.</small><span class="jg-tag">7 diferenças</span></span>
+      <span class="jg-seta" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="jg-card" data-jogo="trunfo" aria-expanded="false" aria-controls="trunfo" style="--bg:#E4F2CC">
+      <span class="jg-arte"><img src="../assets/kids/kokelovio-corpo.webp?v=5" alt="" loading="lazy"></span>
+      <span class="jg-txt"><b>Super Trunfo</b><small>Dispute 10 rodadas contra o computador.</small><span class="jg-tag">10 rodadas</span></span>
+      <span class="jg-seta" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="jg-card" data-jogo="quiz" aria-expanded="false" aria-controls="quiz" style="--bg:#FCF0C4">
+      <span class="jg-arte"><img src="../assets/kids/sol-corpo.webp?v=5" alt="" loading="lazy"></span>
+      <span class="jg-txt"><b>Quiz da Turma</b><small>Natureza, geografia e projeto de vida.</small><span class="jg-tag">3 níveis</span></span>
+      <span class="jg-seta" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="jg-palco" id="jg-palco" hidden>
+  <div class="jg-barra"><button type="button" class="jg-fecha" id="jg-fecha">Fechar jogo <i aria-hidden="true">✕</i></button></div>
+  <div class="jogo" id="memoria-jogo" hidden>
   <div class="fun-h">
     <div class="sec-h"><div class="eyebrow">Área Fun</div><h2>Jogo da Memória</h2><p>Encontre os pares e conheça toda a turma! Tem gente nova escondida nas cartas.</p></div>
     <div class="placar" aria-live="polite"><span><b id="m-jog">0</b> jogadas</span><span><b id="m-par">0</b>/9 pares</span><span><b id="m-tempo">0:00</b></span></div>
@@ -516,8 +586,9 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     <button class="btn" type="button" id="m-de-novo">Jogar de novo</button>
   </div>
   <div class="m-acoes"><button class="btn claro" type="button" id="m-reinicia">Embaralhar de novo</button></div>
+  </div>
 
-  <div class="ot" id="ot">
+  <div class="ot jogo" id="ot" hidden>
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Onde está o Topete?</h2><p>O Topete se escondeu no meio das plantas. Ache ele e toque em cima: a cena inteira ganha cor!</p></div>
       <div class="ot-status" aria-live="polite"><span id="ot-msg">Procurando…</span><button class="btn claro" type="button" id="ot-dica">Me dá uma dica</button></div>
@@ -530,7 +601,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     <div class="ot-fim" id="ot-fim" hidden><strong>Achou o Topete!</strong> <span id="ot-res"></span> <button class="btn" type="button" id="ot-de-novo">Brincar de novo</button></div>
   </div>
 
-  <div class="se" id="se">
+  <div class="se jogo" id="se" hidden>
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Jogo dos 7 erros</h2><p>A cena é do livreto Koke Guardião, na Missão 6. Os dois desenhos parecem iguais, mas têm 7 diferenças. Toque em cada uma que você achar.</p></div>
       <div class="ot-status" aria-live="polite"><span><b id="se-n">0</b>/7 achados</span><span id="se-msg"></span><button class="btn claro" type="button" id="se-dica">Me dá uma dica</button></div>
@@ -542,7 +613,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     <div class="ot-fim" id="se-fim" hidden><strong>Você achou os 7 erros!</strong> <span id="se-res"></span> <button class="btn" type="button" id="se-de-novo">Jogar de novo</button></div>
   </div>
 
-  <div class="st" id="trunfo">
+  <div class="st jogo" id="trunfo" hidden>
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Super Trunfo da Turma</h2><p>Uma partida tem 10 rodadas. Escolha a característica mais forte da sua carta: quem tiver o número maior ganha 1 ponto. No fim, vence quem somar mais pontos! O Kokelovio é o Super Trunfo: ganha de todo mundo, menos da família (cartas A).</p></div>
       <div class="ot-status"><button class="btn claro" type="button" id="st-regras" aria-expanded="false" aria-controls="st-como">Como jogar</button><button class="btn claro" type="button" id="st-reinicia">Embaralhar de novo</button></div>
@@ -567,7 +638,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     <div class="ot-fim" id="st-fim" hidden><strong id="st-fim-t"></strong> <span id="st-fim-r"></span> <button class="btn" type="button" id="st-de-novo">Jogar de novo</button></div>
   </div>
 
-  <div class="qz" id="quiz">
+  <div class="qz jogo" id="quiz" hidden>
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Quiz da Turma</h2><p>São 10 perguntas sobre natureza, geografia e projeto de vida. Para vencer, acerte 8! Você pode pedir ajuda à turma 2 vezes por partida, mas atenção: nem todo mundo entende de tudo.</p></div>
       <div class="ot-status"><button class="btn claro" type="button" id="qz-btn-regras" aria-expanded="true" aria-controls="qz-regras">Como jogar</button></div>
@@ -621,6 +692,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
         <div class="qz-fim-b"><button class="btn" type="button" id="qz-de-novo">Jogar de novo</button><button class="btn claro" type="button" id="qz-nivel">Trocar de nível</button></div></div>
       </div>
     </div>
+  </div>
   </div>
 </div></section>
 
@@ -1049,6 +1121,28 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
   $('qz-prox').addEventListener('click',function(){proxima();topo()});
   $('qz-de-novo').addEventListener('click',function(){começa(nivel);topo()});
   $('qz-nivel').addEventListener('click',function(){mostra('qz-ini');topo()});
+})();
+</script>
+<script>
+(function(){
+  var menu=document.getElementById('jg-menu'),palco=document.getElementById('jg-palco');if(!menu)return;
+  var J={memoria:'memoria-jogo',topete:'ot',erros:'se',trunfo:'trunfo',quiz:'quiz'};
+  var H={'#memoria':'memoria','#memoria-jogo':'memoria','#ot':'topete','#topete':'topete','#se':'erros','#erros':'erros','#trunfo':'trunfo','#quiz':'quiz'};
+  var cards=[].slice.call(menu.querySelectorAll('.jg-card')),aberto=null;
+  function abre(k,rola){
+    aberto=k;palco.hidden=false;
+    cards.forEach(function(c){c.setAttribute('aria-expanded',c.dataset.jogo===k)});
+    Object.keys(J).forEach(function(x){var el=document.getElementById(J[x]);el.hidden=x!==k});
+        if(rola)setTimeout(function(){palco.scrollIntoView({behavior:'smooth',block:'start'})},60);
+  }
+  function fecha(){
+    aberto=null;palco.hidden=true;cards.forEach(function(c){c.setAttribute('aria-expanded','false')});
+    document.getElementById('fun').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){if(aberto===c.dataset.jogo)fecha();else abre(c.dataset.jogo,true)})});
+  document.getElementById('jg-fecha').addEventListener('click',fecha);
+  function hash(){var k=H[location.hash];if(k)abre(k,true)}
+  window.addEventListener('hashchange',hash);hash();
 })();
 </script>
 </body></html>
