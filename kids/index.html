@@ -209,12 +209,53 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .rod a{text-decoration:none}.rod a:hover{color:var(--v);text-decoration:underline}
 .copy{font-size:12px;color:var(--s);margin-top:30px}
 @media (max-width:720px){.rod{grid-template-columns:1fr}}
+
+/* ---- Aventuras (gibi) ---- */
+.av-eps{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.av-ep{border:0;font:inherit;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;background:#fff;color:var(--v);box-shadow:inset 0 0 0 1.5px var(--l);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.av-ep b{font-family:Caveat;font-size:21px;line-height:.8}
+.av-ep[aria-selected="true"]{background:var(--v);color:var(--c);box-shadow:none}
+.av-ep[disabled]{opacity:.55;cursor:default}
+.av-head{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-top:28px}
+.av-head h3{font-family:Caveat;font-weight:700;font-size:clamp(32px,4vw,42px);line-height:1;color:var(--v)}
+.av-head span{font-size:14px;color:var(--s)}
+.av-gibi{margin-top:16px;position:relative}
+.av-full{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 2px 0 var(--l),0 18px 40px -24px rgba(35,42,23,.45);cursor:zoom-in;background:#fff}
+.av-q{display:none}
+.av-zoom{display:block;text-align:right;font-size:12.5px;font-weight:600;color:var(--s);margin-top:10px}
+@media (min-width:761px){.av-head{display:none}.av-gibi{margin-top:24px}}
+@media (max-width:760px){
+  .av-full,.av-zoom{display:none}
+  .av-q{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}
+  .av-q::-webkit-scrollbar{display:none}
+  .av-q img{flex:0 0 88%;width:88%;height:auto;scroll-snap-align:center;border-radius:14px;background:#fff;box-shadow:0 2px 0 var(--l)}
+  .av-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+}
+.av-nav{display:none}
+@media (max-width:760px){.av-nav{display:flex}}
+.av-nav button{border:0;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--v);font-size:18px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--l);cursor:pointer}
+.av-nav span{font-size:13px;font-weight:700;color:var(--s);min-width:44px;text-align:center}
+.av-extra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.av-box{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 1px 0 var(--l);display:flex;gap:16px;align-items:flex-start}
+.av-box img{width:62px;height:82px;object-fit:contain;flex:none}
+.av-box h4{font-family:Caveat;font-weight:700;font-size:27px;line-height:1;color:var(--v)}
+.av-box p{font-size:14.5px;line-height:1.6;color:var(--s);margin-top:6px}
+.av-prox{margin-top:16px;display:flex;align-items:center;gap:18px;background:var(--v);color:var(--c);border-radius:20px;padding:18px 22px}
+.av-prox img{width:70px;height:110px;object-fit:contain;filter:brightness(0) invert(.92) sepia(.3);opacity:.9;flex:none}
+.av-prox small{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--lima)}
+.av-prox h4{font-family:Caveat;font-weight:700;font-size:30px;line-height:1;margin-top:4px}
+.av-prox p{font-size:14.5px;line-height:1.55;color:#DCE3C4;margin-top:6px}
+@media (max-width:760px){.av-extra{grid-template-columns:1fr}}
+.av-lb{position:fixed;inset:0;z-index:60;background:rgba(20,26,12,.92);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.av-lb[hidden]{display:none}
+.av-lb img{max-width:100%;max-height:100%;border-radius:12px}
+.av-lb button{position:absolute;top:14px;right:16px;border:0;background:#fff;color:var(--v);width:42px;height:42px;border-radius:50%;font-size:22px;font-weight:700;cursor:pointer}
 </style></head><body>
 
 <header class="top"><div class="w">
   <a href="../" aria-label="Kokelove — início"><img src="../assets/logo.png" alt="kokelove" width="126" height="30"></a>
   <span class="kids">for Kids</span>
-  <nav aria-label="Seções"><a href="#kit">O kit</a><a href="#como">Como funciona</a><a href="../turma/">A turma</a><a href="#fun">Área Fun</a><a href="#escola">Escolas</a></nav>
+  <nav aria-label="Seções"><a href="#kit">O kit</a><a href="#como">Como funciona</a><a href="../turma/">A turma</a><a href="#aventuras">Aventuras</a><a href="#fun">Área Fun</a><a href="#escola">Escolas</a></nav>
   <a class="btn" href="../pedido/?kit=1" data-kit-btn>Quero o kit</a>
 </div></header>
 
@@ -292,7 +333,25 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <div class="mais"><a class="btn claro" href="../turma/">Conheça a turma toda</a></div>
 </div></section>
 
-<section class="branco" id="fun"><div class="w">
+<section class="branco" id="aventuras"><div class="w">
+  <div class="sec-h"><div class="eyebrow">Gibi da turma</div><h2>Aventuras do Kokelovio e sua turma</h2><p>O Kokelovio acabou de se mudar para o bairro e está fazendo novos amigos. A cada episódio, alguém novo entra na turma.</p></div>
+  <div class="av-eps" role="tablist" id="av-eps" aria-label="Episódios"></div>
+  <div class="av-head"><h3 id="av-tit"></h3><span id="av-sub"></span></div>
+  <div class="av-gibi">
+    <img class="av-full" id="av-full" alt="" width="1536" height="1024" loading="lazy">
+    <span class="av-zoom">Clique na história para ampliar</span>
+    <div class="av-q" id="av-q" aria-label="Quadrinhos do episódio. Arraste para o lado."></div>
+    <div class="av-nav"><button type="button" id="av-ant" aria-label="Quadrinho anterior">‹</button><span id="av-pos">1/6</span><button type="button" id="av-seg" aria-label="Próximo quadrinho">›</button></div>
+  </div>
+  <div class="av-extra">
+    <div class="av-box"><img src="../assets/kids/topete-corpo.webp?v=3" alt="" width="340" height="640" loading="lazy"><div><h4>O Topete sabia!</h4><p id="av-sabia"></p></div></div>
+    <div class="av-box"><img src="../assets/kids/kokelovio-corpo.webp?v=2" alt="" width="306" height="640" loading="lazy"><div><h4>Missão Tela Off</h4><p id="av-missao"></p></div></div>
+  </div>
+  <div class="av-prox" id="av-prox"><img id="av-prox-img" alt="" width="300" height="640" loading="lazy"><div><small>Próximo episódio</small><h4 id="av-prox-tit"></h4><p id="av-prox-txt"></p></div></div>
+</div></section>
+<div class="av-lb" id="av-lb" hidden><button type="button" aria-label="Fechar">×</button><img alt=""></div>
+
+<section id="fun"><div class="w">
   <div class="fun-h">
     <div class="sec-h"><div class="eyebrow">Área Fun</div><h2>Jogo da Memória</h2><p>Encontre os pares e conheça toda a turma! Tem gente nova escondida nas cartas.</p></div>
     <div class="placar" aria-live="polite"><span><b id="m-jog">0</b> jogadas</span><span><b id="m-par">0</b>/8 pares</span><span><b id="m-tempo">0:00</b></span></div>
@@ -521,6 +580,44 @@ document.querySelectorAll('.carta').forEach(function(c){
   qs.forEach(function(q){q.addEventListener('click',toque)});
   dica.addEventListener('click',function(){for(var i=0;i<D.length;i++){if(achados.indexOf(i)<0){marca(i,'dica');msg.textContent='Olha dentro do círculo branco!';return}}});
   document.getElementById('se-de-novo').addEventListener('click',function(){achados=[];toques=0;n.textContent=0;msg.textContent='';fim.hidden=true;dica.hidden=false;par.querySelectorAll('.se-marca').forEach(function(m){m.remove()});par.scrollIntoView({behavior:'smooth',block:'center'})});
+})();
+</script>
+<script>
+/* Aventuras: para um episódio novo, é só acrescentar na lista. */
+var AV=[
+ {n:1,tit:'Uma nova descoberta!',sub:'O encontro de Kokelovio e Topete com uma nova amiga especial',img:'ep01',q:6,
+  alt:'História em quadrinhos em 6 quadros: Kokelovio e Topete acham uma orquídea enorme no bairro, que na verdade é a Orkidea. Ela gosta de ler e desenhar, mostra o desenho de uma joaninha e aceita ser a primeira amiga da turma.',
+  sabia:'Existem mais de 25 mil tipos de orquídea no mundo, e muitas vivem penduradas no tronco das árvores, sem precisar de terra!',
+  missao:'Igual à Orkidea: procure uma joaninha no quintal, na praça ou no jardim do prédio e faça um desenho dela. Ela é amiga das plantas, porque come os pulgões que atacam as folhas.'}
+];
+var PROX={tit:'Quem é esse aí?',txt:'Alguém novo vai aparecer no bairro. Uma dica: ele nunca sai de casa sem a câmera.',img:'../assets/kids/tuiah-corpo.webp?v=2'};
+(function(){
+  var B='../assets/kids/aventuras/',eps=document.getElementById('av-eps'),q=document.getElementById('av-q'),full=document.getElementById('av-full'),pos=document.getElementById('av-pos'),lb=document.getElementById('av-lb');
+  function mostra(ep){
+    document.getElementById('av-tit').textContent='Episódio '+ep.n+' · '+ep.tit;
+    document.getElementById('av-sub').textContent=ep.sub;
+    full.src=B+ep.img+'.webp?v=1'; full.alt=ep.alt;
+    q.innerHTML='';
+    for(var i=1;i<=ep.q;i++){var im=new Image();im.src=B+ep.img+'-q'+i+'.webp?v=1';im.alt='Quadrinho '+i+' de '+ep.q;im.loading='lazy';q.appendChild(im)}
+    q.scrollLeft=0; pos.textContent='1/'+ep.q;
+    document.getElementById('av-sabia').textContent=ep.sabia;
+    document.getElementById('av-missao').textContent=ep.missao;
+    [].forEach.call(eps.children,function(b){b.setAttribute('aria-selected',b.dataset.n==ep.n?'true':'false')});
+  }
+  AV.forEach(function(ep){var b=document.createElement('button');b.type='button';b.className='av-ep';b.setAttribute('role','tab');b.dataset.n=ep.n;b.innerHTML='<b>'+ep.n+'</b>'+ep.tit;b.onclick=function(){mostra(ep)};eps.appendChild(b)});
+  var e=document.createElement('button');e.type='button';e.className='av-ep';e.disabled=true;e.innerHTML='<b>'+(AV.length+1)+'</b>Em breve';eps.appendChild(e);
+  document.getElementById('av-prox-tit').textContent=PROX.tit;
+  document.getElementById('av-prox-txt').textContent=PROX.txt;
+  document.getElementById('av-prox-img').src=PROX.img;
+  function atual(){var w=q.firstChild?q.firstChild.getBoundingClientRect().width+12:1;return Math.round(q.scrollLeft/w)}
+  q.addEventListener('scroll',function(){pos.textContent=(atual()+1)+'/'+q.children.length},{passive:true});
+  function vai(d){var i=Math.max(0,Math.min(q.children.length-1,atual()+d));q.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+  document.getElementById('av-ant').onclick=function(){vai(-1)};
+  document.getElementById('av-seg').onclick=function(){vai(1)};
+  full.onclick=function(){lb.querySelector('img').src=full.src;lb.querySelector('img').alt=full.alt;lb.hidden=false};
+  lb.onclick=function(){lb.hidden=true};
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')lb.hidden=true});
+  mostra(AV[AV.length-1]);
 })();
 </script>
 </body></html>
