@@ -303,6 +303,64 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 #st-fim{max-width:720px;margin-left:auto;margin-right:auto}
 @media (max-width:600px){.st-arena{gap:6px}.st-vs{font-size:26px}.tc .rosto{padding:7px 7px 9px}.tc .lado{border-width:3px;border-radius:16px}.tc .arte{height:118px;padding:6px 4px 0;border-radius:11px}.tc h3{font-size:24px;margin-top:6px}.tc .papel{font-size:10.5px}.tc ul{gap:4px;margin-top:8px}.tc li button{padding:4px 7px;font-size:11px;border-radius:8px}.tc li b{font-size:19px}.tc .cod{font-size:10.5px;padding:5px 6px;left:5px;top:5px}.tc .faixa{font-size:7.5px;padding:5px 5px;right:5px;top:5px;letter-spacing:.4px}.tc .costas small{font-size:15px;bottom:12px}.st .ot-status{flex-wrap:nowrap;gap:8px}.st .ot-status .btn{padding:11px 14px;font-size:13.5px}.st-quem{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){.tc{transition:none}}
+/* quiz */
+.qz{margin-top:72px}
+.qz-box{scroll-margin-top:80px;margin:24px auto 0;max-width:760px;background:#fff;border-radius:26px;padding:26px clamp(18px,4vw,34px) 28px;box-shadow:0 30px 60px -46px rgba(35,42,23,.6)}
+.qz-ini h3,.qz-fim h3{font-family:Caveat;font-weight:700;font-size:34px;line-height:1;color:var(--v)}
+.qz-niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.qz-nv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--c2);border-radius:18px;padding:18px 16px 16px;box-shadow:inset 0 0 0 1.5px var(--l);transition:transform .2s,box-shadow .2s,background .2s}
+.qz-nv:hover,.qz-nv:focus-visible{transform:translateY(-3px);background:#F1F6DA;box-shadow:inset 0 0 0 2px var(--lima)}
+.qz-nv b{display:block;font-family:Caveat;font-size:32px;line-height:1;color:var(--v)}
+.qz-nv span{display:block;font-size:13px;color:var(--s);margin-top:6px;line-height:1.4;padding-right:28px}
+.qz-nv i{position:absolute;right:14px;top:14px;font-style:normal;font-size:24px}
+.qz-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--s)}
+.qz-top #qz-ac{color:var(--v)}
+.qz-aj{margin-left:auto;display:flex;gap:4px;align-items:center}
+.qz-aj::before{content:"Ajudas";margin-right:4px}
+.qz-aj b{width:16px;height:22px;background:#4E8A1F;-webkit-mask:url(../assets/coracao.png) center/contain no-repeat;mask:url(../assets/coracao.png) center/contain no-repeat}
+.qz-aj b.off{background:rgba(53,70,31,.16)}
+.qz-barra{height:7px;border-radius:9px;background:var(--c2);margin-top:12px;overflow:hidden}
+.qz-barra i{display:block;height:100%;width:0;background:var(--lima);border-radius:9px;transition:width .4s}
+.qz-tema{display:inline-block;margin-top:18px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--v);background:#EEF4D6;padding:5px 11px;border-radius:999px}
+.qz-p{font-size:clamp(19px,2.6vw,23px);font-weight:700;line-height:1.35;color:var(--t);margin-top:10px}
+.qz-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.qz-op{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--c2);border-radius:16px;padding:13px 14px;font-size:15px;font-weight:600;line-height:1.35;color:var(--v2);box-shadow:inset 0 0 0 1.5px var(--l);transition:background .2s,box-shadow .2s,opacity .3s,transform .2s}
+.qz-op em{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;font-style:normal;font-weight:700;font-size:14px;color:var(--v)}
+.qz-op:hover:not([disabled]),.qz-op:focus-visible{background:#F1F6DA;box-shadow:inset 0 0 0 2px var(--lima)}
+.qz-op[disabled]{cursor:default}
+.qz-op.fora{opacity:.35;text-decoration:line-through}
+.qz-op.certa{background:#DDEBC4;box-shadow:inset 0 0 0 2px #6E9A35;opacity:1;text-decoration:none}
+.qz-op.certa em{background:#4E8A1F;color:#fff}
+.qz-op.errada{background:#F6DCD2;box-shadow:inset 0 0 0 2px #C8765A}
+.qz-op.errada em{background:#C8765A;color:#fff}
+.qz-fala{display:flex;align-items:flex-end;gap:12px;margin-top:16px}
+.qz-fala[hidden]{display:none}
+.qz-fala img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:center 8%;background:var(--bg);flex:none;border:3px solid #fff;box-shadow:0 4px 10px -6px rgba(35,42,23,.5)}
+.qz-fala p{position:relative;background:var(--bg);border-radius:18px 18px 18px 4px;padding:11px 15px;font-size:14.5px;line-height:1.45;color:var(--v2)}
+.qz-fala p b{font-family:Caveat;font-size:21px;color:var(--v);margin-right:4px}
+.qz-sabia{margin-top:16px;background:var(--v2);color:var(--c);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qz-sabia[hidden]{display:none}
+.qz-sabia p{flex:1 1 260px;font-size:14.5px;line-height:1.5}
+.qz-sabia p b{display:block;font-family:Caveat;font-size:26px;line-height:1;color:#E9D9A6;margin-bottom:4px}
+.qz-sabia .btn{background:var(--c);color:var(--v2)}
+.qz-ajuda{margin-top:22px;border-top:1px dashed var(--l);padding-top:16px}
+.qz-ajuda-h{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--v)}
+.qz-turma{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qz-pers{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;font-size:11px;font-weight:700;color:var(--s);text-align:center;line-height:1.15;transition:transform .2s,opacity .2s}
+.qz-pers img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 8%;background:var(--bg);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--l);transition:box-shadow .2s}
+.qz-pers:hover:not([disabled]),.qz-pers:focus-visible{transform:translateY(-3px)}
+.qz-pers:hover:not([disabled]) img,.qz-pers:focus-visible img{box-shadow:0 0 0 3px var(--lima)}
+.qz-pers[disabled]{cursor:default;opacity:.4}
+.qz-pers.indica{opacity:1}
+.qz-pers.indica img{box-shadow:0 0 0 3px var(--lima);animation:qzpulsa 1.2s ease-in-out infinite}
+@keyframes qzpulsa{50%{box-shadow:0 0 0 7px rgba(200,218,74,.45)}}
+.qz-fim{display:flex;align-items:center;gap:22px}
+.qz-fim[hidden]{display:none}
+.qz-fim img{width:120px;height:auto;flex:none}
+.qz-fim p{font-size:15px;line-height:1.55;color:var(--s);margin-top:8px}
+.qz-fim-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:600px){.qz-niveis{grid-template-columns:1fr}.qz-nv{padding:14px 16px}.qz-ops{grid-template-columns:1fr}.qz-op{padding:11px 12px;font-size:14.5px}.qz-pers{width:calc((100% - 32px)/5)}.qz-pers img{width:48px;height:48px}.qz-fim{flex-direction:column;text-align:center;gap:12px}.qz-fim img{width:96px}.qz-fim-b{justify-content:center}.qz-top{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.qz-pers.indica img{animation:none}}
 </style></head><body>
 
 <header class="top"><div class="w">
@@ -494,6 +552,40 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     </div>
     <div class="st-msg" aria-live="polite"><p id="st-msg"></p><button class="btn" type="button" id="st-prox" hidden>Próxima rodada</button></div>
     <div class="ot-fim" id="st-fim" hidden><strong id="st-fim-t"></strong> <span id="st-fim-r"></span> <button class="btn" type="button" id="st-de-novo">Jogar de novo</button></div>
+  </div>
+
+  <div class="qz" id="quiz">
+    <div class="ot-h">
+      <div><div class="eyebrow">Área Fun</div><h2>Quiz da Turma</h2><p>São 10 perguntas sobre natureza, geografia e projeto de vida. Para vencer, acerte 8! Você pode pedir ajuda à turma 2 vezes por partida, mas atenção: nem todo mundo entende de tudo.</p></div>
+    </div>
+    <div class="qz-box">
+      <div class="qz-ini" id="qz-ini">
+        <h3>Escolha o nível</h3>
+        <div class="qz-niveis">
+          <button type="button" class="qz-nv" data-n="f"><b>Fácil</b><span>Para começar a aventura</span><i>🌱</i></button>
+          <button type="button" class="qz-nv" data-n="m"><b>Médio</b><span>Para quem já conhece a turma</span><i>🌿</i></button>
+          <button type="button" class="qz-nv" data-n="d"><b>Difícil</b><span>Só para Guardiões da Natureza</span><i>🌳</i></button>
+        </div>
+      </div>
+      <div class="qz-jogo" id="qz-jogo" hidden>
+        <div class="qz-top"><span id="qz-pos">Pergunta 1 de 10</span><span id="qz-ac">0 acertos</span><span class="qz-aj" id="qz-aj" aria-label="Ajudas restantes"></span></div>
+        <div class="qz-barra"><i id="qz-bar"></i></div>
+        <div class="qz-tema" id="qz-tema"></div>
+        <h3 class="qz-p" id="qz-p"></h3>
+        <div class="qz-ops" id="qz-ops"></div>
+        <div class="qz-fala" id="qz-fala" hidden aria-live="polite"><img alt="" id="qz-fala-img"><p id="qz-fala-t"></p></div>
+        <div class="qz-sabia" id="qz-sabia" hidden aria-live="polite"><p id="qz-sabia-t"></p><button class="btn" type="button" id="qz-prox">Próxima pergunta</button></div>
+        <div class="qz-ajuda" id="qz-ajuda">
+          <div class="qz-ajuda-h">Pedir ajuda à turma</div>
+          <div class="qz-turma" id="qz-turma"></div>
+        </div>
+      </div>
+      <div class="qz-fim" id="qz-fim" hidden>
+        <img id="qz-fim-img" alt="" width="294" height="449">
+        <div><h3 id="qz-fim-t"></h3><p id="qz-fim-r"></p>
+        <div class="qz-fim-b"><button class="btn" type="button" id="qz-de-novo">Jogar de novo</button><button class="btn claro" type="button" id="qz-nivel">Trocar de nível</button></div></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -816,6 +908,107 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
   $('st-reinicia').addEventListener('click',novo);
   $('st-regras').addEventListener('click',function(){var c=$('st-como');c.hidden=!c.hidden;this.setAttribute('aria-expanded',!c.hidden)});
   novo();
+})();
+</script>
+<script src="../assets/kids/quiz-perguntas.js?v=1"></script>
+<script>
+(function(){
+  var box=document.getElementById('quiz');if(!box||!window.KL_QUIZ)return;
+  var P={
+    kokelovio:{n:'Kokelovio',g:'o',bg:'#E4F2CC',t:['terra','vida']},
+    orkidea:{n:'Orkidea',g:'a',bg:'#FCE1EC',t:['plantas']},
+    tuiah:{n:'Tuiah',g:'o',bg:'#DCEAFB',t:['plantas','terra']},
+    topete:{n:'Topete',g:'o',bg:'#FCDDD7',t:['bichos','agua']},
+    sam:{n:'Sam',g:'o',bg:'#FBE3D2',t:['bichos','vida']},
+    sol:{n:'Sol',g:'a',bg:'#FCF0C4',t:['agua','vida']},
+    tobby:{n:'Tobby',g:'o',bg:'#F3E6D3',t:['bichos']},
+    anturio:{n:'Sr. Antúrio',g:'o',bg:'#F8DEDA',t:['plantas']},
+    bromelia:{n:'Dona Bromélia',g:'a',bg:'#E6F0D2',t:['agua','vida']}
+  };
+  var TEMA={plantas:'Natureza · plantas',bichos:'Natureza · bichos',agua:'Natureza · água, céu e clima',terra:'Geografia',vida:'Projeto de vida'};
+  var SABE={plantas:'entende tudo de plantas',bichos:'conhece todos os bichos',agua:'sabe tudo de água, sol e chuva',terra:'adora mapas e viagens',vida:'dá ótimos conselhos sobre a vida'};
+  var SEI=['Essa eu sei!','Deixa comigo!','Fácil, fácil!','Hum… já sei!'];
+  var NV={f:'Fácil',m:'Médio',d:'Difícil'};
+  var $=function(id){return document.getElementById(id)};
+  var img=function(k){return '../assets/kids/'+k+'-corpo.webp?v=5'};
+  var nivel,lista,qi,acertos,erros,ajudas,atual,certa,usouAjuda,indicado;
+  function emb(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+  function mostra(id){['qz-ini','qz-jogo','qz-fim'].forEach(function(x){$(x).hidden=x!==id})}
+  function topo(){var q=box.querySelector('.qz-box'),r=q.getBoundingClientRect();if(r.top<70||r.top>window.innerHeight*.5)q.scrollIntoView({behavior:'smooth',block:'start'})}
+  function começa(n){
+    nivel=n;lista=emb(KL_QUIZ.filter(function(q){return q[0]===n})).slice(0,10);
+    qi=0;acertos=0;erros=0;ajudas=2;mostra('qz-jogo');pergunta();
+  }
+  function pinta(){
+    $('qz-pos').textContent='Pergunta '+(qi+1)+' de 10 · '+NV[nivel];
+    $('qz-ac').textContent=acertos+(acertos===1?' acerto':' acertos');
+    $('qz-aj').innerHTML='<b'+(ajudas<2?' class="off"':'')+'></b><b'+(ajudas<1?' class="off"':'')+'></b>';
+    $('qz-bar').style.width=(qi*10)+'%';
+  }
+  function pergunta(){
+    atual=lista[qi];usouAjuda=false;indicado=null;
+    var ops=emb(atual[3].map(function(t,i){return {t:t,ok:i===0}}));
+    $('qz-tema').textContent=TEMA[atual[1]];$('qz-p').textContent=atual[2];
+    var o=$('qz-ops');o.innerHTML='';
+    ops.forEach(function(op,i){var b=document.createElement('button');b.type='button';b.className='qz-op';b.dataset.ok=op.ok?1:0;
+      b.innerHTML='<em>'+'ABCD'[i]+'</em><span></span>';b.lastChild.textContent=op.t;
+      b.addEventListener('click',function(){responde(b)});o.appendChild(b)});
+    $('qz-fala').hidden=true;$('qz-sabia').hidden=true;$('qz-ajuda').hidden=false;
+    turma();pinta();
+  }
+  function turma(){
+    var t=$('qz-turma');t.innerHTML='';
+    Object.keys(P).forEach(function(k){var c=P[k],b=document.createElement('button');b.type='button';b.className='qz-pers';b.dataset.k=k;b.style.setProperty('--bg',c.bg);
+      b.innerHTML='<img src="'+img(k)+'" alt="">'+c.n.replace('Dona ','D. ');b.setAttribute('aria-label','Pedir ajuda: '+c.n);
+      b.addEventListener('click',function(){ajuda(k)});t.appendChild(b)});
+    trava();
+  }
+  function trava(){
+    [].forEach.call($('qz-turma').children,function(b){var off=ajudas<1||usouAjuda;b.disabled=off;b.classList.toggle('indica',!off&&b.dataset.k===indicado)});
+  }
+  function fala(k,html){var c=P[k];$('qz-fala').style.setProperty('--bg',c.bg);$('qz-fala-img').src=img(k);$('qz-fala-t').innerHTML='<b>'+c.n+':</b> '+html;$('qz-fala').hidden=false}
+  function ajuda(k){
+    if(ajudas<1||usouAjuda)return;
+    var c=P[k],tema=atual[1];ajudas--;
+    if(c.t.indexOf(tema)>=0){
+      var erradas=emb([].filter.call($('qz-ops').children,function(b){return b.dataset.ok==='0'&&!b.disabled})).slice(0,2);
+      erradas.forEach(function(b){b.disabled=true;b.classList.add('fora')});
+      usouAjuda=true;indicado=null;
+      fala(k,SEI[Math.floor(Math.random()*SEI.length)]+' Pode tirar essas duas respostas. A certa é uma das que sobraram.');
+    }else{
+      var sabem=Object.keys(P).filter(function(x){return x!==k&&P[x].t.indexOf(tema)>=0});
+      indicado=sabem[Math.floor(Math.random()*sabem.length)];var o=P[indicado];
+      var txt=k==='tobby'?'Au, au! O Tobby abana o rabo e corre até '+o.g+' '+o.n+'. Parece que '+(o.g==='a'?'ela':'ele')+' sabe essa!':'Hum, essa não é comigo… Pergunta '+(o.g==='a'?'para a ':'para o ')+o.n+', '+(o.g==='a'?'ela ':'ele ')+SABE[tema]+'!';
+      fala(k,txt+(ajudas?'':' <i>(Mas as suas ajudas acabaram.)</i>'));
+    }
+    pinta();trava();
+  }
+  function responde(b){
+    var bs=[].slice.call($('qz-ops').children),ok=b.dataset.ok==='1';
+    bs.forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('certa')});
+    if(!ok)b.classList.add('errada');
+    if(ok)acertos++;else erros++;
+    usouAjuda=true;trava();$('qz-ajuda').hidden=true;
+    var fimJa=erros>2||qi===9;
+    $('qz-sabia-t').innerHTML='<b>'+(ok?'Acertou!':'Não foi dessa vez.')+'</b>'+atual[4];
+    $('qz-prox').textContent=fimJa?'Ver resultado':'Próxima pergunta';
+    $('qz-sabia').hidden=false;pinta();
+  }
+  function proxima(){
+    if(erros>2||qi===9){fim();return}
+    qi++;pergunta();
+  }
+  function fim(){
+    var ganhou=acertos>=8;$('qz-bar').style.width='100%';
+    $('qz-fim-img').src=img(ganhou?'kokelovio':'sol');
+    $('qz-fim-t').textContent=ganhou?(acertos===10?'Gabaritou! 10 de 10!':'Você venceu! '+acertos+' de 10!'):'Quase lá!';
+    $('qz-fim-r').textContent=ganhou?(nivel==='d'?'Você é um verdadeiro Guardião da Natureza. A turma toda tem orgulho de você!':'Mandou bem no nível '+NV[nivel]+'. Que tal encarar o nível '+(nivel==='f'?'Médio':'Difícil')+'?'):(erros>2?'Foram 3 erros, então não dava mais para chegar a 8 acertos. ':'Você acertou '+acertos+' de 10. ')+'Toda planta cresce um pouquinho por dia. Bora tentar de novo?';
+    mostra('qz-fim');topo();
+  }
+  [].forEach.call(document.querySelectorAll('.qz-nv'),function(b){b.addEventListener('click',function(){começa(b.dataset.n);topo()})});
+  $('qz-prox').addEventListener('click',function(){proxima();topo()});
+  $('qz-de-novo').addEventListener('click',function(){começa(nivel);topo()});
+  $('qz-nivel').addEventListener('click',function(){mostra('qz-ini');topo()});
 })();
 </script>
 </body></html>
