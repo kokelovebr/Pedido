@@ -412,16 +412,19 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   .jg-card[aria-expanded="true"]::after{display:none}
   .jg-palco{border-radius:24px;padding:6px 12px 24px}}
 @media (prefers-reduced-motion:reduce){.jg-palco,.jogo{animation:none}}
-/* ---- Banner Aventuras (leva ao gibi) ---- */
-.av-banner{padding:8px 0 0}
-.av-banner a{position:relative;display:block;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(35,42,23,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.av-banner img{display:block;width:100%;height:auto}
-.av-banner .av-cta{position:absolute;right:18px;bottom:16px;display:inline-flex;align-items:center;gap:8px;background:var(--v);color:var(--c);font-weight:700;font-size:15px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(35,42,23,.6);transition:transform .25s}
-.av-banner a:hover{transform:translateY(-3px);box-shadow:0 36px 64px -38px rgba(35,42,23,.65)}
-.av-banner a:hover .av-cta{transform:translateX(3px)}
-.av-banner a:focus-visible{outline:3px solid var(--lima);outline-offset:4px}
-@media (max-width:700px){.av-banner a{border-radius:18px}.av-banner .av-cta{position:static;display:flex;justify-content:center;border-radius:0;box-shadow:none;padding:12px}}
-@media (prefers-reduced-motion:reduce){.av-banner a,.av-banner .av-cta{transition:none}}
+/* ---- Testeira em carrossel (kit + aventuras) ---- */
+.testeira{position:relative;overflow:hidden;aspect-ratio:1920/819}
+.testeira .slide{display:none;position:relative;line-height:0}
+.testeira .slide.ativo{display:block;animation:tsentra .7s ease}
+@keyframes tsentra{from{opacity:.25}to{opacity:1}}
+.testeira .ts-cta{position:absolute;right:clamp(12px,2.4vw,32px);bottom:clamp(12px,2.4vw,30px);display:inline-flex;align-items:center;gap:8px;background:var(--v);color:var(--c);font-weight:700;font-size:15px;line-height:1;padding:12px 18px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(35,42,23,.6);transition:transform .25s}
+.testeira a.slide:hover .ts-cta{transform:translateX(3px)}
+.testeira a.slide:focus-visible{outline:3px solid var(--lima);outline-offset:-3px}
+.testeira .pontos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;line-height:0}
+.testeira .pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(35,42,23,.25);cursor:pointer;transition:width .25s}
+.testeira .pontos button[aria-current="true"]{background:var(--v);width:22px;border-radius:99px}
+@media (max-width:700px){.testeira .ts-cta{font-size:11.5px;padding:7px 11px;gap:5px;bottom:10px;right:10px}.testeira .pontos{bottom:8px;justify-content:flex-start;padding-left:12px}}
+@media (prefers-reduced-motion:reduce){.testeira .slide.ativo{animation:none}}
 </style></head><body>
 
 <header class="top"><div class="w">
@@ -433,7 +436,11 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 <main>
 <section class="hero">
-  <div class="testeira"><img src="../assets/kids/testeira.jpg?v=2" srcset="../assets/kids/testeira-960.jpg?v=2 960w, ../assets/kids/testeira.jpg?v=2 1920w" sizes="100vw" width="1920" height="819" alt="Kokelove for Kids. Turma do Kokelovio em: Tela Off, Natureza On! Ilustração com Tuiah, Kokelovio, Orkidea e Topete sob um céu azul."></div>
+  <div class="testeira" id="testeira" aria-label="Destaques">
+    <a class="slide ativo" href="#kit"><img src="../assets/kids/testeira.jpg?v=2" srcset="../assets/kids/testeira-960.jpg?v=2 960w, ../assets/kids/testeira.jpg?v=2 1920w" sizes="100vw" width="1920" height="819" alt="Kokelove for Kids. Turma do Kokelovio em: Tela Off, Natureza On! Ilustração com Tuiah, Kokelovio, Orkidea e Topete sob um céu azul."><span class="ts-cta">Conhecer o kit <span aria-hidden="true">→</span></span></a>
+    <a class="slide" href="#aventuras"><img src="../assets/kids/banner-aventuras.webp?v=3" srcset="../assets/kids/banner-aventuras-960.webp?v=3 960w, ../assets/kids/banner-aventuras.webp?v=2 1920w" sizes="100vw" width="1920" height="819" alt="Aventuras da Turma do Kokelovio: novas descobertas, grandes aventuras! A turma toda reunida no parque com o Tobby."><span class="ts-cta">Ler as histórias <span aria-hidden="true">→</span></span></a>
+    <div class="pontos" id="ts-pontos"></div>
+  </div>
   <div class="w"><div class="hero-txt">
     <div>
       <div class="eyebrow">Kokelove for Kids</div>
@@ -443,10 +450,6 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     </div>
     <p class="preco" id="preco"></p>
   </div>
-</div></section>
-
-<section class="av-banner" aria-label="Aventuras da Turma do Kokelovio"><div class="w">
-  <a href="#aventuras"><img src="../assets/kids/banner-aventuras.webp?v=1" srcset="../assets/kids/banner-aventuras-992.webp?v=1 992w, ../assets/kids/banner-aventuras.webp?v=1 1984w" sizes="(max-width:1080px) 100vw, 1040px" width="1984" height="793" loading="lazy" alt="Aventuras da Turma do Kokelovio: novas descobertas, grandes aventuras! A turma toda reunida no parque com o Tobby."><span class="av-cta">Ler as histórias <span aria-hidden="true">→</span></span></a>
 </div></section>
 
 <section id="kit"><div class="w">
@@ -1157,6 +1160,17 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
   document.getElementById('jg-fecha').addEventListener('click',fecha);
   function hash(){var k=H[location.hash];if(k)abre(k,true)}
   window.addEventListener('hashchange',hash);hash();
+})();
+</script>
+<script>
+/* testeira em carrossel */
+(()=>{const T=document.getElementById('testeira');if(!T)return;const S=[...T.querySelectorAll('.slide')],P=document.getElementById('ts-pontos');let i=0,t;
+ const marca=()=>{[...P.children].forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+ const vai=n=>{S[i].classList.remove('ativo');i=(n+S.length)%S.length;S[i].classList.add('ativo');marca()};
+ const re=()=>{clearInterval(t);t=setInterval(()=>vai(i+1),6000)};
+ S.forEach((_,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Banner '+(n+1));b.onclick=()=>{vai(n);re()};P.appendChild(b)});marca();re();
+ T.addEventListener('mouseenter',()=>clearInterval(t));T.addEventListener('mouseleave',re);
+ let x0=null;T.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});T.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){vai(i+(dx<0?1:-1));re()}x0=null});
 })();
 </script>
 </body></html>
