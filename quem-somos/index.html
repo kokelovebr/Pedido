@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem somos · Kokelove</title>
+<meta name="description" content="A Kokelove nasceu do desejo de aproximar as pessoas da natureza. Conheça Hevellin Bueno, Juliana de Carvalho e Marcelo Tristão, quem faz a Kokelove.">
+<meta property="og:title" content="Quem somos · Kokelove">
+<meta property="og:image" content="https://kokelovebrasil.com.br/assets/og-pedido.jpg">
+<link rel="icon" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/icone.png">
+<link rel="stylesheet" href="../assets/base.css?v=8">
+<style>
+:root{--ceu:#DCEFFA;--lima:#C8DA4A}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+body{background-color:var(--c)}
+.top{padding:16px 0}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:30px;width:auto}
+.top nav{display:flex;gap:16px}
+.top nav a{font-size:13px;font-weight:600;color:var(--v);text-decoration:none}
+.cab{text-align:center;padding:26px 0 10px;background:linear-gradient(180deg,var(--ceu),rgba(220,239,250,0))}
+.tag{display:inline-block;background:var(--v);color:var(--c);font-family:Caveat;font-weight:700;font-size:24px;line-height:1;padding:8px 18px;border-radius:10px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--v2)}
+.cab h1{font-family:Caveat;font-weight:700;font-size:clamp(50px,8vw,80px);line-height:.95;color:var(--v);margin-top:16px}
+.cab p{font-size:16px;line-height:1.65;color:var(--s);max-width:56ch;margin:14px auto 0;text-wrap:pretty}
+.cab .sig{font-family:Caveat;font-weight:700;font-size:26px;color:var(--v);margin-top:12px}
+.equipe{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:34px 0 20px;align-items:stretch}
+.carta{perspective:1000px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:grid}
+.giro{position:relative;display:grid;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--vira,0deg)))}
+.carta.mexe .giro{transition:transform .12s ease-out}
+.carta.virada{--vira:180deg}
+.face{grid-area:1/1;background:#fff;border-radius:24px;padding:16px 16px 20px;text-align:center;box-shadow:0 1px 0 var(--l);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:box-shadow .3s;display:flex;flex-direction:column;align-items:center}
+.carta:hover .face,.carta.mexe .face,.carta:focus-visible .face{box-shadow:0 22px 38px -22px rgba(35,42,23,.5)}
+.carta:focus-visible .face{outline:3px solid var(--lima);outline-offset:2px}
+.frente{position:relative}
+.frente::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;background:radial-gradient(circle at var(--bx,50%) var(--by,0%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%);opacity:0;transition:opacity .3s}
+.carta:hover .frente::after,.carta.mexe .frente::after{opacity:1}
+.frente img{display:block;width:100%;aspect-ratio:5/6;height:auto;object-fit:contain;object-position:center bottom;background:var(--bg);border-radius:18px;padding:16px 12px 0}
+.verso{transform:rotateY(180deg);background:var(--bg);justify-content:flex-start;padding:26px 22px 22px}
+.equipe h2{font-family:Caveat;font-weight:700;font-size:34px;line-height:1;color:var(--v);margin-top:14px}
+.verso h2{margin-top:0}
+.equipe small{display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6E8423;margin-top:6px}
+.verso p{font-size:14.5px;line-height:1.6;color:var(--s);margin:14px 0 auto;text-align:left;text-wrap:pretty}
+.dica{display:inline-block;margin-top:auto;padding-top:0;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--v);background:var(--bg);padding:4px 10px;border-radius:999px}
+.frente .dica{margin-top:auto}
+.frente small{margin-bottom:14px}
+.verso .dica{background:rgba(255,255,255,.7);margin-top:16px}
+.mais{text-align:center;font-size:15px;color:var(--s);padding:10px 0 6px;line-height:1.6}
+.mais .acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.giro{transition:none}}
+@media (max-width:860px){.equipe{grid-template-columns:1fr;max-width:420px;margin:0 auto}.frente img{aspect-ratio:1/1}}
+footer{text-align:center;padding:40px 0 60px;font-size:13px;color:var(--s);line-height:1.7}
+footer img{height:30px;width:auto;margin:0 auto 8px}
+footer .sig{font-family:Caveat;font-weight:700;font-size:22px;color:var(--v)}
+footer a{text-decoration:none;color:var(--v);font-weight:600}
+</style></head><body>
+
+<div class="top"><div class="w"><a href="../"><img src="../assets/logo.png" alt="kokelove" width="126" height="30"></a><nav><a href="../">Kokedamas</a><a href="../kids/">Kokelove for Kids</a></nav></div></div>
+
+<header class="cab"><div class="w">
+  <span class="tag">Quem somos</span>
+  <h1>Quem faz a Kokelove</h1>
+  <p>A Kokelove nasceu do desejo de aproximar as pessoas da natureza. Fazemos kokedamas à mão, plantas que vivem numa bolinha de musgo, para presentear com algo vivo, que cresce junto com quem recebe.</p>
+  <p class="sig">Your piece of Love &amp; Nature.</p>
+</div></header>
+
+<main class="w">
+<div class="equipe">
+  <div class="carta" id="hevellin" style="--bg:#FCE3CF" tabindex="0" role="button" aria-pressed="false" aria-label="Hevellin Bueno, as mãos que cultivam: toque para ler">
+    <div class="giro">
+      <div class="face frente"><img src="../assets/equipe/hevellin.webp?v=1" width="677" height="720" alt="Ilustração de Hevellin Bueno"><h2>Hevellin Bueno</h2><small>As mãos que cultivam</small><span class="dica">toque para virar</span></div>
+      <div class="face verso"><h2>Hevellin Bueno</h2><small>As mãos que cultivam</small><p>É pelas mãos da Hevellin que a natureza ganha forma e se transforma em arte. Apaixonada por plantas e conhecedora de seus cuidados, ela é responsável por todo o preparo e criação das nossas kokedamas. Cada detalhe, cada escolha e cada acabamento passam pelo seu olhar e pelas suas mãos. É quem transforma plantas em pequenas obras de arte vivas, carregadas de cuidado e afeto.</p><span class="dica">toque para voltar</span></div>
+    </div>
+  </div>
+  <div class="carta" id="juliana" style="--bg:#FADCDA" tabindex="0" role="button" aria-pressed="false" aria-label="Juliana de Carvalho, a educação que floresce: toque para ler">
+    <div class="giro">
+      <div class="face frente"><img src="../assets/equipe/juliana.webp?v=1" width="716" height="720" alt="Ilustração de Juliana de Carvalho"><h2>Juliana de Carvalho</h2><small>A educação que floresce</small><span class="dica">toque para virar</span></div>
+      <div class="face verso"><h2>Juliana de Carvalho</h2><small>A educação que floresce</small><p>Professora, educadora e apaixonada por plantas e animais, Juliana acredita no poder transformador da educação desde a infância. Com um olhar sensível para o desenvolvimento das crianças, defende que aprender, explorar, descobrir e viver experiências no mundo real é muito mais interessante do que passar a vida diante de uma tela. Sua missão é despertar a curiosidade, incentivar o cuidado com a natureza e mostrar que existe um mundo inteiro esperando para ser descoberto fora do digital.</p><span class="dica">toque para voltar</span></div>
+    </div>
+  </div>
+  <div class="carta" id="marcelo" style="--bg:#E6F0D2" tabindex="0" role="button" aria-pressed="false" aria-label="Marcelo Tristão, as ideias que ganham vida: toque para ler">
+    <div class="giro">
+      <div class="face frente"><img src="../assets/equipe/marcelo.webp?v=1" width="653" height="720" alt="Ilustração de Marcelo Tristão"><h2>Marcelo Tristão</h2><small>As ideias que ganham vida</small><span class="dica">toque para virar</span></div>
+      <div class="face verso"><h2>Marcelo Tristão</h2><small>As ideias que ganham vida</small><p>É a mente criativa por trás das ideias, das histórias e das conexões que dão vida à Kokelove. Responsável pela direção criativa, marketing e desenvolvimento comercial, acredita que boas ideias precisam sair do papel e se transformar em experiências reais. Conecta natureza, educação, criatividade e negócios para criar histórias, produtos e experiências que inspirem as pessoas a olharem e se conectarem com o mundo ao redor.</p><span class="dica">toque para voltar</span></div>
+    </div>
+  </div>
+</div>
+<p class="mais">Toque nos cartões para conhecer cada um.<span class="acoes"><a class="btn" href="../pedido/">Fazer meu pedido</a><a class="btn claro" href="../kids/">Kokelove for Kids</a></span></p>
+</main>
+
+<footer><img src="../assets/logo.png" alt="kokelove" width="126" height="30"><div class="sig">Your piece of Love &amp; Nature.</div>
+<a href="../siga/">@kokelovebrasil</a> · <a href="../">kokelovebrasil.com.br</a></footer>
+<script>
+document.querySelectorAll('.carta').forEach(function(c){
+  function tilt(e){if(e.pointerType!=='mouse')return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.classList.add('mexe');c.style.setProperty('--ry',((x-.5)*12)+'deg');c.style.setProperty('--rx',((.5-y)*10)+'deg');c.style.setProperty('--bx',(x*100)+'%');c.style.setProperty('--by',(y*100)+'%')}
+  function solta(){c.classList.remove('mexe');c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')}
+  c.addEventListener('pointermove',tilt);c.addEventListener('pointerleave',solta);c.addEventListener('pointercancel',solta);
+  function vira(){var v=c.classList.toggle('virada');c.setAttribute('aria-pressed',v)}
+  c.addEventListener('click',vira);
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vira()}});
+});
+</script>
+</body></html>
