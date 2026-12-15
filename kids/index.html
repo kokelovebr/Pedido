@@ -471,6 +471,15 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .quem-ir a:hover{background:var(--lima);transform:translateY(-2px)}
 .pj-intro h2.t{font-family:Caveat;font-weight:700;font-size:clamp(42px,5.6vw,64px);line-height:.95;color:var(--v);margin-top:12px}
 @media (max-width:820px){.quem{padding:30px 0 40px}.quem-g{grid-template-columns:1fr}.quem .lead{font-size:16px}}
+/* ---- Quem somos (bloco à parte) ---- */
+.qs{padding:8px 0 64px}
+.qs-box{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border-radius:26px;padding:clamp(22px,3vw,34px) clamp(22px,4vw,44px);box-shadow:0 1px 0 var(--l),0 30px 60px -46px rgba(35,42,23,.6)}
+.qs-marca{align-self:stretch;display:flex;align-items:center;padding-right:clamp(20px,4vw,48px);border-right:1px dashed var(--l)}
+.qs-marca img{display:block;width:168px;height:auto}
+.qs-txt p{font-size:16px;line-height:1.65;color:var(--s);margin-top:10px;max-width:62ch;text-wrap:pretty}
+.qs-ir{display:inline-block;margin-top:12px;font-weight:700;font-size:14.5px;color:var(--v);text-decoration:none;border-bottom:2px solid var(--lima);padding-bottom:2px}
+.qs-ir:hover{border-color:var(--v)}
+@media (max-width:700px){.qs-box{grid-template-columns:1fr}.qs-marca{padding:0 0 18px;border-right:0;border-bottom:1px dashed var(--l)}.qs-marca img{width:140px}}
 </style></head><body>
 
 <header class="top"><div class="w">
@@ -489,13 +498,12 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   </div>
 </section>
 
-<section class="quem" id="quem"><div class="w">
+<section class="quem" id="kids"><div class="w">
   <div class="quem-g">
     <div>
-      <div class="eyebrow">Kokelove for Kids · Quem somos</div>
+      <div class="eyebrow">Kokelove for Kids</div>
       <h1>A vida acontece<br>lá fora!</h1>
-      <p class="lead">A Kokelove nasceu no Rio de Janeiro do desejo de aproximar as pessoas da natureza. Fazemos kokedamas à mão, plantas que vivem numa bolinha de musgo, para presentear com algo vivo, que cresce junto com quem recebe.</p>
-      <p class="lead">O Kokelove for Kids é o nosso jeito de levar isso para as crianças. Com o Kokelovio e sua turma, queremos que elas desliguem a tela por alguns minutos, cuidem de uma plantinha de verdade e descubram, brincando, que a vida na tela é legal, mas a vida lá fora é real.</p>
+      <p class="lead">O Kokelove for Kids é o jeito da Kokelove de aproximar as crianças da natureza. Com o Kokelovio e sua turma, queremos que elas desliguem a tela por alguns minutos, cuidem de uma plantinha de verdade e descubram, brincando, que a vida na tela é legal, mas a vida lá fora é real.</p>
       <nav class="quem-ir" aria-label="Explore o Kokelove for Kids"><a href="#turma">Conheça a turma</a><a href="#projeto">Tela Off, Natureza On!</a><a href="#aventuras">Aventuras</a><a href="#fun">Área Fun</a></nav>
     </div>
     <div class="quem-box">
@@ -830,6 +838,16 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 
 
+<section class="qs" id="quem-somos"><div class="w">
+  <div class="qs-box">
+    <div class="qs-marca"><img src="../assets/logo.png" alt="kokelove" width="168" height="40"></div>
+    <div class="qs-txt">
+      <div class="eyebrow">Quem somos</div>
+      <p>A Kokelove nasceu do desejo de aproximar as pessoas da natureza. Fazemos kokedamas à mão, plantas que vivem numa bolinha de musgo, para presentear com algo vivo, que cresce junto com quem recebe.</p>
+      <a class="qs-ir" href="../">Conheça a Kokelove <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div></section>
 </main>
 
 <footer><div class="w">
