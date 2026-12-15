@@ -590,7 +590,7 @@ var AV=[
   alt:'História em quadrinhos em 6 quadros: Kokelovio e Topete acham uma orquídea enorme no bairro, que na verdade é a Orkidea. Ela gosta de ler e desenhar, mostra o desenho de uma joaninha e aceita ser a primeira amiga da turma.',
   sabia:'Existem mais de 25 mil tipos de orquídea no mundo, e muitas vivem penduradas no tronco das árvores, sem precisar de terra!',
   missao:'Igual à Orkidea: procure uma joaninha no quintal, na praça ou no jardim do prédio e faça um desenho dela. Ela é amiga das plantas, porque come os pulgões que atacam as folhas.'},
- {n:2,tit:'Clique!',sub:'A turma descobre que nem todo arbusto é arbusto!',img:'ep02',q:6,
+ {n:2,v:2,tit:'Clique!',sub:'A turma descobre que nem todo arbusto é arbusto!',img:'ep02',q:6,
   alt:'História em quadrinhos em 6 quadros: na praça, o Topete pousa num arbusto para tirar uma soneca, mas o arbusto é o cabelo do Tuiah, que estava deitado fotografando uma borboleta. Na hora do clique, o Topete aparece na foto. No fim, o Tuiah vira o fotógrafo oficial da turma.',
   sabia:'As borboletas sentem o gosto das coisas com os pés! Quando pousam numa flor, já sabem se ali tem comida boa.',
   missao:'Seja fotógrafo igual ao Tuiah, mas sem câmera: fique 1 minuto paradinho olhando uma flor ou um bichinho. Depois desenhe o que você viu.'}
@@ -601,9 +601,9 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
   function mostra(ep){
     document.getElementById('av-tit').textContent='Episódio '+ep.n+' · '+ep.tit;
     document.getElementById('av-sub').textContent=ep.sub;
-    full.src=B+ep.img+'.webp?v=1'; full.alt=ep.alt;
+    full.src=B+ep.img+'.webp?v='+(ep.v||1); full.alt=ep.alt;
     q.innerHTML='';
-    for(var i=1;i<=ep.q;i++){var d=document.createElement('div');d.className='qd';var im=new Image();im.src=B+ep.img+'-q'+i+'.webp?v=1';im.alt='Quadrinho '+i+' de '+ep.q;im.loading='lazy';d.appendChild(im);q.appendChild(d)}
+    for(var i=1;i<=ep.q;i++){var d=document.createElement('div');d.className='qd';var im=new Image();im.src=B+ep.img+'-q'+i+'.webp?v='+(ep.v||1);im.alt='Quadrinho '+i+' de '+ep.q;im.loading='lazy';d.appendChild(im);q.appendChild(d)}
     q.scrollLeft=0; pos.textContent='1/'+ep.q;
     document.getElementById('av-sabia').textContent=ep.sabia;
     document.getElementById('av-missao').textContent=ep.missao;
