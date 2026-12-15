@@ -228,7 +228,8 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   .av-full,.av-zoom{display:none}
   .av-q{display:flex;align-items:center;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}
   .av-q::-webkit-scrollbar{display:none}
-  .av-q img{flex:0 0 88%;width:88%;height:auto;align-self:center;object-fit:contain;scroll-snap-align:center;border-radius:14px;background:#fff;box-shadow:0 2px 0 var(--l)}
+  .av-q .qd{flex:none;height:min(66vw,290px);scroll-snap-align:center}
+  .av-q .qd img{height:100%;width:auto;display:block;border-radius:14px;box-shadow:0 2px 0 var(--l)}
   .av-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
 }
 .av-nav{display:none}
@@ -598,7 +599,7 @@ var PROX={tit:'Quem é esse aí?',txt:'Alguém novo vai aparecer no bairro. Uma 
     document.getElementById('av-sub').textContent=ep.sub;
     full.src=B+ep.img+'.webp?v=1'; full.alt=ep.alt;
     q.innerHTML='';
-    for(var i=1;i<=ep.q;i++){var im=new Image();im.src=B+ep.img+'-q'+i+'.webp?v=1';im.alt='Quadrinho '+i+' de '+ep.q;im.loading='lazy';q.appendChild(im)}
+    for(var i=1;i<=ep.q;i++){var d=document.createElement('div');d.className='qd';var im=new Image();im.src=B+ep.img+'-q'+i+'.webp?v=1';im.alt='Quadrinho '+i+' de '+ep.q;im.loading='lazy';d.appendChild(im);q.appendChild(d)}
     q.scrollLeft=0; pos.textContent='1/'+ep.q;
     document.getElementById('av-sabia').textContent=ep.sabia;
     document.getElementById('av-missao').textContent=ep.missao;
@@ -609,7 +610,7 @@ var PROX={tit:'Quem é esse aí?',txt:'Alguém novo vai aparecer no bairro. Uma 
   document.getElementById('av-prox-tit').textContent=PROX.tit;
   document.getElementById('av-prox-txt').textContent=PROX.txt;
   document.getElementById('av-prox-img').src=PROX.img;
-  function atual(){var w=q.firstChild?q.firstChild.getBoundingClientRect().width+12:1;return Math.round(q.scrollLeft/w)}
+  function atual(){var r=q.getBoundingClientRect(),c=r.left+r.width/2,b=0,m=1e9;[].forEach.call(q.children,function(el,i){var e=el.getBoundingClientRect(),d=Math.abs(e.left+e.width/2-c);if(d<m){m=d;b=i}});return b}
   q.addEventListener('scroll',function(){pos.textContent=(atual()+1)+'/'+q.children.length},{passive:true});
   function vai(d){var i=Math.max(0,Math.min(q.children.length-1,atual()+d));q.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
   document.getElementById('av-ant').onclick=function(){vai(-1)};
