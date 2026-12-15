@@ -6,7 +6,7 @@
 //   quem:   primeiro nome de quem recebeu (opcional)
 //   onde:   bairro/cidade (opcional)
 window.KL_MORADAS = [
-  { foto: 'anturio-denise.jpg', planta: 'Mini Antúrio', quem: 'Denise Thomaz', onde: 'Santa Rosa, Niterói' },
+  { foto: 'anturio-denise.jpg', planta: 'Mini Antúrio', quem: 'Denise Tomaz', onde: 'Santa Rosa, Niterói' },
   { foto: 'sacola-dani.jpg', planta: 'Jiboia Enjoy Mini', quem: 'Daniele Bucard', onde: 'Santa Rosa, Niterói' },
   { foto: 'bico-de-papagaio-arvore.jpg', planta: 'Bico-de-papagaio', quem: 'Maria Alice Carvalho', onde: 'Santa Rosa, Niterói' },
   { foto: 'espadinha.jpg', planta: 'Espadinha', quem: 'Rodrigo Machado', onde: 'Icaraí, Niterói' },
