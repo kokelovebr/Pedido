@@ -303,12 +303,20 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 #st-fim{max-width:720px;margin-left:auto;margin-right:auto}
 @media (max-width:600px){.st-arena{gap:6px}.st-vs{font-size:26px}.tc .rosto{padding:7px 7px 9px}.tc .lado{border-width:3px;border-radius:16px}.tc .arte{height:118px;padding:6px 4px 0;border-radius:11px}.tc h3{font-size:24px;margin-top:6px}.tc .papel{font-size:10.5px}.tc ul{gap:4px;margin-top:8px}.tc li button{padding:4px 7px;font-size:11px;border-radius:8px}.tc li b{font-size:19px}.tc .cod{font-size:10.5px;padding:5px 6px;left:5px;top:5px}.tc .faixa{font-size:7.5px;padding:5px 5px;right:5px;top:5px;letter-spacing:.4px}.tc .costas small{font-size:15px;bottom:12px}.st .ot-status{flex-wrap:nowrap;gap:8px}.st .ot-status .btn{padding:11px 14px;font-size:13.5px}.st-quem{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){.tc{transition:none}}
+.qz-regras{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:20px auto 0}
+.qz-regras[hidden]{display:none}
+.qz-rg{background:#EEF4D6;border-radius:20px;padding:18px 20px}
+.qz-rg h3{font-family:Caveat;font-weight:700;font-size:28px;line-height:1;color:var(--v)}
+.qz-rg ul{list-style:none;margin-top:10px;display:grid;gap:7px}
+.qz-rg li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:var(--v2)}
+.qz-rg li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#6E9A35}
+@media (max-width:600px){.qz-regras{grid-template-columns:1fr}.qz-rg{padding:16px 18px}}
 /* quiz */
 .qz{margin-top:72px}
 .qz-box{scroll-margin-top:80px;margin:24px auto 0;max-width:760px;background:#fff;border-radius:26px;padding:26px clamp(18px,4vw,34px) 28px;box-shadow:0 30px 60px -46px rgba(35,42,23,.6)}
 .qz-ini h3,.qz-fim h3{font-family:Caveat;font-weight:700;font-size:34px;line-height:1;color:var(--v)}
 .qz-niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.qz-nv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--c2);border-radius:18px;padding:18px 16px 16px;box-shadow:inset 0 0 0 1.5px var(--l);transition:transform .2s,box-shadow .2s,background .2s}
+.qz-nv{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;position:relative;background:var(--c2);border-radius:18px;padding:18px 16px 16px;box-shadow:inset 0 0 0 1.5px var(--l);transition:transform .2s,box-shadow .2s,background .2s}
 .qz-nv:hover,.qz-nv:focus-visible{transform:translateY(-3px);background:#F1F6DA;box-shadow:inset 0 0 0 2px var(--lima)}
 .qz-nv b{display:block;font-family:Caveat;font-size:32px;line-height:1;color:var(--v)}
 .qz-nv span{display:block;font-size:13px;color:var(--s);margin-top:6px;line-height:1.4;padding-right:28px}
@@ -354,6 +362,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .qz-pers.indica{opacity:1}
 .qz-pers.indica img{box-shadow:0 0 0 3px var(--lima);animation:qzpulsa 1.2s ease-in-out infinite}
 @keyframes qzpulsa{50%{box-shadow:0 0 0 7px rgba(200,218,74,.45)}}
+.qz-pers img.rosto,.qz-fala img.rosto{object-position:center}
 .qz-fim{display:flex;align-items:center;gap:22px}
 .qz-fim[hidden]{display:none}
 .qz-fim img{width:120px;height:auto;flex:none}
@@ -557,6 +566,28 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <div class="qz" id="quiz">
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Quiz da Turma</h2><p>São 10 perguntas sobre natureza, geografia e projeto de vida. Para vencer, acerte 8! Você pode pedir ajuda à turma 2 vezes por partida, mas atenção: nem todo mundo entende de tudo.</p></div>
+      <div class="ot-status"><button class="btn claro" type="button" id="qz-btn-regras" aria-expanded="true" aria-controls="qz-regras">Como jogar</button></div>
+    </div>
+    <div class="qz-regras" id="qz-regras">
+      <div class="qz-rg">
+        <h3>Pontuação</h3>
+        <ul>
+          <li>Escolha o nível: <b>fácil, médio ou difícil</b>.</li>
+          <li>São <b>10 perguntas</b> sorteadas, e cada acerto vale <b>1 ponto</b>.</li>
+          <li>Para vencer, acerte <b>8 das 10</b>. Acertou as 10? Você gabaritou!</li>
+          <li>Se errar <b>3 perguntas</b>, a partida acaba, porque já não dá mais para chegar a 8. Aí é só tentar de novo!</li>
+        </ul>
+      </div>
+      <div class="qz-rg">
+        <h3>Ajudas da turma</h3>
+        <ul>
+          <li>Você tem <b>2 ajudas por partida</b>: são os corações verdes no alto do quiz.</li>
+          <li>Toque em qualquer personagem para pedir ajuda.</li>
+          <li>Se ele <b>entende do assunto</b>, tira 2 respostas erradas.</li>
+          <li>Se <b>não entende</b>, ele indica quem sabe, e a ajuda é gasta do mesmo jeito. O personagem indicado fica piscando.</li>
+          <li><b>Dica:</b> pense na planta ou no bicho que inspira cada um da turma antes de escolher!</li>
+        </ul>
+      </div>
     </div>
     <div class="qz-box">
       <div class="qz-ini" id="qz-ini">
@@ -931,9 +962,11 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
   var NV={f:'Fácil',m:'Médio',d:'Difícil'};
   var $=function(id){return document.getElementById(id)};
   var img=function(k){return '../assets/kids/'+k+'-corpo.webp?v=5'};
+  var av=function(k){return k==='tobby'?'../assets/kids/tobby-rosto.webp?v=1':img(k)};
   var nivel,lista,qi,acertos,erros,ajudas,atual,certa,usouAjuda,indicado;
   function emb(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
-  function mostra(id){['qz-ini','qz-jogo','qz-fim'].forEach(function(x){$(x).hidden=x!==id})}
+  function regras(on){$('qz-regras').hidden=!on;$('qz-btn-regras').setAttribute('aria-expanded',on)}
+  function mostra(id){['qz-ini','qz-jogo','qz-fim'].forEach(function(x){$(x).hidden=x!==id});regras(id==='qz-ini')}
   function topo(){var q=box.querySelector('.qz-box'),r=q.getBoundingClientRect();if(r.top<70||r.top>window.innerHeight*.5)q.scrollIntoView({behavior:'smooth',block:'start'})}
   function começa(n){
     nivel=n;lista=emb(KL_QUIZ.filter(function(q){return q[0]===n})).slice(0,10);
@@ -959,14 +992,14 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
   function turma(){
     var t=$('qz-turma');t.innerHTML='';
     Object.keys(P).forEach(function(k){var c=P[k],b=document.createElement('button');b.type='button';b.className='qz-pers';b.dataset.k=k;b.style.setProperty('--bg',c.bg);
-      b.innerHTML='<img src="'+img(k)+'" alt="">'+c.n.replace('Dona ','D. ');b.setAttribute('aria-label','Pedir ajuda: '+c.n);
+      b.innerHTML='<img src="'+av(k)+'" alt=""'+(k==='tobby'?' class="rosto"':'')+'>'+c.n.replace('Dona ','D. ');b.setAttribute('aria-label','Pedir ajuda: '+c.n);
       b.addEventListener('click',function(){ajuda(k)});t.appendChild(b)});
     trava();
   }
   function trava(){
     [].forEach.call($('qz-turma').children,function(b){var off=ajudas<1||usouAjuda;b.disabled=off;b.classList.toggle('indica',!off&&b.dataset.k===indicado)});
   }
-  function fala(k,html){var c=P[k];$('qz-fala').style.setProperty('--bg',c.bg);$('qz-fala-img').src=img(k);$('qz-fala-t').innerHTML='<b>'+c.n+':</b> '+html;$('qz-fala').hidden=false}
+  function fala(k,html){var c=P[k];$('qz-fala').style.setProperty('--bg',c.bg);$('qz-fala-img').src=av(k);$('qz-fala-img').className=k==='tobby'?'rosto':'';$('qz-fala-t').innerHTML='<b>'+c.n+':</b> '+html;$('qz-fala').hidden=false}
   function ajuda(k){
     if(ajudas<1||usouAjuda)return;
     var c=P[k],tema=atual[1];ajudas--;
@@ -1006,6 +1039,7 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
     mostra('qz-fim');topo();
   }
   [].forEach.call(document.querySelectorAll('.qz-nv'),function(b){b.addEventListener('click',function(){começa(b.dataset.n);topo()})});
+  $('qz-btn-regras').addEventListener('click',function(){regras($('qz-regras').hidden)});
   $('qz-prox').addEventListener('click',function(){proxima();topo()});
   $('qz-de-novo').addEventListener('click',function(){começa(nivel);topo()});
   $('qz-nivel').addEventListener('click',function(){mostra('qz-ini');topo()});
