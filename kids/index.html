@@ -451,16 +451,10 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 @media (max-width:820px){.pj{padding-bottom:44px}.pj-painel{margin-top:-20px}.pj-card{grid-template-columns:1fr;padding:12px 12px 20px;border-radius:24px}.pj-txt{padding:0 54px 0 6px}.pj-seta{top:auto;bottom:22px;margin-top:0}.pj-txt small{font-size:15px}.pj-intro{padding:34px 0 40px}}
 @media (prefers-reduced-motion:reduce){.pj-painel{animation:none}}
 /* ---- Quem somos (logo abaixo do carrossel) ---- */
-.placa{margin:10px 0 0;width:100%;max-width:440px}
-.placa svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 14px rgba(35,42,23,.16));transform-origin:50% 100%;animation:placa 5s ease-in-out infinite}
-@keyframes placa{0%,100%{transform:rotate(0)}50%{transform:rotate(.8deg)}}
-@media (prefers-reduced-motion:reduce){.placa svg{animation:none}}
-@media (max-width:820px){.placa{max-width:100%;margin-top:18px}}
 
 .topo-kids{padding:0}
 .quem{padding:44px 0 56px;background:linear-gradient(180deg,var(--ceu) 0%,rgba(220,239,250,0) 100%)}
-.quem-g{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"txt box" "txt placa";grid-template-rows:auto 1fr;column-gap:clamp(24px,4vw,56px);row-gap:8px;align-items:start}
-.quem-g>div:first-child{grid-area:txt}.quem-box{grid-area:box}.quem-g .placa{grid-area:placa;justify-self:center}
+.quem-g{display:grid;grid-template-columns:1.15fr .85fr;column-gap:clamp(24px,4vw,56px);row-gap:18px;align-items:center}
 .quem .lead{text-wrap:pretty}
 .quem h1{font-family:Caveat;font-weight:700;font-size:clamp(46px,6.4vw,74px);line-height:.95;color:var(--v);margin-top:12px}
 .quem .lead{font-size:17px;line-height:1.65;margin-top:16px;max-width:54ch}
@@ -476,7 +470,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .quem-ir a{font-size:14px;font-weight:600;color:var(--v);text-decoration:none;background:#fff;padding:9px 15px;border-radius:999px;box-shadow:0 1px 0 var(--l);transition:background .2s,transform .2s}
 .quem-ir a:hover{background:var(--lima);transform:translateY(-2px)}
 .pj-intro h2.t{font-family:Caveat;font-weight:700;font-size:clamp(42px,5.6vw,64px);line-height:.95;color:var(--v);margin-top:12px}
-@media (max-width:820px){.quem{padding:30px 0 40px}.quem-g{grid-template-columns:1fr;grid-template-areas:"txt" "placa" "box";grid-template-rows:auto;row-gap:18px}.quem .lead{font-size:16px}}
+@media (max-width:820px){.quem{padding:30px 0 40px}.quem-g{grid-template-columns:1fr}.quem .lead{font-size:16px}}
 </style></head><body>
 
 <header class="top"><div class="w">
@@ -501,7 +495,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
       <div class="eyebrow">Kokelove for Kids · Quem somos</div>
       <h1>A vida acontece<br>lá fora!</h1>
       <p class="lead">A Kokelove nasceu no Rio de Janeiro do desejo de aproximar as pessoas da natureza. Fazemos kokedamas à mão, plantas que vivem numa bolinha de musgo, para presentear com algo vivo, que cresce junto com quem recebe.</p>
-      <p class="lead">O Kokelove for Kids é o nosso jeito de levar isso para as crianças. Com o Kokelovio e sua turma, queremos que elas desliguem a tela por alguns minutos, cuidem de uma plantinha de verdade e descubram, brincando, que existe um mundo inteiro esperando lá fora.</p>
+      <p class="lead">O Kokelove for Kids é o nosso jeito de levar isso para as crianças. Com o Kokelovio e sua turma, queremos que elas desliguem a tela por alguns minutos, cuidem de uma plantinha de verdade e descubram, brincando, que a vida na tela é legal, mas a vida lá fora é real.</p>
       <nav class="quem-ir" aria-label="Explore o Kokelove for Kids"><a href="#turma">Conheça a turma</a><a href="#projeto">Tela Off, Natureza On!</a><a href="#aventuras">Aventuras</a><a href="#fun">Área Fun</a></nav>
     </div>
     <div class="quem-box">
@@ -513,38 +507,6 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
       </ol>
       <p class="assina">Your piece of Love &amp; Nature.</p>
     </div>
-    <figure class="placa" role="img" aria-label="Placa de madeira: A vida na tela é legal, mas a vida lá fora é real.">
-        <svg viewBox="0 0 560 300" aria-hidden="true">
-          <defs>
-            <linearGradient id="pl-mad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2A865"/><stop offset=".55" stop-color="#CF8E4C"/><stop offset="1" stop-color="#B87638"/></linearGradient>
-            <linearGradient id="pl-poste" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9672F"/><stop offset=".5" stop-color="#C48446"/><stop offset="1" stop-color="#9A5C28"/></linearGradient>
-          </defs>
-          <!-- postes -->
-          <rect x="122" y="150" width="30" height="128" rx="5" fill="url(#pl-poste)" stroke="#3B2612" stroke-width="5"/>
-          <rect x="408" y="150" width="30" height="128" rx="5" fill="url(#pl-poste)" stroke="#3B2612" stroke-width="5"/>
-          <!-- grama -->
-          <path d="M70 286c10-22 14-30 20-34-2 10 0 22 4 30 4-14 10-24 18-28-4 12-2 22 2 32 6-12 12-20 20-22-4 8-4 16-2 22zM392 286c8-20 14-28 20-32-2 10 0 20 4 28 6-14 12-22 20-26-4 12-2 22 2 30 6-10 12-18 20-20-4 8-4 14-2 20z" fill="#7DB33A" stroke="#2F4A16" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- tábua -->
-          <g transform="rotate(-2.5 280 105)">
-            <path d="M34 40q4-16 22-18l448-6q20 0 24 18l6 136q0 18-20 20l-462 8q-20 0-22-18z" fill="url(#pl-mad)" stroke="#3B2612" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M58 64c80-6 160 4 240-2s150-8 210-2M56 118c70 6 150-4 230 0s150 6 222 0M60 170c90-4 170 4 250 0s140-6 196-2" fill="none" stroke="#A8692F" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
-            <path d="M140 92c8-6 18-6 24 0s4 14-4 16M420 150c8-6 18-4 22 2" fill="none" stroke="#A8692F" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
-            <path d="M52 34q140-8 300-10t150-4" fill="none" stroke="#F3C68C" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-            <g fill="#6B6F73" stroke="#2E2A26" stroke-width="2.5"><circle cx="60" cy="44" r="6"/><circle cx="502" cy="36" r="6"/><circle cx="64" cy="176" r="6"/><circle cx="508" cy="170" r="6"/></g>
-            <g font-family="Caveat, cursive" font-weight="700" text-anchor="middle">
-              <text x="281" y="99" font-size="46" fill="#F6D7A6" opacity=".7">A vida na tela é legal,</text>
-              <text x="280" y="97" font-size="46" fill="#3B2612">A vida na tela é legal,</text>
-              <text x="281" y="153" font-size="46" fill="#F6D7A6" opacity=".7">mas a vida lá fora é real.</text>
-              <text x="280" y="151" font-size="46" fill="#3B2612">mas a vida lá fora é real.</text>
-            </g>
-          </g>
-          <!-- folhinhas no canto -->
-          <g stroke="#2F4A16" stroke-width="3.5" stroke-linejoin="round">
-            <path d="M496 34c14-20 34-24 48-18-6 18-26 28-48 18z" fill="#8CC63F"/>
-            <path d="M488 40c-4-22 8-38 22-42 4 18-6 34-22 42z" fill="#B5D64A"/>
-          </g>
-        </svg>
-      </figure>
   </div>
 </div></section>
 
