@@ -450,6 +450,25 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 #projeto{scroll-margin-top:86px}
 @media (max-width:820px){.pj{padding-bottom:44px}.pj-painel{margin-top:-20px}.pj-card{grid-template-columns:1fr;padding:12px 12px 20px;border-radius:24px}.pj-txt{padding:0 54px 0 6px}.pj-seta{top:auto;bottom:22px;margin-top:0}.pj-txt small{font-size:15px}.pj-intro{padding:34px 0 40px}}
 @media (prefers-reduced-motion:reduce){.pj-painel{animation:none}}
+/* ---- Quem somos (logo abaixo do carrossel) ---- */
+.topo-kids{padding:0}
+.quem{padding:44px 0 56px;background:linear-gradient(180deg,var(--ceu) 0%,rgba(220,239,250,0) 100%)}
+.quem-g{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
+.quem h1{font-family:Caveat;font-weight:700;font-size:clamp(46px,6.4vw,74px);line-height:.95;color:var(--v);margin-top:12px}
+.quem .lead{font-size:17px;line-height:1.65;margin-top:16px;max-width:54ch}
+.quem .lead+.lead{margin-top:12px}
+.quem-box{background:#fff;border-radius:26px;padding:24px 24px 26px;box-shadow:0 1px 0 var(--l),0 30px 60px -46px rgba(35,42,23,.6)}
+.quem-box h2{font-family:Caveat;font-weight:700;font-size:34px;line-height:1;color:var(--v)}
+.quem-box ol{list-style:none;margin-top:16px;display:grid;gap:14px}
+.quem-box li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.5;color:var(--s)}
+.quem-box li::before{content:attr(data-n);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lima);color:var(--v2,#2c3a19);font-weight:700;font-size:14px}
+.quem-box li b{display:block;color:var(--v);font-size:15.5px}
+.quem-box .assina{margin-top:18px;padding-top:14px;border-top:1px dashed var(--l);font-family:Caveat;font-weight:700;font-size:24px;color:var(--v)}
+.quem-ir{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.quem-ir a{font-size:14px;font-weight:600;color:var(--v);text-decoration:none;background:#fff;padding:9px 15px;border-radius:999px;box-shadow:0 1px 0 var(--l);transition:background .2s,transform .2s}
+.quem-ir a:hover{background:var(--lima);transform:translateY(-2px)}
+.pj-intro h2.t{font-family:Caveat;font-weight:700;font-size:clamp(42px,5.6vw,64px);line-height:.95;color:var(--v);margin-top:12px}
+@media (max-width:820px){.quem{padding:30px 0 40px}.quem-g{grid-template-columns:1fr}.quem .lead{font-size:16px}}
 </style></head><body>
 
 <header class="top"><div class="w">
@@ -467,6 +486,27 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     <div class="pontos" id="ts-pontos"></div>
   </div>
 </section>
+
+<section class="quem" id="quem"><div class="w">
+  <div class="quem-g">
+    <div>
+      <div class="eyebrow">Kokelove for Kids · Quem somos</div>
+      <h1>A vida acontece<br>lá fora!</h1>
+      <p class="lead">A Kokelove nasceu no Rio de Janeiro do desejo de aproximar as pessoas da natureza. Fazemos kokedamas à mão, plantas que vivem numa bolinha de musgo, para presentear com algo vivo, que cresce junto com quem recebe.</p>
+      <p class="lead">O Kokelove for Kids é o nosso jeito de levar isso para as crianças. Com o Kokelovio e sua turma, queremos que elas desliguem a tela por alguns minutos, cuidem de uma plantinha de verdade e descubram, brincando, que a vida na tela é legal, mas a vida lá fora é real.</p>
+      <nav class="quem-ir" aria-label="Explore o Kokelove for Kids"><a href="#turma">Conheça a turma</a><a href="#projeto">O projeto Tela Off, Natureza On!</a><a href="#aventuras">Aventuras</a><a href="#fun">Área Fun</a></nav>
+    </div>
+    <div class="quem-box">
+      <h2>O que a gente quer</h2>
+      <ol>
+        <li data-n="1"><span><b>Menos tela, mais mundo</b>Trocar alguns minutos de tela por um momento de atenção à natureza, sem bronca e sem obrigação.</span></li>
+        <li data-n="2"><span><b>Cuidar de um ser vivo</b>Que a criança veja a planta mudar porque alguém cuidou dela, e sinta orgulho disso.</span></li>
+        <li data-n="3"><span><b>Brincar e descobrir junto</b>Histórias, jogos e missões com a turma do Kokelovio, para a família inteira participar.</span></li>
+      </ol>
+      <p class="assina">Your piece of Love &amp; Nature.</p>
+    </div>
+  </div>
+</div></section>
 
 <section id="turma"><div class="w">
   <div class="sec-h"><div class="eyebrow">A turma</div><h2>Conheça a turma do Kokelovio</h2><p>O Kokelovio é o líder da turma, e a Dona Bromélia e o Sr. Antúrio são os pais dele. Os amigos chegam aos poucos, nas aventuras e nas missões do diário. Toque nas cartas para ver as características de cada um.</p></div>
@@ -545,8 +585,8 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <section class="hero pj-intro"><div class="w"><div class="hero-txt">
     <div>
       <div class="eyebrow">O projeto</div>
-      <h1>A vida acontece<br>lá fora!</h1>
-      <p class="lead">A vida na tela é legal, mas a vida lá fora é real. O Tela Off, Natureza On! convida a criança a desligar a tela por alguns minutos e cuidar de uma plantinha de verdade. Quem cuida vira Kokelove Guardião.</p>
+      <h2 class="t">Cuidar de uma<br>plantinha de verdade</h2>
+      <p class="lead">O Tela Off, Natureza On! convida a criança a desligar a tela por alguns minutos e cuidar de uma Mini Kokedama, com a turma do Kokelovio como companhia. Quem cuida vira Kokelove Guardião.</p>
       <div class="acoes"><a class="btn" href="../pedido/?kit=1" data-kit-btn>Quero o kit</a><a class="btn claro" href="#kit">O que vem no kit</a></div>
     </div>
     <p class="preco" id="preco"></p>
