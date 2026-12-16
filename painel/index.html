@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kokelove · Painel de gestão</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/base.css?v=9">
+<style>
+body{background-image:none;background:var(--c)}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+header.top img{height:34px;width:auto}
+header.top h1{font-family:Caveat,cursive;font-size:32px;color:var(--v);font-weight:700;line-height:1}
+header.top .sp{flex:1}
+.mini{font-size:12px;color:var(--s)}
+.lnk{background:none;border:0;font:inherit;color:var(--v);font-weight:600;text-decoration:underline;cursor:pointer;font-size:13px}
+.card{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 var(--l)}
+.login{max-width:380px;margin:12vh auto 0;text-align:center}
+.login img{height:44px;margin:0 auto 10px}
+.login h1{font-family:Caveat,cursive;color:var(--v);font-size:34px;margin-bottom:6px}
+.login p{color:var(--s);font-size:14px;line-height:1.5;margin-bottom:16px}
+.login input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--l);font:inherit;font-size:16px;margin-bottom:10px;background:#fff;text-align:center}
+.login .btn{width:100%}
+.msg{font-size:13px;margin-top:10px;color:#9b3b22;min-height:18px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filtros button{border:1.5px solid var(--l);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--t);cursor:pointer}
+.filtros button.on{background:var(--v);border-color:var(--v);color:var(--c)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.kpi b{display:block;font-size:24px;color:var(--v);font-weight:700;margin-top:4px;white-space:nowrap}
+.kpi span{font-size:12px;color:var(--s);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi small{display:block;font-size:12px;color:var(--s);margin-top:2px}
+h2{font-family:Caveat,cursive;font-size:28px;color:var(--v);margin:26px 0 10px;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--t)}
+.barras{display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:6px}
+.barras div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.barras i{display:block;width:100%;background:var(--v);border-radius:5px 5px 0 0;min-height:2px}
+.barras i.zero{background:var(--l)}
+.barras em{font-style:normal;font-size:10px;color:var(--s);margin-top:4px;white-space:nowrap}
+.barras s{text-decoration:none;font-size:10px;color:var(--t);font-weight:600;margin-bottom:2px;white-space:nowrap}
+.lista{list-style:none}
+.lista li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f0e9da;font-size:14px}
+.lista li:last-child{border-bottom:0}
+.lista li span:last-child{font-weight:700;white-space:nowrap}
+.hbar{height:6px;background:#efe7d6;border-radius:3px;margin-top:4px}
+.hbar i{display:block;height:100%;background:var(--v);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--s);padding:6px 8px;border-bottom:1.5px solid var(--l)}
+td{padding:9px 8px;border-bottom:1px solid #f0e9da;vertical-align:top}
+td.n{white-space:nowrap;font-weight:700}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.tag.pago{background:#E7EEDB;color:var(--v2)}
+.tag.pend{background:#F3E6CF;color:#7a5a2a}
+.tag.atr{background:#F4DCD3;color:#9b3b22}
+.funil{display:flex;gap:8px;align-items:stretch}
+.funil div{flex:1;background:#F7F2E6;border-radius:12px;padding:12px;text-align:center}
+.funil b{display:block;font-size:22px;color:var(--v)}
+.funil span{font-size:12px;color:var(--s)}
+.funil i{align-self:center;color:var(--s);font-style:normal}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.links a{background:#fff;border-radius:14px;padding:14px;text-decoration:none;font-weight:700;font-size:14px;color:var(--v);box-shadow:0 1px 0 var(--l)}
+.links a small{display:block;font-weight:500;color:var(--s);font-size:12px;margin-top:3px}
+.vazio{color:var(--s);font-size:13px;padding:8px 0}
+.scroll{overflow-x:auto}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.barras s{display:none}.barras em.imp{visibility:hidden}.barras em{font-size:9px}table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bottom:1px solid #f0e9da}td{border:0;padding:2px 0}td.esc{display:none}.g2{grid-template-columns:1fr}.links{grid-template-columns:1fr 1fr}.kpi b{font-size:20px}.esc{display:none}}
+</style></head><body>
+<div class="wrap">
+
+<section id="telaLogin" class="login" hidden>
+  <img src="/assets/logo.png" alt="kokelove">
+  <h1>Painel de gestão</h1>
+  <p id="lTxt">Digite o e-mail autorizado. Vamos mandar um código de 6 números para entrar.</p>
+  <input id="lEmail" type="email" placeholder="seu e-mail" autocomplete="email">
+  <input id="lCod" type="text" inputmode="numeric" maxlength="6" placeholder="código de 6 números" hidden>
+  <button class="btn" id="lBtn">Receber código</button>
+  <div class="msg" id="lMsg"></div>
+</section>
+
+<section id="telaPainel" hidden>
+  <header class="top">
+    <img src="/assets/logo.png" alt="kokelove">
+    <h1>painel</h1>
+    <div class="sp"></div>
+    <span class="mini" id="atualizado"></span>
+    <button class="lnk" id="btnAtualizar">Atualizar</button>
+    <button class="lnk" id="btnSair">Sair</button>
+  </header>
+
+  <div class="filtros" id="filtros">
+    <button data-p="7">7 dias</button>
+    <button data-p="30">30 dias</button>
+    <button data-p="mes">Este mês</button>
+    <button data-p="tudo" class="on">Desde o início</button>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><span>Vendido</span><b id="kVend">—</b><small id="kVendS"></small></div>
+    <div class="card kpi"><span>Recebido</span><b id="kRec">—</b><small id="kRecS"></small></div>
+    <div class="card kpi"><span>A receber</span><b id="kAr">—</b><small id="kArS"></small></div>
+    <div class="card kpi"><span>Ticket médio</span><b id="kTk">—</b><small id="kTkS"></small></div>
+  </div>
+  <div class="kpis">
+    <div class="card kpi"><span>Pedidos</span><b id="kPed">—</b><small id="kPedS"></small></div>
+    <div class="card kpi"><span>Kokedamas</span><b id="kUn">—</b><small id="kUnS"></small></div>
+    <div class="card kpi"><span>Clientes</span><b id="kCli">—</b><small id="kCliS"></small></div>
+    <div class="card kpi"><span>Visitas no site</span><b id="kVis">—</b><small id="kVisS"></small></div>
+  </div>
+
+  <h2>Vendas</h2>
+  <div class="card"><h3>Vendido por semana (últimas 12 semanas)</h3><div class="barras" id="gSem"></div></div>
+  <div class="g2" style="margin-top:12px">
+    <div class="card"><h3>Mais vendidas</h3><ul class="lista" id="lPlantas"></ul></div>
+    <div class="card"><h3>Onde estão os clientes</h3><ul class="lista" id="lBairros"></ul></div>
+  </div>
+
+  <h2>Entregas e pagamentos</h2>
+  <div class="card scroll"><h3>Próximas entregas</h3><table><thead><tr><th>Entrega</th><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="esc">Bairro</th><th>Pagamento</th></tr></thead><tbody id="tEnt"></tbody></table><div class="vazio" id="tEntV" hidden>Nenhuma entrega pendente.</div></div>
+  <div class="card scroll" style="margin-top:12px"><h3>A receber</h3><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Valor</th><th>Entrega</th><th>Situação</th></tr></thead><tbody id="tRec"></tbody></table><div class="vazio" id="tRecV" hidden>Tudo pago.</div></div>
+
+  <h2>Site</h2>
+  <div class="card"><h3>Do clique ao pedido</h3>
+    <div class="funil"><div><b id="fSes">—</b><span>pessoas entraram no site</span></div><i>→</i><div><b id="fPed">—</b><span>abriram a página de pedido</span></div><i>→</i><div><b id="fCompra">—</b><span>fizeram pedido pelo site</span></div></div>
+    <p class="mini" style="margin-top:8px" id="fTaxa"></p>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Visitas por dia (últimos 30 dias)</h3><div class="barras" id="gVis"></div></div>
+  <div class="g2" style="margin-top:12px">
+    <div class="card"><h3>Páginas mais vistas</h3><ul class="lista" id="lPag"></ul></div>
+    <div class="card"><h3>De onde vieram</h3><ul class="lista" id="lOrig"></ul></div>
+    <div class="card"><h3>Campanhas e anúncios</h3><ul class="lista" id="lCamp"></ul></div>
+    <div class="card"><h3>Aparelho</h3><ul class="lista" id="lAp"></ul></div>
+  </div>
+  <p class="mini" style="margin-top:8px">As visitas começaram a ser contadas em 16/12/2026. Quem entra neste painel deixa de ser contado como visita, neste aparelho.</p>
+
+  <h2>Atalhos</h2>
+  <div class="links">
+    <a id="aPlan" href="#" target="_blank" rel="noopener">Planilha de pedidos<small>Encomendas e OS</small></a>
+    <a href="https://claude.ai/artifact/VbyfvUpvpQKdkSrp7C1ibu" target="_blank" rel="noopener">Calendário trade e forecast<small>Datas e metas de 2027</small></a>
+    <a href="https://business.facebook.com/events_manager2/list/dataset/1181150154321981/overview?business_id=1719313203245519" target="_blank" rel="noopener">Pixel da Meta<small>Gerenciador de Eventos</small></a>
+    <a href="https://business.facebook.com/latest/insights/overview?business_id=1719313203245519" target="_blank" rel="noopener">Insights do Instagram<small>Meta Business Suite</small></a>
+    <a href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2246276446308377" target="_blank" rel="noopener">Anúncios<small>Gerenciador de Anúncios</small></a>
+    <a href="https://www.instagram.com/kokelovebrasil/" target="_blank" rel="noopener">@kokelovebrasil<small>Instagram</small></a>
+  </div>
+</section>
+</div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbyNbGJhBDS9WP8kTfOo0nV-3DLWWVVq2QpuI9a8ksqDs1ItTk-Hz6CmSTRB_de2BrMU-Q/exec';
+const $=id=>document.getElementById(id);
+const post=o=>fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
+const R=v=>'R$ '+(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const R0=v=>'R$ '+Math.round(v||0).toLocaleString('pt-BR');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nome=s=>String(s||'').trim().split(/\s+/).map(w=>w.length>1&&w===w.toUpperCase()&&/[A-ZÀ-Ý]/.test(w)?w.charAt(0)+w.slice(1).toLowerCase():w).join(' ');
+const dBR=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7):'—';
+const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
+let TOKEN=null,DADOS=null,PER='tudo',emailL='';
+try{TOKEN=localStorage.getItem('kl_painel')}catch(e){}
+
+function telaLogin(){ $('telaPainel').hidden=true; $('telaLogin').hidden=false; }
+function msg(t){ $('lMsg').textContent=t||''; }
+$('lBtn').onclick=()=>{
+  const b=$('lBtn');
+  if($('lCod').hidden){
+    emailL=$('lEmail').value.trim().toLowerCase();
+    if(!/^\S+@\S+\.\S+$/.test(emailL)){msg('Confira o e-mail.');return}
+    b.disabled=true;b.textContent='Enviando…';msg('');
+    post({acao:'painelCodigo',email:emailL}).then(r=>{
+      b.disabled=false;
+      if(r&&r.erro==='limite'){b.textContent='Receber código';msg('Muitas tentativas. Espere 15 minutos.');return}
+      $('lCod').hidden=false;$('lCod').focus();b.textContent='Entrar';
+      $('lTxt').textContent='Se este e-mail estiver autorizado, o código chega em instantes. Olhe também o spam.';
+    }).catch(()=>{b.disabled=false;b.textContent='Receber código';msg('Não conseguimos enviar agora. Tente de novo.')});
+  } else {
+    const c=$('lCod').value.replace(/\D/g,'');
+    if(c.length!==6){msg('O código tem 6 números.');return}
+    b.disabled=true;b.textContent='Entrando…';msg('');
+    post({acao:'painelEntrar',email:emailL,codigo:c}).then(r=>{
+      b.disabled=false;b.textContent='Entrar';
+      if(!r||!r.ok){msg(r&&r.erro==='limite'?'Muitas tentativas. Peça um código novo daqui a 10 minutos.':'Código errado ou vencido.');return}
+      TOKEN=r.token;try{localStorage.setItem('kl_painel',TOKEN)}catch(e){}
+      carregar();
+    }).catch(()=>{b.disabled=false;b.textContent='Entrar';msg('Não conseguimos entrar agora. Tente de novo.')});
+  }
+};
+$('lCod').addEventListener('keydown',e=>{if(e.key==='Enter')$('lBtn').click()});
+$('lEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('lBtn').click()});
+$('btnSair').onclick=()=>{try{localStorage.removeItem('kl_painel')}catch(e){}TOKEN=null;location.reload()};
+$('btnAtualizar').onclick=()=>carregar();
+document.querySelectorAll('#filtros button').forEach(b=>b.onclick=()=>{PER=b.dataset.p;document.querySelectorAll('#filtros button').forEach(x=>x.classList.toggle('on',x===b));if(DADOS)desenhar()});
+
+function carregar(){
+  if(!TOKEN){telaLogin();return}
+  $('atualizado').textContent='Atualizando…';
+  post({acao:'painelDados',token:TOKEN}).then(r=>{
+    if(!r||!r.ok){try{localStorage.removeItem('kl_painel')}catch(e){}TOKEN=null;telaLogin();return}
+    DADOS=r;$('telaLogin').hidden=true;$('telaPainel').hidden=false;
+    $('atualizado').textContent='Atualizado em '+r.gerado;
+    $('aPlan').href=r.planilha||'#';
+    desenhar();
+  }).catch(()=>{$('atualizado').textContent='Sem conexão. Tente Atualizar.'; if(!DADOS)telaLogin()});
+}
+
+function inicioPeriodo(){
+  const h=new Date();
+  if(PER==='7')return new Date(h.getTime()-7*864e5);
+  if(PER==='30')return new Date(h.getTime()-30*864e5);
+  if(PER==='mes')return new Date(h.getFullYear(),h.getMonth(),1);
+  return new Date(2000,0,1);
+}
+const quando=iso=>new Date(iso.length<=10?iso+'T12:00':iso);
+function lista(el,pares,fmt,vazio){
+  const max=Math.max(1,...pares.map(p=>p[1]));
+  $(el).innerHTML=pares.length?pares.map(([k,v])=>'<li style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><span>'+esc(k)+'</span><span style="font-weight:700">'+(fmt?fmt(v):v)+'</span></div><div class="hbar"><i style="width:'+(v/max*100)+'%"></i></div></li>').join(''):'<li class="vazio">'+(vazio||'Ainda sem dados.')+'</li>';
+}
+function conta(arr,f){const m={};arr.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function barras(el,col){
+  const max=Math.max(1,...col.map(c=>c.v));
+  $(el).innerHTML=col.map(c=>'<div title="'+esc(c.t)+'"><s>'+(c.v?c.r:'')+'</s><i class="'+(c.v?'':'zero')+'" style="height:'+(c.v/max*100)+'%"></i><em class="'+(c.imp?'imp':'')+'">'+c.l+'</em></div>').join('');
+}
+
+function desenhar(){
+  const ini=inicioPeriodo(), hoje=new Date();
+  const todos=DADOS.pedidos;
+  const P=todos.filter(p=>p.data&&quando(p.data)>=ini);
+  const pago=p=>/pago/i.test(p.pagamento);
+  const vend=P.reduce((s,p)=>s+p.total,0), rec=P.filter(pago).reduce((s,p)=>s+p.total,0);
+  const un=P.reduce((s,p)=>s+(p.qtd||0),0);
+  const cli={};todos.forEach(p=>{const k=p.clienteId||p.cliente;cli[k]=(cli[k]||0)+1});
+  const cliP=new Set(P.map(p=>p.clienteId||p.cliente));
+  const voltaram=[...cliP].filter(k=>cli[k]>1).length;
+  $('kVend').textContent=R0(vend);$('kVendS').textContent=R(P.reduce((s,p)=>s+p.frete,0))+' de frete';
+  $('kRec').textContent=R0(rec);$('kRecS').textContent=P.filter(pago).length+' pedidos pagos';
+  const naoPago=P.filter(p=>!pago(p));
+  $('kAr').textContent=R0(vend-rec);$('kArS').textContent=naoPago.length+(naoPago.length===1?' pedido':' pedidos');
+  $('kTk').textContent=P.length?R0(vend/P.length):'—';$('kTkS').textContent=un?R(P.reduce((s,p)=>s+p.subtotal,0)/un)+' por kokedama':'';
+  $('kPed').textContent=P.length;$('kPedS').textContent=todos.length+' desde o início';
+  $('kUn').textContent=un;$('kUnS').textContent='unidades vendidas';
+  $('kCli').textContent=cliP.size;$('kCliS').textContent=voltaram+(voltaram===1?' voltou a comprar':' voltaram a comprar');
+
+  // vendas por semana (12 semanas, começando na segunda)
+  const seg=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+  const s0=seg(hoje), col=[];
+  for(let i=11;i>=0;i--){const a=new Date(s0);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);
+    const v=todos.filter(p=>p.data&&quando(p.data)>=a&&quando(p.data)<b).reduce((s,p)=>s+p.total,0);
+    col.push({imp:i%2===1,v:v,r:Math.round(v),l:String(a.getDate()).padStart(2,'0')+'/'+String(a.getMonth()+1).padStart(2,'0'),t:'Semana de '+a.toLocaleDateString('pt-BR')+': '+R(v)})}
+  barras('gSem',col);
+
+  // plantas
+  const pl={};P.forEach(p=>{String(p.itens).split(/\n|·/).forEach(l=>{const m=l.match(/(\d+)\s*[×x]\s*([^(\n]+)/);if(m){const k=m[2].trim();pl[k]=(pl[k]||0)+Number(m[1])}})});
+  lista('lPlantas',Object.entries(pl).sort((a,b)=>b[1]-a[1]).slice(0,10),v=>v+(v===1?' un.':' un.'));
+  lista('lBairros',conta(P,p=>[nome(p.bairro),p.cidade].filter(Boolean).join(', ')).slice(0,10),v=>v+(v===1?' pedido':' pedidos'),'Sem bairro informado.');
+
+  // entregas pendentes (todas, não só do período)
+  const pend=todos.filter(p=>!/entregue/i.test(p.status)).sort((a,b)=>(a.previsao||'9').localeCompare(b.previsao||'9'));
+  const hojeISO=new Date(hoje.getTime()-hoje.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  $('tEnt').innerHTML=pend.map(p=>{const d=p.previsao?quando(p.previsao):null;const atr=p.previsao&&p.previsao<hojeISO;
+    return '<tr><td class="n">'+(d?SEM[d.getDay()]+' '+dBR(p.previsao):'—')+(atr?' <span class="tag atr">atrasada</span>':'')+'</td><td>'+esc(p.n)+'</td><td>'+esc(nome(p.cliente).split(' ').slice(0,2).join(' '))+'</td><td>'+esc(p.itens).replace(/\n/g,'<br>')+'</td><td class="esc">'+esc(nome(p.bairro)||p.cidade)+'</td><td>'+(pago(p)?'<span class="tag pago">Pago</span>':'<span class="tag pend">'+esc(p.pagamento||'Pendente')+'</span>')+'</td></tr>'}).join('');
+  $('tEntV').hidden=!!pend.length;
+  const arec=todos.filter(p=>!pago(p));
+  $('tRec').innerHTML=arec.map(p=>'<tr><td class="n">'+esc(p.n)+'</td><td>'+esc(nome(p.cliente).split(' ').slice(0,2).join(' '))+'</td><td class="n">'+R(p.total)+'</td><td>'+dBR(p.previsao)+'</td><td><span class="tag pend">'+esc(p.pagamento)+'</span></td></tr>').join('');
+  $('tRecV').hidden=!!arec.length;
+
+  // site
+  const V=DADOS.visitas.filter(v=>quando(v[0])>=ini);
+  const vis=V.filter(v=>v[6]==='visita');
+  const ses=new Set(vis.map(v=>v[5]||v[0]));
+  $('kVis').textContent=vis.length;$('kVisS').textContent=ses.size+(ses.size===1?' pessoa':' pessoas (sessões)');
+  const sesPed=new Set(vis.filter(v=>/^\/pedido/.test(v[1])).map(v=>v[5]));
+  const compras=V.filter(v=>v[6]==='Purchase').length;
+  $('fSes').textContent=ses.size;$('fPed').textContent=sesPed.size;$('fCompra').textContent=compras;
+  $('fTaxa').textContent=ses.size?('De cada 100 pessoas que entram, '+Math.round(sesPed.size/ses.size*100)+' abrem a página de pedido'+(sesPed.size?' e '+Math.round(compras/Math.max(1,sesPed.size)*100)+'% delas fazem o pedido.':'.')):'As visitas aparecem aqui conforme as pessoas entram no site.';
+  const dias=[];for(let i=29;i>=0;i--){const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-i);const k=new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const v=DADOS.visitas.filter(x=>x[6]==='visita'&&x[0].slice(0,10)===k).length;dias.push({v:v,r:v,l:i%5===0?dBR(k):'',t:dBR(k)+': '+v+' visitas'})}
+  barras('gVis',dias);
+  const nomePag=p=>({'/':'Página inicial','/pedido/':'Fazer pedido','/kids/':'Kokelove for Kids','/turma/':'Turma do Kokelovio','/quem-somos/':'Quem somos','/siga/':'Siga (QR da embalagem)','/bazar/':'Bazar','/bazar/compra/':'Bazar: compra'}[p.endsWith('/')||p.includes('.')?p:p+'/']||p);
+  lista('lPag',conta(vis,v=>nomePag(String(v[1]||'/'))).slice(0,8),v=>v+(v===1?' visita':' visitas'));
+  const nomeOrig=o=>({'(direto)':'Direto (link, QR Code ou digitado)','(navegação no site)':'Dentro do próprio site','instagram.com':'Instagram','l.instagram.com':'Instagram','facebook.com':'Facebook','m.facebook.com':'Facebook','lm.facebook.com':'Facebook','l.facebook.com':'Facebook','google.com':'Google','google.com.br':'Google'}[o]||o);
+  lista('lOrig',conta(vis.filter(v=>v[2]!=='(navegação no site)'),v=>nomeOrig(String(v[2]||'(direto)'))).slice(0,8),v=>v+(v===1?' visita':' visitas'));
+  lista('lCamp',conta(vis,v=>v[3]).slice(0,8),v=>v+(v===1?' visita':' visitas'),'Nenhuma visita veio de link de campanha ou anúncio no período.');
+  lista('lAp',conta(vis,v=>v[4]),v=>v+(v===1?' visita':' visitas'));
+}
+carregar();
+</script>
+</body></html>

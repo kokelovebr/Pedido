@@ -93,7 +93,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 #fim .resumo{background:#fff;border-radius:18px;padding:16px;margin:22px 0;text-align:left;font-size:14px;line-height:1.7}
 #fim .btn{font-size:16px;padding:16px 26px;margin-top:6px}
 #fim .sig{font-family:Caveat;font-weight:700;font-size:22px;color:var(--v);margin-top:22px;display:inline-block;background:var(--c);padding:6px 18px;border-radius:16px}
-</style></head><body>
+</style><script src="/assets/track.js?v=1" defer></script>
+</head><body>
 <div class="wrap" id="form">
   <div class="topo"><a href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Início</a></div>
   <header><div class="selo"><img src="../assets/logo.png" alt="kokelove" width="193" height="46"><h1>Faça seu pedido</h1>
@@ -365,6 +366,7 @@ $('enviar').onclick=()=>{
  const end=usaCad?cli.end:v('end'), bairro=usaCad?cli.bairro:v('bairro'), cidade=usaCad?cli.cidade:v('cidade');
  const dados={nome:v('nome'),zap:v('zap'),email:v('email').toLowerCase(),end:end,bairro:bairro,cidade:cidade,outro_end:outro,data:v('data'),obs:(BAZAR?'[Bazar] ':'')+[coresObs(),v('obs')].filter(Boolean).join(' · '),outra:novos.concat(v('outra')?[v('outra')]:[]).join(' · '),qtd:qtd};
  post(dados).then(r=>{if(!r||!r.os)throw 0;
+   try{const vl=D.lista.reduce((t,p,i)=>t+(q[i]||0)*(p.atual||0),0),un=D.lista.reduce((t,p,i)=>t+(q[i]||0),0);window.klEvento&&klEvento('Purchase',{value:Math.round(vl*100)/100,currency:'BRL',num_items:un})}catch(e){}
    const c={nome:dados.nome,zap:dados.zap,email:dados.email,end:outro?(cli.end||''):end,bairro:outro?(cli.bairro||''):bairro,cidade:outro?(cli.cidade||''):cidade};
    gravarCli(c); if(window.Sacola)Sacola.limpar(); fim(r,dados)})
  .catch(()=>{b.disabled=false;b.textContent='Fazer pedido';err.textContent='Não conseguimos enviar agora. Tente de novo em instantes ou chame a gente no WhatsApp '+KL.zapTexto+'.';err.style.display='block';err.scrollIntoView({block:'center'})});
