@@ -68,10 +68,12 @@ td.n{white-space:nowrap;font-weight:700}
 <section id="telaLogin" class="login" hidden>
   <img src="/assets/logo.png" alt="kokelove">
   <h1>Painel de gestão</h1>
-  <p id="lTxt">Digite o e-mail autorizado. Vamos mandar um código de 6 números para entrar.</p>
-  <input id="lEmail" type="email" placeholder="seu e-mail" autocomplete="email">
-  <input id="lCod" type="text" inputmode="numeric" maxlength="6" placeholder="código de 6 números" hidden>
-  <button class="btn" id="lBtn">Receber código</button>
+  <p>Entre com o e-mail e a senha do painel.</p>
+  <form id="lForm" autocomplete="on">
+    <input id="lEmail" type="email" name="email" placeholder="e-mail" autocomplete="username" required>
+    <input id="lSenha" type="password" name="password" placeholder="senha" autocomplete="current-password" required>
+    <button class="btn" id="lBtn" type="submit">Entrar</button>
+  </form>
   <div class="msg" id="lMsg"></div>
 </section>
 
@@ -152,37 +154,23 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const nome=s=>String(s||'').trim().split(/\s+/).map(w=>w.length>1&&w===w.toUpperCase()&&/[A-ZÀ-Ý]/.test(w)?w.charAt(0)+w.slice(1).toLowerCase():w).join(' ');
 const dBR=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7):'—';
 const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
-let TOKEN=null,DADOS=null,PER='tudo',emailL='';
+let TOKEN=null,DADOS=null,PER='tudo';
 try{TOKEN=localStorage.getItem('kl_painel')}catch(e){}
 
 function telaLogin(){ $('telaPainel').hidden=true; $('telaLogin').hidden=false; }
 function msg(t){ $('lMsg').textContent=t||''; }
-$('lBtn').onclick=()=>{
-  const b=$('lBtn');
-  if($('lCod').hidden){
-    emailL=$('lEmail').value.trim().toLowerCase();
-    if(!/^\S+@\S+\.\S+$/.test(emailL)){msg('Confira o e-mail.');return}
-    b.disabled=true;b.textContent='Enviando…';msg('');
-    post({acao:'painelCodigo',email:emailL}).then(r=>{
-      b.disabled=false;
-      if(r&&r.erro==='limite'){b.textContent='Receber código';msg('Muitas tentativas. Espere 15 minutos.');return}
-      $('lCod').hidden=false;$('lCod').focus();b.textContent='Entrar';
-      $('lTxt').textContent='Se este e-mail estiver autorizado, o código chega em instantes. Olhe também o spam.';
-    }).catch(()=>{b.disabled=false;b.textContent='Receber código';msg('Não conseguimos enviar agora. Tente de novo.')});
-  } else {
-    const c=$('lCod').value.replace(/\D/g,'');
-    if(c.length!==6){msg('O código tem 6 números.');return}
-    b.disabled=true;b.textContent='Entrando…';msg('');
-    post({acao:'painelEntrar',email:emailL,codigo:c}).then(r=>{
-      b.disabled=false;b.textContent='Entrar';
-      if(!r||!r.ok){msg(r&&r.erro==='limite'?'Muitas tentativas. Peça um código novo daqui a 10 minutos.':'Código errado ou vencido.');return}
-      TOKEN=r.token;try{localStorage.setItem('kl_painel',TOKEN)}catch(e){}
-      carregar();
-    }).catch(()=>{b.disabled=false;b.textContent='Entrar';msg('Não conseguimos entrar agora. Tente de novo.')});
-  }
+$('lForm').onsubmit=e=>{
+  e.preventDefault();
+  const b=$('lBtn'), email=$('lEmail').value.trim().toLowerCase(), senha=$('lSenha').value;
+  if(!email||!senha){msg('Preencha o e-mail e a senha.');return}
+  b.disabled=true;b.textContent='Entrando…';msg('');
+  post({acao:'painelEntrar',email:email,senha:senha}).then(r=>{
+    b.disabled=false;b.textContent='Entrar';
+    if(!r||!r.ok){msg(r&&r.erro==='limite'?'Muitas tentativas. Espere 15 minutos e tente de novo.':'E-mail ou senha incorretos.');return}
+    $('lSenha').value='';TOKEN=r.token;try{localStorage.setItem('kl_painel',TOKEN)}catch(e){}
+    carregar();
+  }).catch(()=>{b.disabled=false;b.textContent='Entrar';msg('Não conseguimos entrar agora. Tente de novo.')});
 };
-$('lCod').addEventListener('keydown',e=>{if(e.key==='Enter')$('lBtn').click()});
-$('lEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('lBtn').click()});
 $('btnSair').onclick=()=>{try{localStorage.removeItem('kl_painel')}catch(e){}TOKEN=null;location.reload()};
 $('btnAtualizar').onclick=()=>carregar();
 document.querySelectorAll('#filtros button').forEach(b=>b.onclick=()=>{PER=b.dataset.p;document.querySelectorAll('#filtros button').forEach(x=>x.classList.toggle('on',x===b));if(DADOS)desenhar()});
