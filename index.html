@@ -19,7 +19,10 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 .top nav a:hover{background:#fff;color:var(--v)}
 .top .btn{padding:11px 18px;font-size:14px}
 .top .btn{white-space:nowrap}
-@media (max-width:1140px){.top nav{display:none}.top .btn{margin-left:auto}}
+.top .team{font-size:12px;font-weight:600;color:#8C8873;text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--l);white-space:nowrap;letter-spacing:.02em}
+.top .team:hover{color:var(--v);background:#fff}
+@media (max-width:1140px){.top nav{display:none}.top .team{margin-left:auto}}
+@media (max-width:420px){.top .w{gap:10px}.top .team{padding:5px 9px;font-size:11px}.top .btn{padding:10px 14px}}
 /* capa (banners) */
 .capa{position:relative;background:#efe6d3;padding:0}
 .slides{position:relative;overflow:hidden}
@@ -165,7 +168,8 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 <header class="top"><div class="w">
   <a href="./" aria-label="Kokelove — início"><img src="assets/logo.png" alt="kokelove" width="126" height="30"></a>
-  <nav aria-label="Seções"><a href="#kokedamas">Kokedamas</a><a href="#tabela" onclick="document.getElementById('tabela').open=true">Preços e cuidados</a><a href="#moradas">Quem recebeu</a><a href="#como">Como funciona</a><a href="#cuidados">Cuidados</a><a href="quem-somos/">Quem somos</a><a href="siga/">Instagram</a></nav>
+  <nav aria-label="Seções"><a href="#kokedamas">Kokedamas</a><a href="#tabela" onclick="document.getElementById('tabela').open=true">Preços e cuidados</a><a href="#moradas">Quem recebeu</a><a href="#como">Como funciona</a><a href="#cuidados">Cuidados</a><a href="siga/">Instagram</a></nav>
+  <a class="team" href="painel/" rel="nofollow">For Team</a>
   <a class="btn" href="pedido/">Fazer pedido</a>
 </div></header>
 <a class="aviso-promo so-promo" href="pedido/" hidden><span class="hand">Encomendas de Natal abertas!</span> <span>Kokedamas com preços especiais da Promo Festas.</span> <i>Fazer pedido &rarr;</i></a>
@@ -266,7 +270,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 
 <footer><div class="w">
   <div class="rod">
-    <div><img src="assets/logo.png" alt="kokelove" width="143" height="34"><div class="sig">Your piece of Love &amp; Nature.</div><p>Kokedamas feitas à mão no Rio de Janeiro.</p><p class="rod-qs"><a href="quem-somos/">Quem somos &rarr;</a></p></div>
+    <div><img src="assets/logo.png" alt="kokelove" width="143" height="34"><div class="sig">Your piece of Love &amp; Nature.</div><p>Kokedamas feitas à mão no Rio de Janeiro.</p></div>
     <div><h4>Fale com a gente</h4>
       <a id="rodZap" href="#" target="_blank" rel="noopener">WhatsApp (21) 97437-3020</a><br>
       <a href="mailto:kokelove.br@gmail.com">kokelove.br@gmail.com</a><br>
