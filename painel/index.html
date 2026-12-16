@@ -70,7 +70,7 @@ td.n{white-space:nowrap;font-weight:700}
   <h1>Painel de gestão</h1>
   <p>Entre com o e-mail e a senha do painel.</p>
   <form id="lForm" autocomplete="on">
-    <input id="lEmail" type="email" name="email" placeholder="e-mail" autocomplete="username" required>
+    <input id="lEmail" type="email" name="email" placeholder="e-mail" autocomplete="username" value="kokelove.br@gmail.com" required>
     <input id="lSenha" type="password" name="password" placeholder="senha" autocomplete="current-password" required>
     <button class="btn" id="lBtn" type="submit">Entrar</button>
   </form>
@@ -157,7 +157,7 @@ const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
 let TOKEN=null,DADOS=null,PER='tudo';
 try{TOKEN=localStorage.getItem('kl_painel')}catch(e){}
 
-function telaLogin(){ $('telaPainel').hidden=true; $('telaLogin').hidden=false; }
+function telaLogin(){ $('telaPainel').hidden=true; $('telaLogin').hidden=false; try{const e=localStorage.getItem('kl_painel_email');if(e)$('lEmail').value=e}catch(x){} $('lSenha').focus(); }
 function msg(t){ $('lMsg').textContent=t||''; }
 $('lForm').onsubmit=e=>{
   e.preventDefault();
@@ -167,7 +167,7 @@ $('lForm').onsubmit=e=>{
   post({acao:'painelEntrar',email:email,senha:senha}).then(r=>{
     b.disabled=false;b.textContent='Entrar';
     if(!r||!r.ok){msg(r&&r.erro==='limite'?'Muitas tentativas. Espere 15 minutos e tente de novo.':'E-mail ou senha incorretos.');return}
-    $('lSenha').value='';TOKEN=r.token;try{localStorage.setItem('kl_painel',TOKEN)}catch(e){}
+    $('lSenha').value='';TOKEN=r.token;try{localStorage.setItem('kl_painel',TOKEN);localStorage.setItem('kl_painel_email',email)}catch(e){}
     carregar();
   }).catch(()=>{b.disabled=false;b.textContent='Entrar';msg('Não conseguimos entrar agora. Tente de novo.')});
 };
