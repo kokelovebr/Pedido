@@ -61,6 +61,24 @@ td.n{white-space:nowrap;font-weight:700}
 .links a small{display:block;font-weight:500;color:var(--s);font-size:12px;margin-top:3px}
 .vazio{color:var(--s);font-size:13px;padding:8px 0}
 .scroll{overflow-x:auto}
+.an-texto ul{list-style:none}
+.an-texto li{padding:7px 0 7px 22px;position:relative;font-size:14px;line-height:1.5;border-bottom:1px solid #f0e9da}
+.an-texto li:last-child{border-bottom:0}
+.an-texto li:before{content:'';position:absolute;left:4px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--k)}
+.an-texto li.bom:before{background:#5E8A3A}.an-texto li.ruim:before{background:#B5523A}
+.meta-bar{height:14px;background:#efe7d6;border-radius:7px;position:relative;margin:10px 0 6px;overflow:visible}
+.meta-bar i{display:block;height:100%;background:var(--v);border-radius:7px;max-width:100%}
+.meta-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--k);text-decoration:none}
+.meta-num{display:flex;justify-content:space-between;font-size:13px;color:var(--s)}
+.meta-num b{color:var(--t)}
+.meta-big{font-size:26px;font-weight:700;color:var(--v)}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--s);margin-top:6px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.legenda i.tr{background:none;border-top:2px dashed var(--k);height:0}
+.hist td.up{color:#3f6b22;font-weight:700}.hist td.dn{color:#9b3b22;font-weight:700}
+.hist tr.atual td{background:#FBF6EC}
+.aviso-medicao{background:#F7F2E6;border-radius:12px;padding:10px 14px;font-size:13px;color:var(--t);margin-top:12px}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.barras s{display:none}.barras em.imp{visibility:hidden}.barras em{font-size:9px}table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bottom:1px solid #f0e9da}td{border:0;padding:2px 0}td.esc{display:none}.g2{grid-template-columns:1fr}.links{grid-template-columns:1fr 1fr}.kpi b{font-size:20px}.esc{display:none}}
 </style></head><body>
 <div class="wrap">
@@ -107,6 +125,18 @@ td.n{white-space:nowrap;font-weight:700}
     <div class="card kpi"><span>Visitas no site</span><b id="kVis">—</b><small id="kVisS"></small></div>
   </div>
 
+  <h2>Análise</h2>
+  <div class="card an-texto"><h3 id="anTit">Leitura da semana</h3><ul id="anTexto"></ul></div>
+  <div class="g2" style="margin-top:12px">
+    <div class="card"><h3 id="anMetaTit">Meta do mês</h3><div id="anMeta"></div></div>
+    <div class="card"><h3>Curva de vendas do mês (acumulado por dia)</h3><div id="anCurva"></div><div class="legenda" id="anLeg"></div></div>
+  </div>
+  <div class="card scroll" style="margin-top:12px"><h3>Histórico semana a semana</h3>
+    <table class="hist"><thead><tr><th>Semana</th><th>Faturamento</th><th>Pedidos</th><th>Kokedamas</th><th>Ticket</th><th>Visitas</th><th>vs semana anterior</th><th>vs mesma semana do mês anterior</th></tr></thead><tbody id="anTab"></tbody></table>
+    <p class="mini" style="margin-top:8px">Semanas pelo calendário do mês: semana 1 = dias 1 a 7, semana 2 = 8 a 14, semana 3 = 15 a 21, semana 4 = 22 a 28 e semana 5 = 29 ao fim do mês. Assim dá para comparar a semana 2 de dezembro com a semana 2 de janeiro. As metas vêm da aba "Metas" da planilha de pedidos.</p>
+  </div>
+  <p class="aviso-medicao">📍 Pixel da Meta e contagem de visitas instalados em <b>16/12/2026</b>. Visitas, origem e conversão só existem a partir dessa data; antes dela, o painel mostra só as vendas.</p>
+
   <h2>Vendas</h2>
   <div class="card"><h3>Vendido por semana (últimas 12 semanas)</h3><div class="barras" id="gSem"></div></div>
   <div class="g2" style="margin-top:12px">
@@ -118,7 +148,7 @@ td.n{white-space:nowrap;font-weight:700}
   <div class="card scroll"><h3>Próximas entregas</h3><table><thead><tr><th>Entrega</th><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="esc">Bairro</th><th>Pagamento</th></tr></thead><tbody id="tEnt"></tbody></table><div class="vazio" id="tEntV" hidden>Nenhuma entrega pendente.</div></div>
   <div class="card scroll" style="margin-top:12px"><h3>A receber</h3><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Valor</th><th>Entrega</th><th>Situação</th></tr></thead><tbody id="tRec"></tbody></table><div class="vazio" id="tRecV" hidden>Tudo pago.</div></div>
 
-  <h2>Site</h2>
+  <h2>Site <span class="mini" style="font-family:Quicksand;font-size:13px;font-weight:600">· medido desde 16/12/2026</span></h2>
   <div class="card"><h3>Do clique ao pedido</h3>
     <div class="funil"><div><b id="fSes">—</b><span>pessoas entraram no site</span></div><i>→</i><div><b id="fPed">—</b><span>abriram a página de pedido</span></div><i>→</i><div><b id="fCompra">—</b><span>fizeram pedido pelo site</span></div></div>
     <p class="mini" style="margin-top:8px" id="fTaxa"></p>
@@ -130,7 +160,7 @@ td.n{white-space:nowrap;font-weight:700}
     <div class="card"><h3>Campanhas e anúncios</h3><ul class="lista" id="lCamp"></ul></div>
     <div class="card"><h3>Aparelho</h3><ul class="lista" id="lAp"></ul></div>
   </div>
-  <p class="mini" style="margin-top:8px">As visitas começaram a ser contadas em 16/12/2026. Quem entra neste painel deixa de ser contado como visita, neste aparelho.</p>
+  <p class="aviso-medicao">📍 Pixel da Meta e contagem de visitas instalados em <b>16/12/2026</b>: os números do site começam nessa data. Quem entra neste painel deixa de ser contado como visita, neste aparelho.</p>
 
   <h2>Atalhos</h2>
   <div class="links">
@@ -206,6 +236,7 @@ function barras(el,col){
 }
 
 function desenhar(){
+  try{analise()}catch(e){console.error(e)}
   const ini=inicioPeriodo(), hoje=new Date();
   const todos=DADOS.pedidos;
   const P=todos.filter(p=>p.data&&quando(p.data)>=ini);
@@ -265,6 +296,94 @@ function desenhar(){
   lista('lOrig',conta(vis.filter(v=>v[2]!=='(navegação no site)'),v=>nomeOrig(String(v[2]||'(direto)'))).slice(0,8),v=>v+(v===1?' visita':' visitas'));
   lista('lCamp',conta(vis,v=>v[3]).slice(0,8),v=>v+(v===1?' visita':' visitas'),'Nenhuma visita veio de link de campanha ou anúncio no período.');
   lista('lAp',conta(vis,v=>v[4]),v=>v+(v===1?' visita':' visitas'));
+}
+
+// ================= ANÁLISE (semana do mês, curva, meta) =================
+const MEDICAO_DESDE='2026-12-16';
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES_L=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const diasNoMes=(a,m)=>new Date(a,m+1,0).getDate();
+const isoDia=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+function sinal(p){return p==null?'—':(p>0?'+':'')+p+'%'}
+function analise(){
+  const ped=DADOS.pedidos.filter(p=>p.data), vis=DADOS.visitas.filter(v=>v[6]==='visita'), metas=DADOS.metas||{};
+  const hoje=new Date(), hojeISO=isoDia(hoje);
+  const chave=(a,m,w)=>a+'-'+String(m+1).padStart(2,'0')+'-'+w;
+  // monta as semanas desde o primeiro pedido
+  let ini=ped.length?quando(ped.map(p=>p.data).sort()[0]):hoje; ini=new Date(ini.getFullYear(),ini.getMonth(),(Math.ceil(ini.getDate()/7)-1)*7+1);
+  const S=[]; let a=ini.getFullYear(), m=ini.getMonth();
+  while(a<hoje.getFullYear()||(a===hoje.getFullYear()&&m<=hoje.getMonth())){
+    const dm=diasNoMes(a,m);
+    for(let w=1;w<=5;w++){const d1=(w-1)*7+1; if(d1>dm)break; const d2=Math.min(w*7,dm);
+      const i1=new Date(a,m,d1), i2=new Date(a,m,d2,23,59,59);
+      if(i1>hoje)break;
+      if(i2<ini)continue;
+      const P=ped.filter(p=>{const t=quando(p.data);return t>=i1&&t<=i2});
+      const V=vis.filter(v=>{const t=quando(v[0]);return t>=i1&&t<=i2});
+      const medido=isoDia(i2)>=MEDICAO_DESDE;
+      const pl={};P.forEach(p=>String(p.itens).split(/\n|·/).forEach(l=>{const x=l.match(/(\d+)\s*[×x]\s*([^(\n]+)/);if(x){const k=x[2].trim();pl[k]=(pl[k]||0)+Number(x[1])}}));
+      S.push({k:chave(a,m,w),a,m,w,d1,d2,dm,i1,i2,fat:P.reduce((s,p)=>s+p.total,0),ped:P.length,un:P.reduce((s,p)=>s+(p.qtd||0),0),
+        ses:medido?new Set(V.map(v=>v[5]||v[0])).size:null,pedSite:V.length,top:Object.entries(pl).sort((x,y)=>y[1]-x[1])[0],
+        parcial:hoje<=i2, ate:hoje<=i2?hoje.getDate():d2});
+    }
+    m++; if(m>11){m=0;a++}
+  }
+  const porK={};S.forEach(s=>porK[s.k]=s);
+  const antMes=s=>{let a=s.a,m=s.m-1;if(m<0){m=11;a--}return porK[chave(a,m,s.w)]};
+  const nome=s=>'Semana '+s.w+' de '+MESES_L[s.m]+(s.a!==hoje.getFullYear()?' '+s.a:'');
+
+  // tabela (mais recente primeiro)
+  $('anTab').innerHTML=S.slice().reverse().map((s,i,arr)=>{const prev=arr[i+1],am=antMes(s);
+    const p1=prev&&prev.fat?pct(s.fat,prev.fat):null,p2=am?pct(s.fat,am.fat):null;
+    const cls=p=>p==null?'':(p>=0?'up':'dn');
+    return '<tr class="'+(s.parcial?'atual':'')+'"><td class="n">Sem. '+s.w+' · '+MESES[s.m]+'/'+String(s.a).slice(2)+'<br><span class="mini">dias '+s.d1+' a '+s.d2+(s.parcial?' (até hoje)':'')+'</span></td><td class="n">'+R(s.fat)+'</td><td>'+s.ped+'</td><td>'+s.un+'</td><td>'+(s.ped?R(s.fat/s.ped):'—')+'</td><td>'+(s.ses==null?'<span class="mini">antes da medição</span>':s.ses)+'</td><td class="'+cls(p1)+'">'+sinal(p1)+'</td><td class="'+cls(p2)+'">'+(!am?'<span class="mini">sem histórico</span>':(am.fat?sinal(p2):'<span class="mini">sem vendas</span>'))+'</td></tr>'}).join('')||'<tr><td colspan="8" class="vazio">Ainda sem vendas.</td></tr>';
+
+  // meta do mês
+  const ma=hoje.getFullYear(), mm=hoje.getMonth(), mk=ma+'-'+String(mm+1).padStart(2,'0'), dm=diasNoMes(ma,mm), dia=hoje.getDate();
+  const doMes=ped.filter(p=>p.data.slice(0,7)===mk), real=doMes.reduce((s,p)=>s+p.total,0), meta=metas[mk]||0;
+  const proj=real/dia*dm, decor=dia/dm;
+  $('anMetaTit').textContent='Meta de '+MESES_L[mm];
+  $('anMeta').innerHTML=meta?('<div class="meta-big">'+Math.round(real/meta*100)+'% da meta</div>'+
+    '<div class="meta-bar"><i style="width:'+Math.min(100,real/meta*100)+'%"></i><u style="left:'+(decor*100)+'%" title="onde deveria estar hoje"></u></div>'+
+    '<div class="meta-num"><span>Vendido <b>'+R(real)+'</b></span><span>Meta <b>'+R(meta)+'</b></span></div>'+
+    '<p class="mini" style="margin-top:8px">A marca dourada mostra onde as vendas deveriam estar hoje (dia '+dia+' de '+dm+'). No ritmo atual, o mês fecha em cerca de <b>'+R0(proj)+'</b>. Faltam <b>'+R0(Math.max(0,meta-real))+'</b> para a meta.'+(meta>real&&dm>dia?' Isso dá cerca de <b>'+R0((meta-real)/(dm-dia))+' por dia</b> nos '+(dm-dia)+' dias que restam.':'')+'</p>'):
+    '<p class="vazio">Não há meta para '+MESES_L[mm]+' na aba "Metas" da planilha de pedidos.</p>';
+
+  // curva acumulada (mês atual + até 3 anteriores)
+  const cores=['#35461F','#C9A97A','#8FA36B','#B07A57'];
+  const meses=[];for(let i=0;i<4;i++){let a=ma,m=mm-i;while(m<0){m+=12;a--}const k=a+'-'+String(m+1).padStart(2,'0');if(ped.some(p=>p.data.slice(0,7)===k)||i===0)meses.push({a,m,k})}
+  const W=520,H=210,L=44,B=24,T=10,Rr=10;
+  const series=meses.map(o=>{const dmx=diasNoMes(o.a,o.m), ult=(o.k===mk)?dia:dmx; let ac=0; const pts=[];
+    for(let d=1;d<=ult;d++){ac+=ped.filter(p=>p.data.slice(0,10)===o.k+'-'+String(d).padStart(2,'0')).reduce((s,p)=>s+p.total,0);pts.push([d,ac])}return {o,pts}});
+  const maxY=Math.max(1,meta,...series.map(s=>s.pts.length?s.pts[s.pts.length-1][1]:0))*1.08;
+  const X=d=>L+(d-1)/30*(W-L-Rr), Y=v=>H-B-v/maxY*(H-B-T);
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">';
+  for(let g=0;g<=4;g++){const v=maxY/4*g;svg+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#efe7d6"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="10" text-anchor="end" fill="#6B6A55">'+(v>=1000?(v/1000).toFixed(1).replace('.',',')+' mil':Math.round(v))+'</text>'}
+  [1,8,15,22,29].forEach(d=>svg+='<text x="'+X(d)+'" y="'+(H-6)+'" font-size="10" text-anchor="middle" fill="#6B6A55">dia '+d+'</text>');
+  if(meta)svg+='<line x1="'+X(1)+'" y1="'+Y(meta/dm)+'" x2="'+X(dm)+'" y2="'+Y(meta)+'" stroke="#C9A97A" stroke-width="2" stroke-dasharray="5 4"/>';
+  series.slice().reverse().forEach(s=>{const i=meses.indexOf(s.o);if(!s.pts.length)return;
+    svg+='<polyline fill="none" stroke="'+cores[i]+'" stroke-width="'+(i===0?3:2)+'" stroke-linejoin="round" points="'+s.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'"/>';
+    const l=s.pts[s.pts.length-1];svg+='<circle cx="'+X(l[0])+'" cy="'+Y(l[1])+'" r="'+(i===0?4:3)+'" fill="'+cores[i]+'"/>'});
+  $('anCurva').innerHTML=svg+'</svg>';
+  $('anLeg').innerHTML=meses.map((o,i)=>'<span><i style="background:'+cores[i]+'"></i>'+MESES_L[o.m]+(o.a!==ma?' '+o.a:'')+'</span>').join('')+(meta?'<span><i class="tr"></i>ritmo da meta</span>':'');
+
+  // leitura automática
+  const cur=S.length?S[S.length-1]:null, prev=S.length>1?S[S.length-2]:null, txt=[];
+  if(cur){
+    $('anTit').textContent='Leitura da '+nome(cur).toLowerCase()+(cur.parcial?' (até hoje, dia '+cur.ate+')':'');
+    txt.push(['', 'Nesta semana: '+R(cur.fat)+' em '+cur.ped+(cur.ped===1?' pedido':' pedidos')+' e '+cur.un+(cur.un===1?' kokedama':' kokedamas')+(cur.ped?', ticket médio de '+R(cur.fat/cur.ped):'')+'.']);
+    if(prev){const p=pct(cur.fat,prev.fat); if(p!=null)txt.push([p>=0?'bom':'ruim','Em relação à '+nome(prev).toLowerCase()+' ('+R(prev.fat)+'), o faturamento está '+(p>=0?p+'% maior':Math.abs(p)+'% menor')+(cur.parcial&&p<0?', mas a semana ainda não acabou':'')+'.'])}
+    const am=antMes(cur); if(am){const p=pct(cur.fat,am.fat); txt.push([p==null?'':p>=0?'bom':'ruim','Comparando com a mesma semana de '+MESES_L[am.m]+' ('+R(am.fat)+'): '+(p==null?'sem vendas naquela semana para comparar':(p>=0?'+':'')+p+'%')+'.'])}
+    else txt.push(['','Ainda não há a semana '+cur.w+' do mês anterior para comparar. A comparação aparece sozinha a partir do mês que vem.']);
+    if(cur.top)txt.push(['','A mais vendida da semana foi '+cur.top[0]+' ('+cur.top[1]+(cur.top[1]===1?' unidade':' unidades')+').']);
+    if(meta){const r=real/meta, d=decor; txt.push([r>=d?'bom':'ruim','No mês, as vendas estão em '+Math.round(r*100)+'% da meta, com '+Math.round(d*100)+'% do mês já passado: '+(r>=d?'à frente do ritmo':'atrás do ritmo')+'. Se continuar assim, o mês fecha em cerca de '+R0(proj)+'.'])}
+    if(cur.ses!=null){const conv=cur.ses?Math.round(cur.ped/cur.ses*100):0;
+      txt.push(['',cur.ses+(cur.ses===1?' pessoa entrou':' pessoas entraram')+' no site nesta semana'+(cur.ses?' e '+conv+'% delas viraram pedido':'')+'.'+(isoDia(cur.i1)<MEDICAO_DESDE?' A contagem começou em 16/12, então a semana está só em parte medida.':'')])}
+    else txt.push(['','As visitas do site começaram a ser medidas em 16/12/2026, com a instalação do Pixel.']);
+    if(prev&&prev.ped&&cur.ped){const t1=cur.fat/cur.ped,t0=prev.fat/prev.ped,p=pct(t1,t0); if(p!=null&&Math.abs(p)>=10)txt.push([p>0?'bom':'ruim','O ticket médio '+(p>0?'subiu':'caiu')+' '+Math.abs(p)+'% em relação à semana anterior ('+R(t0)+' → '+R(t1)+').'])}
+  }
+  $('anTexto').innerHTML=txt.map(([c,t])=>'<li class="'+c+'">'+esc(t)+'</li>').join('')||'<li>Ainda sem dados para analisar.</li>';
 }
 carregar();
 </script>
