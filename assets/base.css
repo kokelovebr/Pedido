@@ -43,3 +43,8 @@ a{color:inherit}
 .aviso-promo:hover i{color:#fff}
 .aviso-natal{color:var(--v)!important;font-weight:600}
 @media (max-width:560px){.aviso-promo{padding:8px 16px;gap:2px 8px;font-size:13px}.aviso-promo .hand{font-size:21px}.aviso-promo i{display:none}}
+
+/* Logo do topo: nunca encolher/deformar quando o menu ocupa a largura */
+.top .w>a:first-child{flex:none}
+.top .w>a:first-child img{max-width:none;flex:none}
+@media (max-width:1240px){.top nav a{padding:8px 9px}}
