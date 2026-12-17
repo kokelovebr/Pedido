@@ -743,7 +743,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     </button>
     <button type="button" class="jg-card" data-jogo="rua" aria-expanded="false" aria-controls="br" style="--bg:#FFE2C4">
       <span class="jg-arte"><img src="../assets/kids/sam-corpo.webp?v=5" alt="" loading="lazy"></span>
-      <span class="jg-txt"><b>Brincadeiras de Rua</b><small>Desligue a tela e chame a turma lá para fora.</small><span class="jg-tag">7 brincadeiras</span></span>
+      <span class="jg-txt"><b>Brincadeiras de Rua</b><small>Desligue a tela e chame a turma lá para fora.</small><span class="jg-tag">8 brincadeiras</span></span>
       <span class="jg-seta" aria-hidden="true"></span>
     </button>
   </div>
@@ -871,16 +871,17 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <div class="br jogo" id="br" hidden>
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Brincadeiras de Rua</h2><p>As brincadeiras que passam de geração em geração. Toque em uma para ver como brincar, depois desligue a tela e chame a turma!</p></div>
-      <div class="ot-status"><span class="br-cont">7 brincadeiras</span></div>
+      <div class="ot-status"><span class="br-cont">8 brincadeiras</span></div>
     </div>
     <div class="br-grade" id="br-grade">
       <button type="button" class="br-item" data-i="0"><span class="br-img"><img src="../assets/kids/brincadeiras/01-amarelinha-p.webp?v=2" alt="" width="360" height="480" loading="lazy"></span><b>Amarelinha</b><small>Pule de casa em casa até o céu.</small></button>
       <button type="button" class="br-item" data-i="1"><span class="br-img"><img src="../assets/kids/brincadeiras/02-pique-esconde-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pique-esconde</b><small>Um conta, todo mundo se esconde.</small></button>
       <button type="button" class="br-item" data-i="2"><span class="br-img"><img src="../assets/kids/brincadeiras/03-pega-pega-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pega-pega</b><small>Corre, corre! Quem for tocado vira o pegador.</small></button>
       <button type="button" class="br-item" data-i="3"><span class="br-img"><img src="../assets/kids/brincadeiras/04-cabo-de-guerra-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Cabo de guerra</b><small>Duas equipes, uma corda e muita força.</small></button>
-      <button type="button" class="br-item" data-i="4"><span class="br-img"><img src="../assets/kids/brincadeiras/06-bandeirinha-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Bandeirinha</b><small>Defenda a sua e tente pegar a do outro time.</small></button>
-      <button type="button" class="br-item" data-i="5"><span class="br-img"><img src="../assets/kids/brincadeiras/07-pular-corda-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pular corda</b><small>Duas pessoas giram, a turma pula.</small></button>
-      <button type="button" class="br-item" data-i="6"><span class="br-img"><img src="../assets/kids/brincadeiras/08-peteca-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Peteca</b><small>Bata com a mão e não deixe cair.</small></button>
+      <button type="button" class="br-item" data-i="4"><span class="br-img"><img src="../assets/kids/brincadeiras/05-corre-cotia-p.webp?v=2" alt="" width="360" height="480" loading="lazy"></span><b>Corre-cotia</b><small>O lenço cai atrás de alguém… e corre!</small></button>
+      <button type="button" class="br-item" data-i="5"><span class="br-img"><img src="../assets/kids/brincadeiras/06-bandeirinha-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Bandeirinha</b><small>Defenda a sua e tente pegar a do outro time.</small></button>
+      <button type="button" class="br-item" data-i="6"><span class="br-img"><img src="../assets/kids/brincadeiras/07-pular-corda-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pular corda</b><small>Duas pessoas giram, a turma pula.</small></button>
+      <button type="button" class="br-item" data-i="7"><span class="br-img"><img src="../assets/kids/brincadeiras/08-peteca-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Peteca</b><small>Bata com a mão e não deixe cair.</small></button>
     </div>
     <div class="br-lema"><img src="../assets/kids/kokelovio-corpo.webp?v=5" alt="" width="294" height="449" loading="lazy"><div><strong>A vida na tela é legal, mas a vida lá fora é real.</strong><span>Novas brincadeiras chegam em breve. Brinque sempre em um lugar seguro e com um adulto por perto.</span></div></div>
   </div>
@@ -1331,7 +1332,7 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
 <script>
 /* Brincadeiras de Rua: grade + visualizador */
 (function(){
-  var V=2,G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"]],B='../assets/kids/brincadeiras/';
+  var V=2,G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["05-corre-cotia", "Corre-cotia"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"]],B='../assets/kids/brincadeiras/';
   var lb=document.getElementById('br-lb'),img=document.getElementById('br-full'),cap=document.getElementById('br-cap'),i=0,volta=null;if(!lb)return;
   function mostra(n){i=(n+G.length)%G.length;img.src=B+G[i][0]+'.webp?v='+V;img.alt=G[i][1]+': como brincar e dica de segurança';cap.textContent=(i+1)+' de '+G.length+' · '+G[i][1];
     var a=new Image();a.src=B+G[(i+1)%G.length][0]+'.webp?v='+V}
