@@ -874,7 +874,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
       <div class="ot-status"><span class="br-cont">8 brincadeiras</span></div>
     </div>
     <div class="br-grade" id="br-grade">
-      <button type="button" class="br-item" data-i="0"><span class="br-img"><img src="../assets/kids/brincadeiras/01-amarelinha-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Amarelinha</b><small>Pule de casa em casa até o céu.</small></button>
+      <button type="button" class="br-item" data-i="0"><span class="br-img"><img src="../assets/kids/brincadeiras/01-amarelinha-p.webp?v=2" alt="" width="360" height="480" loading="lazy"></span><b>Amarelinha</b><small>Pule de casa em casa até o céu.</small></button>
       <button type="button" class="br-item" data-i="1"><span class="br-img"><img src="../assets/kids/brincadeiras/02-pique-esconde-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pique-esconde</b><small>Um conta, todo mundo se esconde.</small></button>
       <button type="button" class="br-item" data-i="2"><span class="br-img"><img src="../assets/kids/brincadeiras/03-pega-pega-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pega-pega</b><small>Corre, corre! Quem for tocado vira o pegador.</small></button>
       <button type="button" class="br-item" data-i="3"><span class="br-img"><img src="../assets/kids/brincadeiras/04-cabo-de-guerra-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Cabo de guerra</b><small>Duas equipes, uma corda e muita força.</small></button>
@@ -1332,10 +1332,10 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
 <script>
 /* Brincadeiras de Rua: grade + visualizador */
 (function(){
-  var G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["05-corre-cotia", "Corre-cotia"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"]],B='../assets/kids/brincadeiras/';
+  var V=2,G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["05-corre-cotia", "Corre-cotia"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"]],B='../assets/kids/brincadeiras/';
   var lb=document.getElementById('br-lb'),img=document.getElementById('br-full'),cap=document.getElementById('br-cap'),i=0,volta=null;if(!lb)return;
-  function mostra(n){i=(n+G.length)%G.length;img.src=B+G[i][0]+'.webp';img.alt=G[i][1]+': como brincar e dica de segurança';cap.textContent=(i+1)+' de '+G.length+' · '+G[i][1];
-    var a=new Image();a.src=B+G[(i+1)%G.length][0]+'.webp'}
+  function mostra(n){i=(n+G.length)%G.length;img.src=B+G[i][0]+'.webp?v='+V;img.alt=G[i][1]+': como brincar e dica de segurança';cap.textContent=(i+1)+' de '+G.length+' · '+G[i][1];
+    var a=new Image();a.src=B+G[(i+1)%G.length][0]+'.webp?v='+V}
   function abre(n){volta=document.activeElement;mostra(n);lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('br-x').focus()}
   function fecha(){lb.hidden=true;document.body.style.overflow='';if(volta)volta.focus()}
   [].forEach.call(document.querySelectorAll('.br-item'),function(b){b.addEventListener('click',function(){abre(+b.dataset.i)})});
