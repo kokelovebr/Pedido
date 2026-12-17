@@ -411,7 +411,8 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   .jg-seta{top:50%;bottom:auto;margin-top:-15px;right:14px}
   .jg-card[aria-expanded="true"]::after{display:none}
   .jg-palco{border-radius:24px;padding:6px 12px 24px}}
-.br-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.br-grade{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:22px}
+.br-grade>.br-item{width:calc((100% - 48px)/4)}
 .br-item{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--l),0 18px 34px -28px rgba(35,42,23,.55);transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
 .br-item:hover,.br-item:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 2px var(--lima),0 24px 40px -26px rgba(35,42,23,.6)}
 .br-img{display:block;aspect-ratio:3/4;overflow:hidden;background:#E4F2CC}
@@ -433,7 +434,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .br-x{position:absolute;top:12px;right:14px}
 .br-ant,.br-seg{position:absolute;top:50%;margin-top:-22px}
 .br-ant{left:12px}.br-seg{right:12px}
-@media (max-width:900px){.br-grade{grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:900px){.br-grade{gap:10px}.br-grade>.br-item{width:calc((100% - 10px)/2)}
   .br-item b{font-size:22px;padding:10px 12px 0}.br-item small{font-size:11.5px;padding:4px 12px 12px}
     .br-lb{padding:60px 8px 70px}
   .br-ant,.br-seg{top:auto;bottom:14px;margin-top:0}.br-ant{left:calc(50% - 60px)}.br-seg{right:calc(50% - 60px)}
@@ -743,7 +744,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     </button>
     <button type="button" class="jg-card" data-jogo="rua" aria-expanded="false" aria-controls="br" style="--bg:#FFE2C4">
       <span class="jg-arte"><img src="../assets/kids/sam-corpo.webp?v=5" alt="" loading="lazy"></span>
-      <span class="jg-txt"><b>Brincadeiras de Rua</b><small>Desligue a tela e chame a turma lá para fora.</small><span class="jg-tag">8 brincadeiras</span></span>
+      <span class="jg-txt"><b>Brincadeiras de Rua</b><small>Desligue a tela e chame a turma lá para fora.</small><span class="jg-tag">9 brincadeiras</span></span>
       <span class="jg-seta" aria-hidden="true"></span>
     </button>
   </div>
@@ -871,7 +872,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <div class="br jogo" id="br" hidden>
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Brincadeiras de Rua</h2><p>As brincadeiras que passam de geração em geração. Toque em uma para ver como brincar, depois desligue a tela e chame a turma!</p></div>
-      <div class="ot-status"><span class="br-cont">8 brincadeiras</span></div>
+      <div class="ot-status"><span class="br-cont">9 brincadeiras</span></div>
     </div>
     <div class="br-grade" id="br-grade">
       <button type="button" class="br-item" data-i="0"><span class="br-img"><img src="../assets/kids/brincadeiras/01-amarelinha-p.webp?v=2" alt="" width="360" height="480" loading="lazy"></span><b>Amarelinha</b><small>Pule de casa em casa até o céu.</small></button>
@@ -882,6 +883,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
       <button type="button" class="br-item" data-i="5"><span class="br-img"><img src="../assets/kids/brincadeiras/06-bandeirinha-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Bandeirinha</b><small>Defenda a sua e tente pegar a do outro time.</small></button>
       <button type="button" class="br-item" data-i="6"><span class="br-img"><img src="../assets/kids/brincadeiras/07-pular-corda-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pular corda</b><small>Duas pessoas giram, a turma pula.</small></button>
       <button type="button" class="br-item" data-i="7"><span class="br-img"><img src="../assets/kids/brincadeiras/08-peteca-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Peteca</b><small>Bata com a mão e não deixe cair.</small></button>
+      <button type="button" class="br-item" data-i="8"><span class="br-img"><img src="../assets/kids/brincadeiras/09-telefone-sem-fio-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Telefone sem fio</b><small>Será que a mensagem chega igual até o final?</small></button>
     </div>
     <div class="br-lema"><img src="../assets/kids/kokelovio-corpo.webp?v=5" alt="" width="294" height="449" loading="lazy"><div><strong>A vida na tela é legal, mas a vida lá fora é real.</strong><span>Novas brincadeiras chegam em breve. Brinque sempre em um lugar seguro e com um adulto por perto.</span></div></div>
   </div>
@@ -1332,7 +1334,7 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
 <script>
 /* Brincadeiras de Rua: grade + visualizador */
 (function(){
-  var V=2,G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["05-corre-cotia", "Corre-cotia"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"]],B='../assets/kids/brincadeiras/';
+  var V=2,G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["05-corre-cotia", "Corre-cotia"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"], ["09-telefone-sem-fio", "Telefone sem fio"]],B='../assets/kids/brincadeiras/';
   var lb=document.getElementById('br-lb'),img=document.getElementById('br-full'),cap=document.getElementById('br-cap'),i=0,volta=null;if(!lb)return;
   function mostra(n){i=(n+G.length)%G.length;img.src=B+G[i][0]+'.webp?v='+V;img.alt=G[i][1]+': como brincar e dica de segurança';cap.textContent=(i+1)+' de '+G.length+' · '+G[i][1];
     var a=new Image();a.src=B+G[(i+1)%G.length][0]+'.webp?v='+V}
