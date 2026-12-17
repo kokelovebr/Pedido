@@ -744,7 +744,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
     </button>
     <button type="button" class="jg-card" data-jogo="rua" aria-expanded="false" aria-controls="br" style="--bg:#FFE2C4">
       <span class="jg-arte"><img src="../assets/kids/sam-corpo.webp?v=5" alt="" loading="lazy"></span>
-      <span class="jg-txt"><b>Brincadeiras de Rua</b><small>Desligue a tela e chame a turma lá para fora.</small><span class="jg-tag">9 brincadeiras</span></span>
+      <span class="jg-txt"><b>Brincadeiras de Rua</b><small>Desligue a tela e chame a turma lá para fora.</small><span class="jg-tag">10 brincadeiras</span></span>
       <span class="jg-seta" aria-hidden="true"></span>
     </button>
   </div>
@@ -872,7 +872,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <div class="br jogo" id="br" hidden>
     <div class="ot-h">
       <div><div class="eyebrow">Área Fun</div><h2>Brincadeiras de Rua</h2><p>As brincadeiras que passam de geração em geração. Toque em uma para ver como brincar, depois desligue a tela e chame a turma!</p></div>
-      <div class="ot-status"><span class="br-cont">9 brincadeiras</span></div>
+      <div class="ot-status"><span class="br-cont">10 brincadeiras</span></div>
     </div>
     <div class="br-grade" id="br-grade">
       <button type="button" class="br-item" data-i="0"><span class="br-img"><img src="../assets/kids/brincadeiras/01-amarelinha-p.webp?v=2" alt="" width="360" height="480" loading="lazy"></span><b>Amarelinha</b><small>Pule de casa em casa até o céu.</small></button>
@@ -884,6 +884,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
       <button type="button" class="br-item" data-i="6"><span class="br-img"><img src="../assets/kids/brincadeiras/07-pular-corda-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Pular corda</b><small>Duas pessoas giram, a turma pula.</small></button>
       <button type="button" class="br-item" data-i="7"><span class="br-img"><img src="../assets/kids/brincadeiras/08-peteca-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Peteca</b><small>Bata com a mão e não deixe cair.</small></button>
       <button type="button" class="br-item" data-i="8"><span class="br-img"><img src="../assets/kids/brincadeiras/09-telefone-sem-fio-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Telefone sem fio</b><small>Será que a mensagem chega igual até o final?</small></button>
+      <button type="button" class="br-item" data-i="9"><span class="br-img"><img src="../assets/kids/brincadeiras/10-batata-quente-p.webp" alt="" width="360" height="480" loading="lazy"></span><b>Batata quente</b><small>Passa de mão em mão até a música parar.</small></button>
     </div>
     <div class="br-lema"><img src="../assets/kids/kokelovio-corpo.webp?v=5" alt="" width="294" height="449" loading="lazy"><div><strong>A vida na tela é legal, mas a vida lá fora é real.</strong><span>Novas brincadeiras chegam em breve. Brinque sempre em um lugar seguro e com um adulto por perto.</span></div></div>
   </div>
@@ -1334,7 +1335,7 @@ var PROX={tit:'Quem é esse furacão?',txt:'Alguém passou correndo tão rápido
 <script>
 /* Brincadeiras de Rua: grade + visualizador */
 (function(){
-  var V=2,G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["05-corre-cotia", "Corre-cotia"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"], ["09-telefone-sem-fio", "Telefone sem fio"]],B='../assets/kids/brincadeiras/';
+  var V=2,G=[["01-amarelinha", "Amarelinha"], ["02-pique-esconde", "Pique-esconde"], ["03-pega-pega", "Pega-pega"], ["04-cabo-de-guerra", "Cabo de guerra"], ["05-corre-cotia", "Corre-cotia"], ["06-bandeirinha", "Bandeirinha"], ["07-pular-corda", "Pular corda"], ["08-peteca", "Peteca"], ["09-telefone-sem-fio", "Telefone sem fio"], ["10-batata-quente", "Batata quente"]],B='../assets/kids/brincadeiras/';
   var lb=document.getElementById('br-lb'),img=document.getElementById('br-full'),cap=document.getElementById('br-cap'),i=0,volta=null;if(!lb)return;
   function mostra(n){i=(n+G.length)%G.length;img.src=B+G[i][0]+'.webp?v='+V;img.alt=G[i][1]+': como brincar e dica de segurança';cap.textContent=(i+1)+' de '+G.length+' · '+G[i][1];
     var a=new Image();a.src=B+G[(i+1)%G.length][0]+'.webp?v='+V}
