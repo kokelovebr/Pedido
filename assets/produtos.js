@@ -3,16 +3,16 @@ window.KL_PRODUTOS = [
  {
   "nome": "Tuia",
   "desc": "Um pinheirinho perfumado para presentear.",
-  "preco": 119,
-  "atual": 119,
+  "preco": 99.9,
+  "atual": 99.9,
   "promo": false,
   "foto": "tuia.jpg?v=5"
  },
  {
   "nome": "Orquídea",
   "desc": "Delicadeza que floresce de novo.",
-  "preco": 149,
-  "atual": 149,
+  "preco": 129.9,
+  "atual": 129.9,
   "promo": false,
   "foto": "orquidea.jpg?v=5",
   "cores": [
@@ -25,40 +25,40 @@ window.KL_PRODUTOS = [
  {
   "nome": "Bromélia",
   "desc": "Cor tropical que dura meses.",
-  "preco": 109,
-  "atual": 109,
+  "preco": 89.9,
+  "atual": 89.9,
   "promo": false,
   "foto": "bromelia.jpg?v=5"
  },
  {
   "nome": "Bico-de-papagaio",
   "desc": "A flor do Natal, cheia de cor.",
-  "preco": 99,
-  "atual": 99,
+  "preco": 79.9,
+  "atual": 79.9,
   "promo": false,
   "foto": "bico-de-papagaio.jpg?v=5"
  },
  {
   "nome": "Antúrio",
   "desc": "Um coração vermelho o ano inteiro.",
-  "preco": 89,
-  "atual": 89,
+  "preco": 79.9,
+  "atual": 79.9,
   "promo": false,
   "foto": "anturio.jpg?v=5"
  },
  {
   "nome": "Kalanchoe",
   "desc": "Flores que duram semanas.",
-  "preco": 69,
-  "atual": 69,
+  "preco": 59.9,
+  "atual": 59.9,
   "promo": false,
   "foto": "kalanchoe.jpg?v=5"
  },
  {
   "nome": "Espadinha",
   "desc": "Firme e protetora. Quase não pede água.",
-  "preco": 69,
-  "atual": 69,
+  "preco": 59.9,
+  "atual": 59.9,
   "promo": false,
   "foto": "espadinha.jpg?v=5"
  },
