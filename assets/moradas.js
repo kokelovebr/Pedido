@@ -11,5 +11,6 @@ window.KL_MORADAS = [
   { foto: 'bico-de-papagaio-arvore.jpg', planta: 'Bico-de-papagaio', quem: 'Maria Alice Carvalho', onde: 'Santa Rosa, Niterói' },
   { foto: 'espadinha.jpg', planta: 'Espadinha', quem: 'Rodrigo Machado', onde: 'Icaraí, Niterói' },
   { foto: 'bico-de-papagaio-rena.jpg', planta: 'Bico-de-papagaio', quem: 'Jeane Cayres', onde: 'Tijuca' },
+  { foto: 'bico-kalanchoe-matheus.jpg', planta: 'Bico-de-papagaio e Kalanchoe', quem: 'Matheus Rodrigues', onde: 'Santa Rosa, Niterói' },
   // { foto: 'kl-1003-tuia.jpg', planta: 'Tuia', quem: 'Ana', onde: 'Icaraí, Niterói' },
 ];

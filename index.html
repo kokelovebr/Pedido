@@ -286,7 +286,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <script src="assets/produtos.js?v=10"></script>
 <script src="assets/kit.js?v=1"></script>
 <script src="assets/carrinho.js?v=4"></script>
-<script src="assets/moradas.js?v=5"></script>
+<script src="assets/moradas.js?v=6"></script>
 <script>
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const zapUrl='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Vim pelo site.');
@@ -323,7 +323,7 @@ fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||
   li.querySelector('b').textContent=m.planta;
   const sub=[m.quem,m.onde].filter(Boolean).join('\n'); if(sub)li.querySelector('small').textContent=sub; else li.querySelector('small').remove();
   g.appendChild(li)});
- if(L.length<=5)g.style.setProperty('--n',L.length);
+ if(L.length<=5)g.style.setProperty('--n',L.length); else if(L.length%4&&L.length%3===0)g.style.setProperty('--n',3);
  document.getElementById('morZap').href='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Quero mandar a foto de onde a minha kokedama foi morar.');
  s.hidden=false})();
 
