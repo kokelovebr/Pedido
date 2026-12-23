@@ -8,7 +8,7 @@
 <style>
 [hidden]{display:none!important}
 .faixa{background:#9C4A2F;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px 16px;line-height:1.35}
-.wrap{max-width:600px;margin:0 auto;padding:0 16px 130px}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 190px}
 header{text-align:center;padding:20px 0 16px}
 header img{height:42px;width:auto;margin:0 auto}
 h1{font-family:Caveat;font-size:38px;line-height:1;color:var(--v);margin-top:10px}
@@ -64,7 +64,8 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .lk{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--v);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px;padding:4px 0 0;text-align:left}
 #saldo{scroll-margin-top:12px}
 .ln.d{color:var(--v);font-weight:700}
-.barra s{font-size:14px;font-weight:500;color:var(--s);margin-right:7px}
+.cta{max-width:568px;margin:0 auto 8px;padding-bottom:7px;border-bottom:1px solid var(--l)}.cta .ln{padding:2px 0}
+.ln.sm{border-top:1px solid var(--l);margin-top:6px;padding-top:11px}.ln.t+.peq{margin-bottom:0}
 .ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0}
 .ln.t{font-weight:700;font-size:17px;color:var(--v);border-top:1px solid var(--l);margin-top:6px;padding-top:11px}
 .ganha{background:#E7EEDB;color:var(--v2);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;line-height:1.4;margin-top:12px}
@@ -97,7 +98,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 </div>
 <div class="cx">
   <p><b>Ver uma situação pronta</b></p>
-  <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com crédito</button><button class="btn claro" data-cen="vence">Crédito vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button></div>
+  <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com cashback</button><button class="btn claro" data-cen="vence">Cashback vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button></div>
 </div>
 
 <div class="abas" role="tablist"><button role="tab" data-aba="cliente">Cliente</button><button role="tab" data-aba="bast">Bastidores</button><button role="tab" data-aba="regras">Regras</button></div>
@@ -125,18 +126,18 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 <main id="regras" role="tabpanel" hidden>
   <div class="sec">Texto para o cliente</div>
   <div class="cx txt"><h2>Sua kokedama floresce de novo</h2>
-    <p>A cada compra, 10% do valor das kokedamas volta como crédito para a próxima.</p>
-    <ul><li>O crédito é liberado após o pagamento e a entrega, e vale por 90 dias a partir da entrega.</li><li>Use em pedidos a partir de R$&nbsp;65,90 em kokedamas, um crédito por pedido e de uma vez só. O desconto entra sozinho.</li><li>O crédito é pessoal, não vale para o frete e não pode ser trocado por dinheiro.</li><li>Compras em lojas parceiras e minis com desconto de kit não participam.</li><li>Válido para pedidos feitos no site ou no WhatsApp a partir de 04/01/2027.</li></ul></div>
+    <p>A cada compra, 10% do valor das kokedamas volta como cashback para a próxima.</p>
+    <ul><li>O cashback é liberado após o pagamento e a entrega, e vale por 90 dias a partir da entrega.</li><li>Use em pedidos a partir de R$&nbsp;65,90 em kokedamas, um cashback por pedido e de uma vez só. O desconto entra sozinho.</li><li>O cashback é pessoal, não vale para o frete e não pode ser trocado por dinheiro.</li><li>Compras em lojas parceiras e minis com desconto de kit não participam.</li><li>Válido para pedidos feitos no site ou no WhatsApp a partir de 04/01/2027.</li></ul></div>
   <div class="sec">Regras internas</div>
   <div class="cx reg">
-    <div><h3>Clientes de 2026</h3><p>Pedidos anteriores a 04/01/2027 não geram crédito, mesmo pagos ou entregues depois.</p></div>
-    <div><h3>Compra com crédito</h3><p>O novo cashback é calculado só sobre o valor pago nas kokedamas.</p></div>
-    <div><h3>Cancelamento</h3><p>O crédito gerado pelo pedido é cancelado. O crédito usado nele volta com a validade original.</p></div>
-    <div><h3>Mudanças</h3><p>A Kokelove pode alterar ou encerrar o programa. Créditos já liberados valem até vencer.</p></div>
+    <div><h3>Clientes de 2026</h3><p>Pedidos anteriores a 04/01/2027 não geram cashback, mesmo pagos ou entregues depois.</p></div>
+    <div><h3>Compra com cashback</h3><p>O novo cashback é calculado só sobre o valor pago nas kokedamas.</p></div>
+    <div><h3>Cancelamento</h3><p>O cashback gerado pelo pedido é cancelado. O cashback usado nele volta com a validade original.</p></div>
+    <div><h3>Mudanças</h3><p>A Kokelove pode alterar ou encerrar o programa. O cashback já liberado vale até vencer.</p></div>
   </div>
 </main>
 </div>
-<div class="barra" id="barra"><div class="in"><div><small id="bq"></small><strong id="bt"></strong></div><button class="btn" id="fazer">Fazer pedido de teste</button></div></div>
+<div class="barra" id="barra"><div class="cta" id="cta" hidden></div><div class="in"><div><small id="bq"></small><strong id="bt"></strong></div><button class="btn" id="fazer">Fazer pedido de teste</button></div></div>
 
 <script src="../assets/produtos.js?v=13"></script>
 <script>
@@ -160,7 +161,7 @@ const CEN={
  vence:()=>{const s=base();s.hoje='2027-04-02';s.peds.push(ped(2,'a','2027-01-05',[['Antúrio',2]],{pago:true,ent:'2027-01-12'}));return s},
  canc:()=>{const s=base();s.hoje='2027-02-20';s.peds.push(ped(2,'a','2027-01-05',[['Orquídea',1]],{pago:true,ent:'2027-01-12'}),ped(3,'a','2027-02-10',[['Bromélia',1]],{pago:true,ent:'2027-02-17',usou:2,desc:1429}));return s}
 };
-/* ===== Cálculo: o crédito nasce sempre do pedido, nada é digitado à mão ===== */
+/* ===== Cálculo: o cashback nasce sempre do pedido, nada é digitado à mão ===== */
 const sub=o=>o.itens.reduce((t,i)=>t+i.qtd*i.preco,0);
 const quem=o=>S.peds.find(x=>x.usou===o.id&&!x.canc);
 function cred(o){
@@ -180,29 +181,32 @@ function tela(){
  document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===aba));
  ['cliente','bast','regras'].forEach(i=>$(i).hidden=i!==aba);
  $('clis').innerHTML=Object.entries(CLI).map(([k,c])=>`<label class="cli"><input type="radio" name="cli" value="${k}" ${S.cli===k?'checked':''}><span><b>${c.nome}</b><small>${c.tipo}</small></span></label>`).join('');
- $('prods').innerHTML=PROD.map((p,i)=>`<div class="prod"><img src="../assets/fotos/${p.foto}" alt="" loading="lazy" width="64" height="64"><div class="tx"><h3>${p.nome}</h3><div class="pr">${R(p.preco)}</div><div class="cb">Volta ${R(Math.round(p.preco*REG.pct/100))}</div></div><div class="qtd"><button data-q="${i}" data-d="-1" aria-label="Menos ${p.nome}">−</button><span>${q[p.nome]||0}</span><button data-q="${i}" data-d="1" aria-label="Mais ${p.nome}">+</button></div></div>`).join('');
+ $('prods').innerHTML=PROD.map((p,i)=>`<div class="prod"><img src="../assets/fotos/${p.foto}" alt="" loading="lazy" width="64" height="64"><div class="tx"><h3>${p.nome}</h3><div class="pr">${R(p.preco)}</div><div class="cb">Cashback ${R(Math.round(p.preco*REG.pct/100))}</div></div><div class="qtd"><button data-q="${i}" data-d="-1" aria-label="Menos ${p.nome}">−</button><span>${q[p.nome]||0}</span><button data-q="${i}" data-d="1" aria-label="Mais ${p.nome}">+</button></div></div>`).join('');
  resumo(); bastidores();
 }
 function resumo(){
  const it=cart(), s=it.reduce((t,i)=>t+i.qtd*i.preco,0), n=it.reduce((t,i)=>t+i.qtd,0), lv=livres(S.cli), pode=s>=REG.minimo;
- // crédito entra sozinho: o que vence primeiro. O cliente pode tirar ou trocar.
+ // cashback entra sozinho: o que vence primeiro. O cliente pode tirar ou trocar.
  const esc=usa===null?null:lv.find(c=>c.o.id===usa)||lv[0], c=pode&&esc?esc:null, d=c?Math.min(c.valor,s):0, g=S.hoje<REG.inicio?0:Math.round((s-d)*REG.pct/100);
  aplicado=c;
  cupom(lv,esc,s,pode);
- $('usar').innerHTML=lv.length<2?'':'<div class="sec">Trocar o crédito deste pedido</div><div class="cx">'+lv.map(x=>`<label class="cli"><input type="radio" name="usa" value="${x.o.id}" ${esc===x?'checked':''}><span><b>${R(x.valor)}</b><small>Vale até ${BR(x.vence)}</small></span></label>`).join('')+'<p class="peq" style="margin-top:10px">Um crédito por pedido. O outro continua guardado.</p></div>';
+ $('usar').innerHTML=lv.length<2?'':'<div class="sec">Trocar o cashback deste pedido</div><div class="cx">'+lv.map(x=>`<label class="cli"><input type="radio" name="usa" value="${x.o.id}" ${esc===x?'checked':''}><span><b>${R(x.valor)}</b><small>Vale até ${BR(x.vence)}</small></span></label>`).join('')+'<p class="peq" style="margin-top:10px">Um cashback por pedido. O outro continua guardado.</p></div>';
  $('res').innerHTML=!n?'<p class="peq">Escolha uma kokedama para ver a conta.</p>':
-  it.map(i=>`<div class="ln"><span>${i.qtd}× ${i.nome}</span><span>${R(i.qtd*i.preco)}</span></div>`).join('')+(d?`<div class="ln d"><span>Crédito Kokelove</span><span>− ${R(d)}</span></div>`:'')+
-  `<div class="ln"><span>Frete</span><span>à parte</span></div><div class="ln t"><span>Total</span><span>${R(s-d)}</span></div><div class="ganha">Este pedido gera ${R(g)} de crédito para a próxima compra.</div>`;
- $('bq').textContent=n?un(n,'kokedama'):'Nenhuma escolhida';$('bt').innerHTML=(d?'<s>'+R(s)+'</s>':'')+R(s-d);$('fazer').disabled=!n;
+  conta(it,s,d)+`<div class="ganha">Na próxima compra, você terá ${R(g)} de cashback.</div>`;
+ $('cta').hidden=!d;$('cta').innerHTML=d?`<div class="ln"><span>${un(n,'kokedama')}</span><span>${R(s)}</span></div><div class="ln d"><span>Seu cashback</span><span>− ${R(d)}</span></div>`:'';
+ $('bq').textContent=n?(d?'Você paga':un(n,'kokedama')):'Nenhuma escolhida';$('bt').textContent=R(s-d);$('fazer').disabled=!n;
  $('barra').hidden=aba!=='cliente'||$('loja').hidden;
 }
+const conta=(it,s,d)=>it.map(i=>`<div class="ln"><span>${i.qtd}× ${i.nome}</span><span>${R(i.qtd*i.preco)}</span></div>`).join('')+
+ `<div class="ln sm"><span>Soma das kokedamas</span><span>${R(s)}</span></div>`+(d?`<div class="ln d"><span>Seu cashback</span><span>− ${R(d)}</span></div>`:'')+
+ `<div class="ln t"><span>Você paga</span><span>${R(s-d)}</span></div><p class="peq">+ frete, combinado pelo WhatsApp</p>`;
 function cupom(lv,esc,s,pode){
  const el=$('saldo'),k=creds(S.cli),ag=k.filter(c=>c.st==='aguardando'),nome=CLI[S.cli].nome,c=esc||lv[0];
- if(!c){el.className='cx';el.innerHTML=ag.length?`<p><b>${nome}, seu crédito de ${R(ag.reduce((t,c)=>t+c.valor,0))} está a caminho.</b></p><p class="peq">Ele libera depois do pagamento e da entrega.</p>`:`<p class="peq">${S.cli==='b'&&k.length===1?'A compra de 2026 não gera crédito. A próxima já gera.':'Esta compra gera crédito para a próxima.'}</p>`;return}
+ if(!c){el.className='cx';el.innerHTML=ag.length?`<p><b>${nome}, seu cashback de ${R(ag.reduce((t,c)=>t+c.valor,0))} está a caminho.</b></p><p class="peq">Ele é liberado depois do pagamento e da entrega.</p>`:`<p class="peq">${S.cli==='b'&&k.length===1?'A compra de 2026 não gera cashback. A próxima já gera.':'Esta compra gera cashback para a próxima.'}</p>`;return}
  const on=!!esc&&pode;
  el.className='cupom'+(on?' on':'');
- el.innerHTML=`<div class="val"><small>Seu crédito</small><b>${R(c.valor)}</b></div><div class="inf">`+(
-  !esc?`<b>Crédito guardado</b><p>Vale até ${BR(c.vence)}</p><button class="lk" data-cup="auto">Usar neste pedido</button>`
+ el.innerHTML=`<div class="val"><small>Seu cashback</small><b>${R(c.valor)}</b></div><div class="inf">`+(
+  !esc?`<b>Cashback guardado</b><p>Vale até ${BR(c.vence)}</p><button class="lk" data-cup="auto">Usar neste pedido</button>`
   :on?`<b>Já descontado neste pedido</b><p>Vale até ${BR(c.vence)}</p><button class="lk" data-cup="">Guardar para depois</button>`
   :s?`<b>Faltam ${R(REG.minimo-s)} para usar</b><p>Vale até ${BR(c.vence)}</p><div class="prog"><i style="width:${Math.round(s/REG.minimo*100)}%"></i></div>`
   :`<b>Oi, ${nome}! O desconto entra sozinho</b><p>Em pedidos a partir de ${R(REG.minimo)} em kokedamas. Vale até ${BR(c.vence)}.</p>`)+'</div>';
@@ -211,12 +215,12 @@ function bastidores(){
  const cs=creds(), som=st=>R(cs.filter(c=>c.st===st).reduce((t,c)=>t+c.valor,0));
  $('num').innerHTML=[['Disponível','livre'],['A liberar','aguardando'],['Usado','usado'],['Vencido','vencido']].map(([t,s])=>`<div><small>${t}</small><b>${som(s)}</b></div>`).join('');
  const av=cs.filter(c=>c.st==='livre'&&dif(S.hoje,c.vence)<=REG.avisar);
- $('avisos').innerHTML=av.length?av.map(c=>`<div class="cx"><p><b>${CLI[c.o.cli].nome}</b>: ${R(c.valor)} ${dif(S.hoje,c.vence)?(dif(S.hoje,c.vence)===1?'vence em 1 dia':'vencem em '+dif(S.hoje,c.vence)+' dias'):'vencem hoje'}</p><div class="msg">Oi, ${CLI[c.o.cli].nome}! 🌿 Seu crédito de ${R(c.valor)} na Kokelove vale até ${BR(c.vence)}. Quer escolher a próxima kokedama? kokelovebrasil.com.br</div><button class="btn claro" data-copia>Copiar mensagem</button></div>`).join(''):`<div class="cx"><p class="peq">Ninguém para avisar. O aviso aparece ${REG.avisar} dias antes de o crédito vencer.</p></div>`;
+ $('avisos').innerHTML=av.length?av.map(c=>`<div class="cx"><p><b>${CLI[c.o.cli].nome}</b>: ${R(c.valor)} ${dif(S.hoje,c.vence)?(dif(S.hoje,c.vence)===1?'vence em 1 dia':'vencem em '+dif(S.hoje,c.vence)+' dias'):'vencem hoje'}</p><div class="msg">Oi, ${CLI[c.o.cli].nome}! 🌿 Seu cashback de ${R(c.valor)} na Kokelove vale até ${BR(c.vence)}. Quer escolher a próxima kokedama? kokelovebrasil.com.br</div><button class="btn claro" data-copia>Copiar mensagem</button></div>`).join(''):`<div class="cx"><p class="peq">Ninguém para avisar. O aviso aparece ${REG.avisar} dias antes de o cashback vencer.</p></div>`;
  $('peds').innerHTML=S.peds.slice().reverse().map(o=>{const c=cred(o);
-  const t={fora:'Pedido de 2026: não gera crédito.',cancelado:'Crédito cancelado junto com o pedido.',zero:'Pago todo com crédito: não gera cashback.',usado:c.u&&`Crédito de ${R(c.valor)} usado no pedido T-${c.u.id}.`,aguardando:`Crédito de ${R(c.valor)} libera após pagamento e entrega.`,vencido:c.vence&&`Crédito de ${R(c.valor)} venceu em ${BR(c.vence)}.`,livre:c.vence&&`Crédito de ${R(c.valor)} disponível até ${BR(c.vence)}.`}[c.st];
+  const t={fora:'Pedido de 2026: não gera cashback.',cancelado:'Cashback cancelado junto com o pedido.',zero:'Pago todo com cashback: não gera cashback.',usado:c.u&&`Cashback de ${R(c.valor)} usado no pedido T-${c.u.id}.`,aguardando:`Cashback de ${R(c.valor)} é liberado após o pagamento e a entrega.`,vencido:c.vence&&`Cashback de ${R(c.valor)} venceu em ${BR(c.vence)}.`,livre:c.vence&&`Cashback de ${R(c.valor)} disponível até ${BR(c.vence)}.`}[c.st];
   const orig=o.usou&&S.peds.find(x=>x.id===o.usou);
-  return `<div class="cx"><div class="ph"><div><b>T-${o.id} · ${CLI[o.cli].nome}</b><p class="peq">${BR(o.data)}<br>${o.itens.map(i=>i.qtd+'× '+i.nome).join(', ')}<br>Total ${R(sub(o)-o.desc)}${o.desc?` (crédito de ${R(o.desc)})`:''}</p></div><div class="selos">${o.canc?'<span class="selo s-ci">Cancelado</span>':`<span class="selo ${o.pago?'s-ok':'s-be'}">${o.pago?'Pago':'A pagar'}</span><span class="selo ${o.ent?'s-ok':'s-te'}">${o.ent?'Entregue':'Falta entregar'}</span>`}</div></div>
-  <div class="cred">${t}${o.canc&&orig?` O crédito de ${R(cred(orig).valor)} que ele usou ${({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]?({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]+BR(cred(orig).vence):'voltou e já foi usado em outro pedido'}.`:''}${o.canc&&c.u?` Atenção: ele já tinha sido usado no pedido T-${c.u.id}.`:''}</div>
+  return `<div class="cx"><div class="ph"><div><b>T-${o.id} · ${CLI[o.cli].nome}</b><p class="peq">${BR(o.data)}<br>${o.itens.map(i=>i.qtd+'× '+i.nome).join(', ')}<br>${o.desc?`${R(sub(o))} − ${R(o.desc)} de cashback = <b style="font-size:inherit">${R(sub(o)-o.desc)}</b>`:`Total ${R(sub(o))}`}</p></div><div class="selos">${o.canc?'<span class="selo s-ci">Cancelado</span>':`<span class="selo ${o.pago?'s-ok':'s-be'}">${o.pago?'Pago':'A pagar'}</span><span class="selo ${o.ent?'s-ok':'s-te'}">${o.ent?'Entregue':'Falta entregar'}</span>`}</div></div>
+  <div class="cred">${t}${o.canc&&orig?` O cashback de ${R(cred(orig).valor)} que ele usou ${({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]?({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]+BR(cred(orig).vence):'voltou e já foi usado em outro pedido'}.`:''}${o.canc&&c.u?` Atenção: ele já tinha sido usado no pedido T-${c.u.id}.`:''}</div>
   ${o.canc||o.data<REG.inicio?'':`<div class="ac">${o.pago?'':`<button class="btn" data-a="pago" data-id="${o.id}">Marcar pago</button>`}${o.ent?'':`<button class="btn" data-a="ent" data-id="${o.id}">Marcar entregue</button>`}<button class="btn claro" data-a="canc" data-id="${o.id}">${o.ent?'Devolver':'Cancelar'}</button></div>`}</div>`}).join('');
 }
 function abrir(a){aba=a;tela()}
@@ -234,7 +238,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const it=cart(),s=it.reduce((t,i)=>t+i.qtd*i.preco,0),c=aplicado,id=Math.max(...S.peds.map(o=>o.id))+1;
   const o={id,cli:S.cli,data:S.hoje,itens:it,usou:c?c.o.id:null,desc:c?Math.min(c.valor,s):0,pago:false,ent:null,canc:false};
   S.peds.push(o);q={};usa='auto';
-  $('feito').innerHTML=`<div class="cx" style="margin-top:12px"><h2>Pedido T-${id} recebido!</h2><p style="margin-top:10px">${o.desc?'De '+R(s)+' por '+R(s-o.desc)+', já com o crédito':'Total de '+R(s)}. Frete à parte.</p><div class="ganha">Depois do pagamento e da entrega, ${CLI[S.cli].nome} ganha ${R(cred(o).valor)} de crédito.</div><div class="ac"><button class="btn" id="verbast">Ver nos Bastidores</button><button class="btn claro" id="outro">Fazer outro pedido</button></div></div>`;
+  $('feito').innerHTML=`<div class="cx" style="margin-top:12px"><h2>Pedido T-${id} recebido!</h2><div style="margin-top:10px">${conta(it,s,o.desc)}</div><div class="ganha">Depois do pagamento e da entrega, ${CLI[S.cli].nome} ganha ${R(cred(o).valor)} de cashback.</div><div class="ac"><button class="btn" id="verbast">Ver nos Bastidores</button><button class="btn claro" id="outro">Fazer outro pedido</button></div></div>`;
   $('feito').hidden=false;$('loja').hidden=true;tela();$('saldo').scrollIntoView({block:'start'});$('feito').focus({preventScroll:true})}
 });
 document.addEventListener('change',e=>{if(e.target.name==='cli'){S.cli=e.target.value;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
