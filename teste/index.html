@@ -93,7 +93,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .num div{background:var(--v);color:var(--c);border-radius:16px;padding:13px 14px}
 .num small{font-size:12.5px;font-weight:600;opacity:.85}.num b{display:block;font-size:20px;margin-top:3px}
-.msg{background:var(--c2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:10px 0}
+.msg{overflow-wrap:anywhere;background:var(--c2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:10px 0}
 .reg h3{font-size:15px;color:var(--v);margin-bottom:3px}.reg>div{padding:12px 0;border-top:1px solid var(--l)}
 .reg>div:first-child{border:0;padding-top:0}.reg>div:last-child{padding-bottom:0}
 .txt h2{margin-bottom:10px}.txt ul{margin:10px 0 0 18px;font-size:14px;line-height:1.5}.txt li{margin-top:6px}
@@ -131,7 +131,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
   <div class="sec">Resumo do programa</div><div class="num" id="num"></div>
   <div class="sec">Cashback por cliente</div>
   <div class="cx pc"><label for="busca" class="peq">Buscar por nome ou código</label><input id="busca" type="search" autocomplete="off" placeholder="Ex.: Ana ou KL-T1"><div id="porcli"></div></div>
-  <div class="sec">Avisar que vai vencer</div><div id="avisos"></div>
+  <div class="sec">Mensagens para enviar no WhatsApp</div><div id="avisos"></div>
   <div class="sec">Pedidos</div><div id="peds"></div>
 </main>
 
@@ -144,6 +144,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
   <div class="cx reg">
     <div><h3>Clientes de 2026</h3><p>Pedidos anteriores a 04/01/2027 não geram cashback, mesmo pagos ou entregues depois.</p></div>
     <div><h3>Compra com cashback</h3><p>O novo cashback é calculado só sobre o valor pago nas kokedamas.</p></div>
+    <div><h3>Avisos</h3><p>A cada 15 dias depois da entrega, até o último dia. O e-mail sai sozinho e a mensagem do WhatsApp fica pronta para enviar. Param quando o cashback é usado ou vence.</p></div>
     <div><h3>Cancelamento</h3><p>O cashback gerado pelo pedido é cancelado. O cashback usado nele volta com a validade original.</p></div>
     <div><h3>Mudanças</h3><p>A Kokelove pode alterar ou encerrar o programa. O cashback já liberado vale até vencer.</p></div>
   </div>
@@ -154,7 +155,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 <script src="../assets/produtos.js?v=13"></script>
 <script>
 /* ===== Regras: mude aqui ===== */
-const REG={inicio:'2027-01-04',pct:10,dias:90,minimo:6590,avisar:15,aumento:1.10};
+const REG={inicio:'2027-01-04',pct:10,dias:90,minimo:6590,cada:15,aumento:1.10};
 const PROD=KL_PRODUTOS.map(p=>({nome:p.nome,foto:p.foto,preco:Math.floor(+(p.atual*REG.aumento).toFixed(2))*100+90})); // centavos, final ,90
 const CLI={a:{nome:'Ana',cod:'KL-T1',tipo:'Cliente nova'},b:{nome:'Bia',cod:'KL-T2',tipo:'Já comprou em 2026'},c:{nome:'Caio',cod:'KL-T3',team:true},d:{nome:'Dora',cod:'KL-T4',team:true}};
 const $=i=>document.getElementById(i), R=c=>'R$\u00a0'+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.');
@@ -227,8 +228,14 @@ function cupom(lv,esc,s,pode){
 function bastidores(){
  const cs=creds(), som=st=>R(cs.filter(c=>c.st===st).reduce((t,c)=>t+c.valor,0));
  $('num').innerHTML=[['Disponível','livre'],['A liberar','aguardando'],['Usado','usado'],['Vencido','vencido']].map(([t,s])=>`<div><small>${t}</small><b>${som(s)}</b></div>`).join('');
- const av=cs.filter(c=>c.st==='livre'&&dif(S.hoje,c.vence)<=REG.avisar);
- $('avisos').innerHTML=av.length?av.map(c=>`<div class="cx"><p><b>${CLI[c.o.cli].nome}</b>: ${R(c.valor)} ${dif(S.hoje,c.vence)?(dif(S.hoje,c.vence)===1?'vence em 1 dia':'vencem em '+dif(S.hoje,c.vence)+' dias'):'vencem hoje'}</p><div class="msg">Oi, ${CLI[c.o.cli].nome}! 🌿 Seu cashback de ${R(c.valor)} na Kokelove vale até ${BR(c.vence)}. Quer escolher a próxima kokedama? kokelovebrasil.com.br</div><button class="btn claro" data-copia>Copiar mensagem</button></div>`).join(''):`<div class="cx"><p class="peq">Ninguém para avisar. O aviso aparece ${REG.avisar} dias antes de o cashback vencer.</p></div>`;
+ // um aviso por cliente a cada 15 dias depois da entrega, até o último dia; segue o cashback que vence primeiro
+ S.env=S.env||{};
+ const av=Object.keys(CLI).map(k=>livres(k)[0]).filter(Boolean).map(c=>{const falta=dif(S.hoje,c.vence),et=Math.floor((REG.dias-falta)/REG.cada),ch=c.o.id+'-'+et;return{c,falta,et,ch}}).filter(x=>x.et>=1).sort((a,b)=>a.falta-b.falta);
+ const pend=av.filter(x=>!S.env[x.ch]),feitos=av.filter(x=>S.env[x.ch]);
+ const txt=x=>{const o=livres(x.c.o.cli).slice(1).reduce((t,c)=>t+c.valor,0);return `Oi, ${CLI[x.c.o.cli].nome}! 🌿 Você tem ${R(x.c.valor)} de cashback na Kokelove. Ele ${x.falta?'vale até '+BR(x.c.vence):'vale só até hoje'}.${o?` E ainda tem mais ${R(o)} guardados para depois.`:''} Quer escolher a próxima kokedama? https://kokelovebrasil.com.br/pedido/`};
+ $('avisos').innerHTML=(pend.length?pend.map(x=>`<div class="cx"><div class="ph"><div><b>${CLI[x.c.o.cli].nome}</b><p class="peq">Aviso ${x.et} de ${REG.dias/REG.cada} · ${x.falta?(x.falta===1?'falta 1 dia':'faltam '+x.falta+' dias'):'último dia'}</p></div><div class="selos"><span class="selo s-ok">E-mail enviado</span><span class="selo s-be">WhatsApp pronto</span></div></div><div class="msg">${txt(x)}</div><div class="ac"><button class="btn claro" data-copia>Copiar mensagem</button><button class="btn" data-env="${x.ch}">Marcar enviada</button></div></div>`).join('')
+  :`<div class="cx"><p class="peq">Nenhuma mensagem para enviar hoje. Elas aparecem a cada ${REG.cada} dias depois da entrega, até o cashback ser usado ou vencer.</p></div>`)+
+  (feitos.length?`<div class="cx">${feitos.map(x=>`<div class="ln"><span>${CLI[x.c.o.cli].nome} · aviso ${x.et} enviado</span><span>${x.et<REG.dias/REG.cada?'próximo em '+BR(mais(x.c.o.ent,(x.et+1)*REG.cada)):'último aviso'}</span></div>`).join('')}</div>`:'');
  porCliente();
  $('peds').innerHTML=S.peds.slice().sort((a,b)=>a.data<b.data?1:a.data>b.data?-1:b.id-a.id).map(o=>{const c=cred(o);
   const t={fora:'Pedido de 2026: não gera cashback.',cancelado:'Cashback cancelado junto com o pedido.',zero:'Pago todo com cashback: não gera cashback.',usado:c.u&&`Cashback de ${R(c.valor)} usado no pedido T-${c.u.id}.`,aguardando:`Cashback de ${R(c.valor)} é liberado após o pagamento e a entrega.`,vencido:c.vence&&`Cashback de ${R(c.valor)} venceu em ${BR(c.vence)}.`,livre:c.vence&&`Cashback de ${R(c.valor)} disponível até ${BR(c.vence)}.`}[c.st];
@@ -254,11 +261,12 @@ function abrir(a){aba=a;tela()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.av){S.hoje=mais(S.hoje,+d.av);tela()}
  else if(d.cen){aba=d.cen==='vence'||d.cen==='canc'?'bast':'cliente';novo(CEN[d.cen]());document.querySelector('.abas').scrollIntoView({block:'start'})}
+ else if(d.env){S.env[d.env]=true;tela()}
  else if('cup' in d){usa=d.cup||null;resumo()}
  else if(d.aba)abrir(d.aba);
  else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);b.parentNode.querySelector('span').textContent=q[n];resumo()}
  else if(d.a){const o=S.peds.find(x=>x.id===+d.id);if(d.a==='ent')o.ent=S.hoje;else o[d.a]=true;tela()}
- else if('copia' in d){const t=b.previousElementSibling.textContent,ok=()=>{b.textContent='Mensagem copiada'},no=()=>{b.textContent='Selecione o texto acima para copiar'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}
+ else if('copia' in d){const t=b.closest('.cx').querySelector('.msg').textContent,ok=()=>{b.textContent='Mensagem copiada'},no=()=>{b.textContent='Selecione o texto acima para copiar'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}
  else if(b.id==='outro'){$('feito').hidden=true;$('loja').hidden=false;tela()}
  else if(b.id==='verbast'){abrir('bast');document.querySelector('.abas').scrollIntoView({block:'start'})}
  else if(b.id==='fazer'){
