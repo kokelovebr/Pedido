@@ -78,6 +78,16 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .selos{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:none}
 .selo{font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;line-height:1;white-space:nowrap}
 .s-ok{background:var(--v);color:var(--c)}.s-be{background:#F3E6CC;color:#6B4C22}.s-te{background:#9C4A2F;color:#fff}.s-ci{background:#E9E5DA;color:#5C5B49}
+.pc input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--l);border-radius:12px;background:#FFFDF8;color:var(--t);margin:6px 0 6px}
+.pc details{border-top:1px solid var(--l)}.pc details:first-child{border:0}
+.pc summary{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer;list-style:none}.pc summary::-webkit-details-marker{display:none}
+.pc summary .q{flex:1;min-width:0}.pc summary .q b{font-size:15px;color:var(--t)}.pc summary .q small{display:block;font-size:13px;color:var(--s);margin-top:2px;line-height:1.4}
+.pc summary .v{font-size:16px;font-weight:700;color:var(--v);white-space:nowrap}.pc summary .v.z{color:var(--s);font-weight:500}
+.pc summary svg{flex:none;color:var(--v);transition:transform .2s}.pc details[open] summary svg{transform:rotate(180deg)}
+.ext{background:var(--c2);border-radius:14px;padding:4px 14px 10px;margin-bottom:14px}
+.ext .mv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--l);font-size:14px;line-height:1.4}
+.ext .mv small{display:block;font-size:13px;color:var(--s)}.ext .mv>b{white-space:nowrap}.ext .mv.off>b{color:var(--s);text-decoration:line-through;font-weight:500}
+.ext .ln{padding:3px 0}.ext .mv+.ln{padding-top:11px}
 .cred{border-top:1px solid var(--l);margin-top:12px;padding-top:12px;font-size:14px;line-height:1.45}
 .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -101,7 +111,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
   <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com cashback</button><button class="btn claro" data-cen="vence">Cashback vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button></div>
 </div>
 
-<div class="abas" role="tablist"><button role="tab" data-aba="cliente">Cliente</button><button role="tab" data-aba="bast">Bastidores</button><button role="tab" data-aba="regras">Regras</button></div>
+<div class="abas" role="tablist"><button role="tab" data-aba="cliente">Cliente</button><button role="tab" data-aba="bast">For Team</button><button role="tab" data-aba="regras">Regras</button></div>
 
 <main id="cliente" role="tabpanel">
   <div class="sec">Quem está comprando</div>
@@ -119,6 +129,8 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 
 <main id="bast" role="tabpanel" hidden>
   <div class="sec">Resumo do programa</div><div class="num" id="num"></div>
+  <div class="sec">Cashback por cliente</div>
+  <div class="cx pc"><label for="busca" class="peq">Buscar por nome ou código</label><input id="busca" type="search" autocomplete="off" placeholder="Ex.: Ana ou KL-T1"><div id="porcli"></div></div>
   <div class="sec">Avisar que vai vencer</div><div id="avisos"></div>
   <div class="sec">Pedidos</div><div id="peds"></div>
 </main>
@@ -144,7 +156,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 /* ===== Regras: mude aqui ===== */
 const REG={inicio:'2027-01-04',pct:10,dias:90,minimo:6590,avisar:15,aumento:1.10};
 const PROD=KL_PRODUTOS.map(p=>({nome:p.nome,foto:p.foto,preco:Math.floor(+(p.atual*REG.aumento).toFixed(2))*100+90})); // centavos, final ,90
-const CLI={a:{nome:'Ana',tipo:'Cliente nova'},b:{nome:'Bia',tipo:'Já comprou em 2026'}};
+const CLI={a:{nome:'Ana',cod:'KL-T1',tipo:'Cliente nova'},b:{nome:'Bia',cod:'KL-T2',tipo:'Já comprou em 2026'},c:{nome:'Caio',cod:'KL-T3',team:true},d:{nome:'Dora',cod:'KL-T4',team:true}};
 const $=i=>document.getElementById(i), R=c=>'R$\u00a0'+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.');
 const BR=d=>d.split('-').reverse().join('/');
 const mais=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
@@ -155,11 +167,12 @@ let S, q={}, usa='auto', aba='cliente', aplicado=null;
 
 const ped=(id,cli,data,itens,x)=>Object.assign({id,cli,data,itens:itens.map(([nome,qtd])=>({nome,qtd,preco:P(nome).preco})),usou:null,desc:0,pago:false,ent:null,canc:false},x);
 function base(){const o=ped(1,'b','2026-12-14',[['Orquídea',1]],{pago:true,ent:'2026-12-21'});o.itens[0].preco=12990;return{hoje:REG.inicio,cli:'a',peds:[o]}}
+const outros=s=>{s.peds.push(ped(4,'c','2027-01-12',[['Bromélia',1]],{pago:true,ent:'2027-01-19'}),ped(5,'d','2027-01-18',[['Espadinha',1]],{pago:true}));return s};
 const CEN={
  zero:()=>base(),
- volta:()=>{const s=base();s.hoje='2027-02-10';s.peds.push(ped(2,'a','2027-01-05',[['Orquídea',1]],{pago:true,ent:'2027-01-12'}));return s},
- vence:()=>{const s=base();s.hoje='2027-04-02';s.peds.push(ped(2,'a','2027-01-05',[['Antúrio',2]],{pago:true,ent:'2027-01-12'}));return s},
- canc:()=>{const s=base();s.hoje='2027-02-20';s.peds.push(ped(2,'a','2027-01-05',[['Orquídea',1]],{pago:true,ent:'2027-01-12'}),ped(3,'a','2027-02-10',[['Bromélia',1]],{pago:true,ent:'2027-02-17',usou:2,desc:1429}));return s}
+ volta:()=>{const s=base();s.hoje='2027-02-10';s.peds.push(ped(2,'a','2027-01-05',[['Orquídea',1]],{pago:true,ent:'2027-01-12'}));return outros(s)},
+ vence:()=>{const s=base();s.hoje='2027-04-02';s.peds.push(ped(2,'a','2027-01-05',[['Antúrio',2]],{pago:true,ent:'2027-01-12'}));return outros(s)},
+ canc:()=>{const s=base();s.hoje='2027-02-20';s.peds.push(ped(2,'a','2027-01-05',[['Orquídea',1]],{pago:true,ent:'2027-01-12'}),ped(3,'a','2027-02-10',[['Bromélia',1]],{pago:true,ent:'2027-02-17',usou:2,desc:1429}));return outros(s)}
 };
 /* ===== Cálculo: o cashback nasce sempre do pedido, nada é digitado à mão ===== */
 const sub=o=>o.itens.reduce((t,i)=>t+i.qtd*i.preco,0);
@@ -180,7 +193,7 @@ function tela(){
  $('hoje').textContent=BR(S.hoje);
  document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===aba));
  ['cliente','bast','regras'].forEach(i=>$(i).hidden=i!==aba);
- $('clis').innerHTML=Object.entries(CLI).map(([k,c])=>`<label class="cli"><input type="radio" name="cli" value="${k}" ${S.cli===k?'checked':''}><span><b>${c.nome}</b><small>${c.tipo}</small></span></label>`).join('');
+ $('clis').innerHTML=Object.entries(CLI).filter(([,c])=>!c.team).map(([k,c])=>`<label class="cli"><input type="radio" name="cli" value="${k}" ${S.cli===k?'checked':''}><span><b>${c.nome}</b><small>${c.tipo}</small></span></label>`).join('');
  $('prods').innerHTML=PROD.map((p,i)=>`<div class="prod"><img src="../assets/fotos/${p.foto}" alt="" loading="lazy" width="64" height="64"><div class="tx"><h3>${p.nome}</h3><div class="pr">${R(p.preco)}</div><div class="cb">Cashback ${R(Math.round(p.preco*REG.pct/100))}</div></div><div class="qtd"><button data-q="${i}" data-d="-1" aria-label="Menos ${p.nome}">−</button><span>${q[p.nome]||0}</span><button data-q="${i}" data-d="1" aria-label="Mais ${p.nome}">+</button></div></div>`).join('');
  resumo(); bastidores();
 }
@@ -216,13 +229,27 @@ function bastidores(){
  $('num').innerHTML=[['Disponível','livre'],['A liberar','aguardando'],['Usado','usado'],['Vencido','vencido']].map(([t,s])=>`<div><small>${t}</small><b>${som(s)}</b></div>`).join('');
  const av=cs.filter(c=>c.st==='livre'&&dif(S.hoje,c.vence)<=REG.avisar);
  $('avisos').innerHTML=av.length?av.map(c=>`<div class="cx"><p><b>${CLI[c.o.cli].nome}</b>: ${R(c.valor)} ${dif(S.hoje,c.vence)?(dif(S.hoje,c.vence)===1?'vence em 1 dia':'vencem em '+dif(S.hoje,c.vence)+' dias'):'vencem hoje'}</p><div class="msg">Oi, ${CLI[c.o.cli].nome}! 🌿 Seu cashback de ${R(c.valor)} na Kokelove vale até ${BR(c.vence)}. Quer escolher a próxima kokedama? kokelovebrasil.com.br</div><button class="btn claro" data-copia>Copiar mensagem</button></div>`).join(''):`<div class="cx"><p class="peq">Ninguém para avisar. O aviso aparece ${REG.avisar} dias antes de o cashback vencer.</p></div>`;
- $('peds').innerHTML=S.peds.slice().reverse().map(o=>{const c=cred(o);
+ porCliente();
+ $('peds').innerHTML=S.peds.slice().sort((a,b)=>a.data<b.data?1:a.data>b.data?-1:b.id-a.id).map(o=>{const c=cred(o);
   const t={fora:'Pedido de 2026: não gera cashback.',cancelado:'Cashback cancelado junto com o pedido.',zero:'Pago todo com cashback: não gera cashback.',usado:c.u&&`Cashback de ${R(c.valor)} usado no pedido T-${c.u.id}.`,aguardando:`Cashback de ${R(c.valor)} é liberado após o pagamento e a entrega.`,vencido:c.vence&&`Cashback de ${R(c.valor)} venceu em ${BR(c.vence)}.`,livre:c.vence&&`Cashback de ${R(c.valor)} disponível até ${BR(c.vence)}.`}[c.st];
   const orig=o.usou&&S.peds.find(x=>x.id===o.usou);
   return `<div class="cx"><div class="ph"><div><b>T-${o.id} · ${CLI[o.cli].nome}</b><p class="peq">${BR(o.data)}<br>${o.itens.map(i=>i.qtd+'× '+i.nome).join(', ')}<br>${o.desc?`${R(sub(o))} − ${R(o.desc)} de cashback = <b style="font-size:inherit">${R(sub(o)-o.desc)}</b>`:`Total ${R(sub(o))}`}</p></div><div class="selos">${o.canc?'<span class="selo s-ci">Cancelado</span>':`<span class="selo ${o.pago?'s-ok':'s-be'}">${o.pago?'Pago':'A pagar'}</span><span class="selo ${o.ent?'s-ok':'s-te'}">${o.ent?'Entregue':'Falta entregar'}</span>`}</div></div>
   <div class="cred">${t}${o.canc&&orig?` O cashback de ${R(cred(orig).valor)} que ele usou ${({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]?({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]+BR(cred(orig).vence):'voltou e já foi usado em outro pedido'}.`:''}${o.canc&&c.u?` Atenção: ele já tinha sido usado no pedido T-${c.u.id}.`:''}</div>
   ${o.canc||o.data<REG.inicio?'':`<div class="ac">${o.pago?'':`<button class="btn" data-a="pago" data-id="${o.id}">Marcar pago</button>`}${o.ent?'':`<button class="btn" data-a="ent" data-id="${o.id}">Marcar entregue</button>`}<button class="btn claro" data-a="canc" data-id="${o.id}">${o.ent?'Devolver':'Cancelar'}</button></div>`}</div>`}).join('');
 }
+/* extrato de cada cliente: cada linha é o cashback de um pedido e o que aconteceu com ele */
+let aberto={};
+function porCliente(){
+ const alvo=$('busca').value.trim().toLowerCase();
+ const L=Object.entries(CLI).map(([k,c])=>{const cs=creds(k).sort((a,b)=>a.o.data<b.o.data?1:-1),t=st=>cs.filter(x=>x.st===st).reduce((s,x)=>s+x.valor,0),lv=cs.filter(x=>x.st==='livre').sort((a,b)=>a.vence<b.vence?-1:1);return{k,c,cs,t,lv,s:t('livre')}})
+  .filter(x=>x.cs.length&&(!alvo||(x.c.nome+' '+x.c.cod).toLowerCase().includes(alvo))).sort((a,b)=>b.s-a.s||a.c.nome.localeCompare(b.c.nome));
+ $('porcli').innerHTML=L.map(x=>`<details data-cli="${x.k}" ${aberto[x.k]?'open':''}><summary><span class="q"><b>${x.c.nome}</b><small>${x.c.cod} · ${x.lv.length?'vence em '+BR(x.lv[0].vence):x.t('aguardando')?'a liberar '+R(x.t('aguardando')):'sem cashback agora'}</small></span><span class="v ${x.s?'':'z'}">${R(x.s)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ext">`+
+  x.cs.map(c=>{const f={livre:c.vence&&'Disponível até '+BR(c.vence),usado:c.u&&'Usado no pedido T-'+c.u.id+', em '+BR(c.u.data),aguardando:'A liberar: falta '+[!c.o.pago&&'pagamento',!c.o.ent&&'entrega'].filter(Boolean).join(' e '),vencido:c.vence&&'Venceu em '+BR(c.vence),cancelado:'Pedido cancelado',fora:'Compra de 2026: não gera cashback',zero:'Pago todo com cashback'}[c.st];const nada=c.st==='fora'||c.st==='zero';
+   return `<div class="mv ${c.st==='vencido'||c.st==='cancelado'?'off':''}"><span>Pedido T-${c.o.id} · ${BR(c.o.data)}<small>${f}</small></span><b>${nada?'—':'+ '+R(c.valor)}</b></div>`}).join('')+
+  [['Já usado','usado'],['Vencido','vencido'],['A liberar','aguardando']].filter(([,s])=>x.t(s)).map(([n,s])=>`<div class="ln"><span>${n}</span><span>${R(x.t(s))}</span></div>`).join('')+`<div class="ln d"><span>Disponível</span><span>${R(x.s)}</span></div></div></details>`).join('')||'<p class="peq" style="padding-top:6px">Nenhum cliente encontrado.</p>';
+}
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.cli;if(k)aberto[k]=e.target.open},true);
+$('busca').addEventListener('input',porCliente);
 function abrir(a){aba=a;tela()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.av){S.hoje=mais(S.hoje,+d.av);tela()}
@@ -238,7 +265,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const it=cart(),s=it.reduce((t,i)=>t+i.qtd*i.preco,0),c=aplicado,id=Math.max(...S.peds.map(o=>o.id))+1;
   const o={id,cli:S.cli,data:S.hoje,itens:it,usou:c?c.o.id:null,desc:c?Math.min(c.valor,s):0,pago:false,ent:null,canc:false};
   S.peds.push(o);q={};usa='auto';
-  $('feito').innerHTML=`<div class="cx" style="margin-top:12px"><h2>Pedido T-${id} recebido!</h2><div style="margin-top:10px">${conta(it,s,o.desc)}</div><div class="ganha">Depois do pagamento e da entrega, ${CLI[S.cli].nome} ganha ${R(cred(o).valor)} de cashback.</div><div class="ac"><button class="btn" id="verbast">Ver nos Bastidores</button><button class="btn claro" id="outro">Fazer outro pedido</button></div></div>`;
+  $('feito').innerHTML=`<div class="cx" style="margin-top:12px"><h2>Pedido T-${id} recebido!</h2><div style="margin-top:10px">${conta(it,s,o.desc)}</div><div class="ganha">Depois do pagamento e da entrega, ${CLI[S.cli].nome} ganha ${R(cred(o).valor)} de cashback.</div><div class="ac"><button class="btn" id="verbast">Ver no For Team</button><button class="btn claro" id="outro">Fazer outro pedido</button></div></div>`;
   $('feito').hidden=false;$('loja').hidden=true;tela();$('saldo').scrollIntoView({block:'start'});$('feito').focus({preventScroll:true})}
 });
 document.addEventListener('change',e=>{if(e.target.name==='cli'){S.cli=e.target.value;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
