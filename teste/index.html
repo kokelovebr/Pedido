@@ -124,7 +124,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
   <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com cashback</button><button class="btn claro" data-cen="vence">Cashback vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button></div>
 </div>
 
-<div class="abas" role="tablist"><button role="tab" data-aba="cliente">Loja</button><button role="tab" data-aba="conta">Conta</button><button role="tab" data-aba="bast">For Team</button><button role="tab" data-aba="regras">Regras</button></div>
+<div class="abas" role="tablist"><button role="tab" data-aba="cliente">Loja</button><button role="tab" data-aba="conta">Conta</button><button role="tab" data-aba="bast">Team</button><button role="tab" data-aba="regras">Regras</button></div>
 
 <main id="cliente" role="tabpanel">
   <div class="sec">Quem está comprando</div>
@@ -330,7 +330,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const it=cart(),s=it.reduce((t,i)=>t+i.qtd*i.preco,0),c=aplicado,id=Math.max(...S.peds.map(o=>o.id))+1;
   const o={id,cli:S.cli,data:S.hoje,itens:it,usou:c?c.o.id:null,desc:c?Math.min(c.valor,s):0,pago:false,ent:null,canc:false};
   S.peds.push(o);q={};usa='auto';
-  $('feito').innerHTML=`<div class="cx" style="margin-top:12px"><h2>Pedido T-${id} recebido!</h2><div style="margin-top:10px">${conta(it,s,o.desc)}</div><div class="ganha">Depois do pagamento e da entrega, ${CLI[S.cli].nome} ganha ${R(cred(o).valor)} de cashback.</div><div class="ac"><button class="btn" id="verbast">Ver no For Team</button><button class="btn claro" id="outro">Fazer outro pedido</button></div></div>`;
+  $('feito').innerHTML=`<div class="cx" style="margin-top:12px"><h2>Pedido T-${id} recebido!</h2><div style="margin-top:10px">${conta(it,s,o.desc)}</div><div class="ganha">Depois do pagamento e da entrega, ${CLI[S.cli].nome} ganha ${R(cred(o).valor)} de cashback.</div><div class="ac"><button class="btn" id="verbast">Ver no Team</button><button class="btn claro" id="outro">Fazer outro pedido</button></div></div>`;
   $('feito').hidden=false;$('loja').hidden=true;tela();$('saldo').scrollIntoView({block:'start'});$('feito').focus({preventScroll:true})}
 });
 document.addEventListener('change',e=>{if(e.target.name==='cli'){S.cli=e.target.value;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
