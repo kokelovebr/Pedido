@@ -165,15 +165,15 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .top .entrar{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--v);text-decoration:none;min-height:44px;white-space:nowrap}
 .top .entrar:hover{text-decoration:underline;text-underline-offset:3px}
 .top .entrar svg{flex:none}.top .entrar span{max-width:72px;overflow:hidden;text-overflow:ellipsis}
-.top .entrar .cel{display:none}
 /* o coração depois do "Fazer pedido" abre o painel da equipe */
 .top .coracao{display:grid;place-items:center;width:34px;height:44px;flex:none;margin:0 -6px 0 -4px}.top .coracao img{width:22px;height:auto;opacity:.42;transition:opacity .2s}.top .coracao:hover img{opacity:.75}
 @media (min-width:1141px){.top .w{gap:14px}.top nav{gap:0}.top nav a{padding:8px 9px;font-size:13.5px}}
 @media (max-width:480px){.top .w{padding:0 10px 0 16px;gap:8px}.top>.w>a:first-child img{height:26px}.top .coracao{margin:0}
- .top .entrar.on span{display:none}.top .entrar.on .cel{display:inline}
 }
-@media (max-width:379px){.top .w{padding:0 8px 0 14px}.top .entrar span,.top .entrar.on .cel{display:none}.top .entrar{min-width:40px;justify-content:center}}
-@media (max-width:339px){.top .w{gap:4px;padding:0 6px 0 12px}.top>.w>a:first-child img{height:24px}.top .btn{padding:10px 11px;font-size:13px}.top .coracao{width:30px}}
+@media (max-width:379px){.top .w{padding:0 8px 0 14px}.top .entrar:not(.on) span{display:none}.top .entrar{min-width:40px;justify-content:center}.top .entrar.on{font-size:13px}.top .entrar.on span{max-width:54px}}
+/* conectado: em telas estreitas, o nome ocupa o lugar do ícone */
+@media (max-width:409px){.top .entrar.on svg{display:none}}
+@media (max-width:339px){.top .entrar.on svg{display:block}.top .entrar.on span{display:none}.top .w{gap:4px;padding:0 6px 0 12px}.top>.w>a:first-child img{height:24px}.top .btn{padding:10px 11px;font-size:13px}.top .coracao{width:30px}}
 </style><script src="/assets/track.js?v=1" defer></script>
 </head><body>
 
@@ -184,7 +184,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
   <a class="btn" href="pedido/">Fazer pedido</a>
   <a class="coracao" href="painel/" rel="nofollow" aria-label="Equipe Kokelove"><img src="assets/coracao.png" alt="" width="24" height="24"></a>
 </div></header>
-<script>try{const c=JSON.parse(localStorage.getItem("kl_cliente")||"null");if(c&&c.email){const a=document.getElementById("entrar"),n=String(c.nome||"").trim().split(/\s+/)[0];a.querySelector("span").textContent=n?(n===n.toUpperCase()?n[0]+n.slice(1).toLowerCase():n):"Minha conta";a.querySelector("span").insertAdjacentHTML("afterend","<span class=cel>Conta</span>");a.classList.add("on");a.setAttribute("aria-label","Minha conta")}else document.getElementById("entrar").setAttribute("aria-label","Entrar na minha conta")}catch(e){}</script>
+<script>try{const c=JSON.parse(localStorage.getItem("kl_cliente")||"null");if(c&&c.email){const a=document.getElementById("entrar"),n=String(c.nome||"").trim().split(/\s+/)[0];a.querySelector("span").textContent=n?(n===n.toUpperCase()?n[0]+n.slice(1).toLowerCase():n):"Minha conta";a.classList.add("on");a.setAttribute("aria-label","Minha conta")}else document.getElementById("entrar").setAttribute("aria-label","Entrar na minha conta")}catch(e){}</script>
 <a class="aviso-promo so-promo" href="pedido/" hidden><span class="hand">Encomendas de Natal abertas!</span> <span>Kokedamas com preços especiais da Promo Festas.</span> <i>Fazer pedido &rarr;</i></a>
 
 <main>
