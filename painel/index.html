@@ -290,7 +290,7 @@ function desenhar(){
   const dias=[];for(let i=29;i>=0;i--){const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-i);const k=new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
     const v=DADOS.visitas.filter(x=>x[6]==='visita'&&x[0].slice(0,10)===k).length;dias.push({v:v,r:v,l:i%5===0?dBR(k):'',t:dBR(k)+': '+v+' visitas'})}
   barras('gVis',dias);
-  const nomePag=p=>({'/':'Página inicial','/pedido/':'Fazer pedido','/kids/':'Kokelove for Kids','/turma/':'Turma do Kokelovio','/quem-somos/':'Quem somos','/siga/':'Siga (QR da embalagem)','/bazar/':'Bazar','/bazar/compra/':'Bazar: compra'}[p.endsWith('/')||p.includes('.')?p:p+'/']||p);
+  const nomePag=p=>({'/':'Página inicial','/pedido/':'Fazer pedido','/conta/':'Minha conta','/kids/':'Kokelove for Kids','/turma/':'Turma do Kokelovio','/quem-somos/':'Quem somos','/siga/':'Siga (QR da embalagem)','/bazar/':'Bazar','/bazar/compra/':'Bazar: compra'}[p.endsWith('/')||p.includes('.')?p:p+'/']||p);
   lista('lPag',conta(vis,v=>nomePag(String(v[1]||'/'))).slice(0,8),v=>v+(v===1?' visita':' visitas'));
   const nomeOrig=o=>({'(direto)':'Direto (link, QR Code ou digitado)','(navegação no site)':'Dentro do próprio site','instagram.com':'Instagram','l.instagram.com':'Instagram','facebook.com':'Facebook','m.facebook.com':'Facebook','lm.facebook.com':'Facebook','l.facebook.com':'Facebook','google.com':'Google','google.com.br':'Google'}[o]||o);
   lista('lOrig',conta(vis.filter(v=>v[2]!=='(navegação no site)'),v=>nomeOrig(String(v[2]||'(direto)'))).slice(0,8),v=>v+(v===1?' visita':' visitas'));

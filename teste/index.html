@@ -4,7 +4,7 @@
 <title>Kokelove · Ambiente de teste do cashback</title>
 <link rel="icon" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/base.css?v=9">
-<!-- AMBIENTE DE TESTE: não carrega track.js nem config.js e não envia nada. Tudo fica no aparelho (localStorage kl_teste). -->
+<!-- AMBIENTE DE TESTE: não carrega track.js nem config.js e não envia nada. Tudo fica no aparelho (localStorage kl_teste_cashback). -->
 <style>
 [hidden]{display:none!important}
 .faixa{background:#9C4A2F;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px 16px;line-height:1.35}
@@ -202,7 +202,7 @@ const creds=cli=>S.peds.filter(o=>!cli||o.cli===cli).map(cred);
 const livres=cli=>creds(cli).filter(c=>c.st==='livre').sort((a,b)=>a.vence<b.vence?-1:1);
 const cart=()=>PROD.filter(p=>q[p.nome]).map(p=>({nome:p.nome,qtd:q[p.nome],preco:p.preco}));
 
-function salvar(){try{localStorage.setItem('kl_teste',JSON.stringify(S))}catch(e){}}
+function salvar(){try{localStorage.setItem('kl_teste_cashback',JSON.stringify(S))}catch(e){}}
 function novo(s){S=s;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
 
 function tela(){
@@ -335,7 +335,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 document.addEventListener('change',e=>{if(e.target.name==='cli'){S.cli=e.target.value;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
  if(e.target.name==='usa'){usa=+e.target.value;resumo()}});
-try{S=JSON.parse(localStorage.getItem('kl_teste'))}catch(e){}
+try{S=JSON.parse(localStorage.getItem('kl_teste_cashback'))}catch(e){}
 if(!S||!Array.isArray(S.peds)||!S.peds.length)S=base();
 tela();
 </script></body></html>

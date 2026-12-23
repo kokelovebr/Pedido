@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kokelove · Minha conta</title>
+<meta name="description" content="Entre na sua conta Kokelove com seu e-mail.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/base.css?v=9">
+<style>
+[hidden]{display:none!important}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 60px}
+.topo{padding:14px 0 0;font-size:13px;font-weight:600}
+.topo a{color:var(--v);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+header{text-align:center;padding:18px 0}
+header img{height:46px;width:auto;margin:0 auto}
+.cx{background:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 1px 0 var(--l);margin-bottom:12px}
+h1{font-family:Caveat;font-weight:700;font-size:38px;line-height:1;color:var(--v);overflow-wrap:anywhere}
+#ola{outline:none}
+.cx p{font-size:15px;line-height:1.5}
+.cx h1+p{margin-top:10px}
+label{display:block;font-size:14px;font-weight:700;margin:20px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--l);border-radius:12px;background:#FFFDF8;color:var(--t)}
+input:focus{outline:none;border-color:var(--v)}
+#codigo{text-align:center;letter-spacing:7px;font-size:22px;font-weight:700}
+.btn.g{width:100%;margin-top:14px;min-height:50px;font-size:16px}
+.erro{background:#F7E1D8;color:#8A3B22;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;line-height:1.45;margin-top:12px}
+.erro a{color:inherit}
+.lks{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:12px}
+.lk{border:0;background:none;padding:4px 0;min-height:40px;font:inherit;font-size:14px;font-weight:700;color:var(--v);text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center}
+.nota{font-size:13.5px!important;color:var(--s);margin-top:12px}
+.fora{text-align:center;padding:6px 12px;font-size:14px;line-height:1.5;color:var(--s)}.fora a{font-weight:700;color:var(--v)}
+.sec{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--v);margin:24px 0 12px}
+dl{display:grid;gap:14px}
+dt{font-size:13px;color:var(--s)}dd{font-size:15px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;margin-top:2px}
+.sig{text-align:center;font-family:Caveat;font-weight:700;font-size:23px;color:var(--v);margin-top:26px}
+</style><script src="/assets/track.js?v=1" defer></script>
+</head><body>
+<div class="wrap">
+  <div class="topo"><a href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Início</a></div>
+  <header><img src="../assets/logo.png" alt="kokelove" width="193" height="46"></header>
+  <main>
+    <form class="cx" id="pEmail" hidden novalidate>
+      <h1>Minha conta</h1>
+      <p>Entre com o e-mail que você usou no pedido. Não precisa de senha: enviamos um código.</p>
+      <label for="email">Seu e-mail</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="voce@email.com">
+      <div class="erro" role="alert" hidden></div>
+      <button class="btn g">Enviar código</button>
+    </form>
+    <p class="fora" id="primeira" hidden>É sua primeira compra? <a href="../pedido/">Faça seu pedido</a> e sua conta é criada junto.</p>
+
+    <form class="cx" id="pCodigo" hidden novalidate>
+      <h1>Confira seu e-mail</h1>
+      <p>Enviamos um código de 6 números para <b id="para"></b></p>
+      <label for="codigo">Código</label>
+      <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+      <div class="erro" role="alert" hidden></div>
+      <button class="btn g">Entrar</button>
+      <p class="nota">Não chegou? Veja também a caixa de spam.</p>
+      <div class="lks"><button class="lk" type="button" id="reenviar">Enviar outro código</button><button class="lk" type="button" id="trocar">Trocar e-mail</button></div>
+    </form>
+
+    <section id="dentro" hidden>
+      <div class="cx"><h1 tabindex="-1" id="ola"></h1><p>Que bom ter você por aqui. No próximo pedido, seus dados já aparecem preenchidos.</p><a class="btn g" href="../pedido/">Fazer um pedido</a></div>
+      <div class="sec">Meus dados</div>
+      <div class="cx"><dl id="dados"></dl><p class="nota">Mudou alguma coisa? Atualize em “Editar dados” no seu próximo pedido ou <a id="zap" target="_blank" rel="noopener" style="font-weight:700;color:var(--v)">fale com a gente</a>.</p></div>
+      <div style="text-align:center"><button class="lk" type="button" id="sair">Sair deste aparelho</button></div>
+    </section>
+  </main>
+  <div class="sig">Your piece of Love &amp; Nature.</div>
+</div>
+<script src="../assets/config.js?v=3"></script>
+<script>
+/* Login por código no e-mail. Usa as mesmas ações da página de pedido (codigo / entrar)
+   e guarda o cliente no mesmo lugar (kl_cliente), para o pedido já abrir preenchido. */
+const CHAVE='kl_cliente', $=i=>document.getElementById(i);
+const post=o=>fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
+let email='';
+function tela(id,foco){['pEmail','pCodigo','dentro'].forEach(x=>$(x).hidden=x!==id);$('primeira').hidden=id!=='pEmail';document.querySelectorAll('.erro').forEach(e=>e.hidden=true);if(foco)$(foco).focus()}
+function erro(id,t,link){const e=$(id).querySelector('.erro');e.textContent=t;if(link){const a=document.createElement('a');a.href='../pedido/';a.textContent=link;e.append(' ',a)}e.hidden=false}
+function ocupado(id,t){const b=$(id).querySelector('.btn');if(t){b.dataset.t=b.dataset.t||b.textContent;b.textContent=t;b.disabled=true}else{b.textContent=b.dataset.t||b.textContent;b.disabled=false}}
+const zap=n=>{const d=String(n||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:String(n||'')};
+const nome=s=>{const p=String(s||'').trim().split(/\s+/)[0]||'';return p===p.toUpperCase()?p.charAt(0)+p.slice(1).toLowerCase():p};
+function mostra(c,foco){
+ $('ola').textContent='Oi'+(nome(c.nome)?', '+nome(c.nome):'')+'!';
+ const d=$('dados');d.textContent='';
+ [['Nome',c.nome],['WhatsApp',zap(c.zap)],['E-mail',c.email],['Endereço',[c.end,c.bairro,c.cidade].filter(Boolean).join(', ')]].filter(x=>x[1]).forEach(([t,v])=>{const l=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t;b.textContent=v;l.append(a,b);d.append(l)});
+ tela('dentro',foco&&'ola');
+}
+function pedir(de){
+ ocupado(de,'Enviando…');
+ return post({acao:'codigo',email}).then(r=>{ocupado(de);
+  if(r&&r.novo){tela('pEmail','email');erro('pEmail','Não encontramos esse e-mail. Confira se é o mesmo do pedido. Se for sua primeira compra,','faça seu pedido.');return}
+  if(r&&r.erro==='limite'){erro(de,'Muitas tentativas. Espere alguns minutos e tente de novo.');return}
+  if(!r||!r.ok)throw 0;
+  $('para').textContent=email;$('codigo').value='';tela('pCodigo','codigo');
+ }).catch(()=>{ocupado(de);erro(de,'Não conseguimos enviar agora. Tente de novo em instantes.')});
+}
+$('pEmail').onsubmit=e=>{e.preventDefault();email=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){erro('pEmail','Confira o e-mail.');$('email').focus();return}pedir('pEmail')};
+$('reenviar').onclick=()=>pedir('pCodigo');
+$('trocar').onclick=()=>tela('pEmail','email');
+let indo=false;
+function entrar(){
+ if(indo)return;const c=$('codigo').value.replace(/\D/g,'');
+ if(c.length!==6){erro('pCodigo','O código tem 6 números.');return}
+ indo=true;ocupado('pCodigo','Entrando…');
+ post({acao:'entrar',email,codigo:c}).then(r=>{indo=false;ocupado('pCodigo');
+  if(r&&r.ok&&r.cliente){try{localStorage.setItem(CHAVE,JSON.stringify(r.cliente))}catch(e){}mostra(r.cliente,true);return}
+  erro('pCodigo',r&&r.erro==='expirou'?'O código expirou. Peça outro.':r&&r.erro==='limite'?'Muitas tentativas. Espere alguns minutos e tente de novo.':'Código incorreto. Confira e tente de novo.');$('codigo').focus();
+ }).catch(()=>{indo=false;ocupado('pCodigo');erro('pCodigo','Não conseguimos entrar agora. Tente de novo em instantes.')});
+}
+$('pCodigo').onsubmit=e=>{e.preventDefault();entrar()};
+$('codigo').addEventListener('input',()=>{if($('codigo').value.replace(/\D/g,'').length===6)entrar()});
+$('sair').onclick=()=>{try{localStorage.removeItem(CHAVE)}catch(e){}$('email').value='';tela('pEmail','email')};
+$('zap').href='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Quero atualizar meus dados.');
+let salvo=null;try{salvo=JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){}
+salvo&&salvo.email?mostra(salvo):tela('pEmail');
+</script></body></html>
