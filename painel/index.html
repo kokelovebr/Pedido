@@ -20,6 +20,7 @@ header.top .sp{flex:1}
 .login p{color:var(--s);font-size:14px;line-height:1.5;margin-bottom:16px}
 .login input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--l);font:inherit;font-size:16px;margin-bottom:10px;background:#fff;text-align:center}
 .login .btn{width:100%}
+.login .ver{position:relative}.login .ver input{padding:13px 84px}.login .ver button{position:absolute;right:4px;top:2px;height:44px;padding:0 12px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--v);cursor:pointer}
 .msg{font-size:13px;margin-top:10px;color:#9b3b22;min-height:18px}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .filtros button{border:1.5px solid var(--l);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--t);cursor:pointer}
@@ -89,10 +90,11 @@ td.n{white-space:nowrap;font-weight:700}
   <p>Entre com o e-mail e a senha do painel.</p>
   <form id="lForm" autocomplete="on">
     <input id="lEmail" type="email" name="email" placeholder="e-mail" autocomplete="username" value="kokelove.br@gmail.com" required>
-    <input id="lSenha" type="password" name="password" placeholder="senha" autocomplete="current-password" required>
+    <div class="ver"><input id="lSenha" type="password" name="password" placeholder="senha" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" id="lVer">Mostrar</button></div>
     <button class="btn" id="lBtn" type="submit">Entrar</button>
   </form>
-  <div class="msg" id="lMsg"></div>
+  <div class="msg" id="lMsg" role="alert"></div>
+  <p class="mini" style="margin:14px 0 0">Aqui é só para a equipe. Quer entrar como cliente? <a href="/conta/" style="font-weight:700;color:var(--v)">Minha conta</a></p>
 </section>
 
 <section id="telaPainel" hidden>
@@ -188,6 +190,7 @@ let TOKEN=null,DADOS=null,PER='tudo';
 try{TOKEN=localStorage.getItem('kl_painel')}catch(e){}
 
 function telaLogin(){ $('telaPainel').hidden=true; $('telaLogin').hidden=false; try{const e=localStorage.getItem('kl_painel_email');if(e)$('lEmail').value=e}catch(x){} $('lSenha').focus(); }
+$('lVer').onclick=()=>{const i=$('lSenha'),v=i.type==='password';i.type=v?'text':'password';$('lVer').textContent=v?'Ocultar':'Mostrar';i.focus()};
 function msg(t){ $('lMsg').textContent=t||''; }
 $('lForm').onsubmit=e=>{
   e.preventDefault();
@@ -196,7 +199,7 @@ $('lForm').onsubmit=e=>{
   b.disabled=true;b.textContent='Entrando…';msg('');
   post({acao:'painelEntrar',email:email,senha:senha}).then(r=>{
     b.disabled=false;b.textContent='Entrar';
-    if(!r||!r.ok){msg(r&&r.erro==='limite'?'Muitas tentativas. Espere 15 minutos e tente de novo.':'E-mail ou senha incorretos.');return}
+    if(!r||!r.ok){msg(r&&r.erro==='limite'?'Muitas tentativas. Espere 15 minutos e tente de novo.':'E-mail ou senha incorretos. Toque em Mostrar e confira maiúsculas e minúsculas.');return}
     $('lSenha').value='';TOKEN=r.token;try{localStorage.setItem('kl_painel',TOKEN);localStorage.setItem('kl_painel_email',email)}catch(e){}
     carregar();
   }).catch(()=>{b.disabled=false;b.textContent='Entrar';msg('Não conseguimos entrar agora. Tente de novo.')});
@@ -209,12 +212,12 @@ function carregar(){
   if(!TOKEN){telaLogin();return}
   $('atualizado').textContent='Atualizando…';
   post({acao:'painelDados',token:TOKEN}).then(r=>{
-    if(!r||!r.ok){try{localStorage.removeItem('kl_painel')}catch(e){}TOKEN=null;telaLogin();return}
+    if(!r||!r.ok){try{localStorage.removeItem('kl_painel')}catch(e){}TOKEN=null;telaLogin();msg('Seu acesso expirou. Digite a senha de novo.');return}
     DADOS=r;$('telaLogin').hidden=true;$('telaPainel').hidden=false;
     $('atualizado').textContent='Atualizado em '+r.gerado;
     $('aPlan').href=r.planilha||'#';
     desenhar();
-  }).catch(()=>{$('atualizado').textContent='Sem conexão. Tente Atualizar.'; if(!DADOS)telaLogin()});
+  }).catch(()=>{$('atualizado').textContent='Sem conexão. Tente Atualizar.'; if(!DADOS){telaLogin();msg('Sem conexão com a planilha. Espere um pouco e tente de novo.')}});
 }
 
 function inicioPeriodo(){

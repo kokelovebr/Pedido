@@ -95,7 +95,7 @@ function pedir(de){
   $('para').textContent=email;$('codigo').value='';tela('pCodigo','codigo');
  }).catch(()=>{ocupado(de);erro(de,'Não conseguimos enviar agora. Tente de novo em instantes.')});
 }
-$('pEmail').onsubmit=e=>{e.preventDefault();email=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){erro('pEmail','Confira o e-mail.');$('email').focus();return}pedir('pEmail')};
+$('pEmail').onsubmit=e=>{e.preventDefault();email=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){erro('pEmail','Confira o e-mail.');$('email').focus();return}if(email===KL.email){erro('pEmail','Este é o e-mail da equipe. O painel abre pelo coração, no topo do site.');return}pedir('pEmail')};
 $('reenviar').onclick=()=>pedir('pCodigo');
 $('trocar').onclick=()=>tela('pEmail','email');
 let indo=false;
