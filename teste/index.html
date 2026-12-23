@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kokelove · Ambiente de teste do cashback</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/base.css?v=9">
+<!-- AMBIENTE DE TESTE: não carrega track.js nem config.js e não envia nada. Tudo fica no aparelho (localStorage kl_teste). -->
+<style>
+[hidden]{display:none!important}
+.faixa{background:#9C4A2F;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px 16px;line-height:1.35}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 130px}
+header{text-align:center;padding:20px 0 16px}
+header img{height:42px;width:auto;margin:0 auto}
+h1{font-family:Caveat;font-size:38px;line-height:1;color:var(--v);margin-top:10px}
+h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
+.sec{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--v);margin:26px 0 12px}
+.cx{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 0 var(--l)}
+.cx p{font-size:14px;line-height:1.5}
+.peq{font-size:13px!important;color:var(--s);line-height:1.5}
+.btn{font-size:14px;padding:12px 16px;min-height:44px}
+.dt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dt span{font-size:13px;font-weight:600;color:var(--s)}
+.dt b{font-size:20px;color:var(--v)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3 .btn,.g2 .btn{padding:12px 6px}
+.abas{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:999px;padding:4px;margin:16px 0 0}
+.abas button{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--s);min-height:44px;border-radius:999px;cursor:pointer}
+.abas button[aria-selected=true]{background:var(--v);color:var(--c)}
+.cli{display:flex;gap:12px;align-items:center;border:1.5px solid var(--l);border-radius:14px;padding:12px 14px;margin-top:8px;cursor:pointer;font-size:14px;line-height:1.4;background:#fff}
+.cli:first-child{margin-top:0}
+.cli input{width:20px;height:20px;flex:none;accent-color:var(--v)}
+.cli b{display:block}.cli small{font-size:13px;color:var(--s)}
+.cli:has(input:checked){border-color:var(--v);background:#FBFAF4}
+.cli.off{opacity:.6;cursor:default}
+.saldo{background:var(--v);color:var(--c);border-radius:20px;padding:18px}
+.saldo small{font-size:13px;font-weight:600;opacity:.85}
+.saldo strong{display:block;font-size:34px;line-height:1.15;margin-top:4px}
+.saldo ul{list-style:none;margin-top:12px;border-top:1px solid rgba(246,238,221,.25)}
+.saldo li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0 0;line-height:1.4}
+.saldo li b{white-space:nowrap}
+.saldo p{font-size:14px;line-height:1.5;margin-top:8px}
+.prod{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--l)}
+.prod:first-child{border:0;padding-top:0}.prod:last-child{padding-bottom:0}
+.prod img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.prod .tx{flex:1;min-width:0}
+.prod h3{font-size:15px;line-height:1.25}
+.prod .pr{font-size:14px;margin-top:3px;font-weight:700;color:var(--v)}
+.prod .cb{font-size:12.5px;color:var(--s);margin-top:2px}
+.qtd{display:flex;align-items:center;border:1.5px solid var(--l);border-radius:999px;flex:none}
+.qtd button{width:38px;height:42px;border:0;background:none;font:inherit;font-size:20px;color:var(--v);cursor:pointer}
+.qtd span{min-width:18px;text-align:center;font-weight:700}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0}
+.ln.t{font-weight:700;font-size:17px;color:var(--v);border-top:1px solid var(--l);margin-top:6px;padding-top:11px}
+.ganha{background:#E7EEDB;color:var(--v2);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;line-height:1.4;margin-top:12px}
+.av{background:#F3E6CC;color:#6B4C22;border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.45;margin-top:12px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);padding:12px 16px;z-index:20}
+.barra .in{max-width:568px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.barra small{display:block;font-size:12.5px;color:var(--s)}.barra strong{font-size:18px;color:var(--v)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ph b{font-size:16px;color:var(--v)}.ph .peq{margin-top:2px}
+.selos{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:none}
+.selo{font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;line-height:1;white-space:nowrap}
+.s-ok{background:var(--v);color:var(--c)}.s-be{background:#F3E6CC;color:#6B4C22}.s-te{background:#9C4A2F;color:#fff}.s-ci{background:#E9E5DA;color:#5C5B49}
+.cred{border-top:1px solid var(--l);margin-top:12px;padding-top:12px;font-size:14px;line-height:1.45}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.num div{background:var(--v);color:var(--c);border-radius:16px;padding:13px 14px}
+.num small{font-size:12.5px;font-weight:600;opacity:.85}.num b{display:block;font-size:20px;margin-top:3px}
+.msg{background:var(--c2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:10px 0}
+.reg h3{font-size:15px;color:var(--v);margin-bottom:3px}.reg>div{padding:12px 0;border-top:1px solid var(--l)}
+.reg>div:first-child{border:0;padding-top:0}.reg>div:last-child{padding-bottom:0}
+.txt h2{margin-bottom:10px}.txt ul{margin:10px 0 0 18px;font-size:14px;line-height:1.5}.txt li{margin-top:6px}
+</style></head><body>
+<div class="faixa">Ambiente de teste. Nenhum pedido, cliente ou pagamento aqui é real.</div>
+<div class="wrap">
+<header><img src="../assets/logo.png" alt="kokelove" width="176" height="42"><h1>Teste do cashback 2027</h1></header>
+
+<div class="cx">
+  <div class="dt"><span>Data simulada</span><b id="hoje"></b></div>
+  <div class="g3"><button class="btn claro" data-av="1">+1 dia</button><button class="btn claro" data-av="7">+7 dias</button><button class="btn claro" data-av="30">+30 dias</button></div>
+</div>
+<div class="cx">
+  <p><b>Ver uma situação pronta</b></p>
+  <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com crédito</button><button class="btn claro" data-cen="vence">Crédito vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button></div>
+</div>
+
+<div class="abas" role="tablist"><button role="tab" data-aba="cliente">Cliente</button><button role="tab" data-aba="bast">Bastidores</button><button role="tab" data-aba="regras">Regras</button></div>
+
+<main id="cliente" role="tabpanel">
+  <div class="sec">Quem está comprando</div>
+  <div class="cx" id="clis"></div>
+  <div class="saldo" id="saldo"></div>
+  <div id="feito" tabindex="-1" hidden></div>
+  <div id="loja">
+    <div class="sec">Escolha a kokedama (preços de 2027)</div>
+    <div class="cx" id="prods"></div>
+    <div class="sec">Seu crédito neste pedido</div>
+    <div class="cx" id="usar"></div>
+    <div class="sec">Resumo</div>
+    <div class="cx" id="res"></div>
+  </div>
+</main>
+
+<main id="bast" role="tabpanel" hidden>
+  <div class="sec">Resumo do programa</div><div class="num" id="num"></div>
+  <div class="sec">Avisar que vai vencer</div><div id="avisos"></div>
+  <div class="sec">Pedidos</div><div id="peds"></div>
+</main>
+
+<main id="regras" role="tabpanel" hidden>
+  <div class="sec">Texto para o cliente</div>
+  <div class="cx txt"><h2>Sua kokedama floresce de novo</h2>
+    <p>A cada compra, 10% do valor das kokedamas volta como crédito para a próxima.</p>
+    <ul><li>O crédito é liberado após o pagamento e a entrega, e vale por 90 dias a partir da entrega.</li><li>Use em pedidos a partir de R$&nbsp;65,90 em kokedamas, um crédito por pedido e de uma vez só.</li><li>O crédito é pessoal, não vale para o frete e não pode ser trocado por dinheiro.</li><li>Compras em lojas parceiras e minis com desconto de kit não participam.</li><li>Válido para pedidos feitos no site ou no WhatsApp a partir de 04/01/2027.</li></ul></div>
+  <div class="sec">Regras internas</div>
+  <div class="cx reg">
+    <div><h3>Clientes de 2026</h3><p>Pedidos anteriores a 04/01/2027 não geram crédito, mesmo pagos ou entregues depois.</p></div>
+    <div><h3>Compra com crédito</h3><p>O novo cashback é calculado só sobre o valor pago nas kokedamas.</p></div>
+    <div><h3>Cancelamento</h3><p>O crédito gerado pelo pedido é cancelado. O crédito usado nele volta com a validade original.</p></div>
+    <div><h3>Mudanças</h3><p>A Kokelove pode alterar ou encerrar o programa. Créditos já liberados valem até vencer.</p></div>
+  </div>
+</main>
+</div>
+<div class="barra" id="barra"><div class="in"><div><small id="bq"></small><strong id="bt"></strong></div><button class="btn" id="fazer">Fazer pedido de teste</button></div></div>
+
+<script src="../assets/produtos.js?v=13"></script>
+<script>
+/* ===== Regras: mude aqui ===== */
+const REG={inicio:'2027-01-04',pct:10,dias:90,minimo:6590,avisar:15,aumento:1.10};
+const PROD=KL_PRODUTOS.map(p=>({nome:p.nome,foto:p.foto,preco:Math.floor(+(p.atual*REG.aumento).toFixed(2))*100+90})); // centavos, final ,90
+const CLI={a:{nome:'Ana',tipo:'Cliente nova'},b:{nome:'Bia',tipo:'Já comprou em 2026'}};
+const $=i=>document.getElementById(i), R=c=>'R$\u00a0'+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.');
+const BR=d=>d.split('-').reverse().join('/');
+const mais=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const dif=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const un=(n,s)=>n+' '+s+(n===1?'':'s');
+const P=n=>PROD.find(p=>p.nome===n);
+let S, q={}, usa=null, aba='cliente';
+
+const ped=(id,cli,data,itens,x)=>Object.assign({id,cli,data,itens:itens.map(([nome,qtd])=>({nome,qtd,preco:P(nome).preco})),usou:null,desc:0,pago:false,ent:null,canc:false},x);
+function base(){const o=ped(1,'b','2026-12-14',[['Orquídea',1]],{pago:true,ent:'2026-12-21'});o.itens[0].preco=12990;return{hoje:REG.inicio,cli:'a',peds:[o]}}
+const CEN={
+ zero:()=>base(),
+ volta:()=>{const s=base();s.hoje='2027-02-10';s.peds.push(ped(2,'a','2027-01-05',[['Orquídea',1]],{pago:true,ent:'2027-01-12'}));return s},
+ vence:()=>{const s=base();s.hoje='2027-04-02';s.peds.push(ped(2,'a','2027-01-05',[['Antúrio',2]],{pago:true,ent:'2027-01-12'}));return s},
+ canc:()=>{const s=base();s.hoje='2027-02-20';s.peds.push(ped(2,'a','2027-01-05',[['Orquídea',1]],{pago:true,ent:'2027-01-12'}),ped(3,'a','2027-02-10',[['Bromélia',1]],{pago:true,ent:'2027-02-17',usou:2,desc:1429}));return s}
+};
+/* ===== Cálculo: o crédito nasce sempre do pedido, nada é digitado à mão ===== */
+const sub=o=>o.itens.reduce((t,i)=>t+i.qtd*i.preco,0);
+const quem=o=>S.peds.find(x=>x.usou===o.id&&!x.canc);
+function cred(o){
+ const v=Math.round((sub(o)-o.desc)*REG.pct/100), c={o,valor:v,vence:o.ent?mais(o.ent,REG.dias):null}, u=quem(o);
+ c.st=o.data<REG.inicio?'fora':o.canc?'cancelado':v<=0?'zero':u?'usado':!(o.pago&&o.ent)?'aguardando':S.hoje>c.vence?'vencido':'livre';
+ c.u=u; return c}
+const creds=cli=>S.peds.filter(o=>!cli||o.cli===cli).map(cred);
+const livres=cli=>creds(cli).filter(c=>c.st==='livre').sort((a,b)=>a.vence<b.vence?-1:1);
+const cart=()=>PROD.filter(p=>q[p.nome]).map(p=>({nome:p.nome,qtd:q[p.nome],preco:p.preco}));
+
+function salvar(){try{localStorage.setItem('kl_teste',JSON.stringify(S))}catch(e){}}
+function novo(s){S=s;q={};usa=null;$('feito').hidden=true;$('loja').hidden=false;tela()}
+
+function tela(){
+ salvar();
+ $('hoje').textContent=BR(S.hoje);
+ document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===aba));
+ ['cliente','bast','regras'].forEach(i=>$(i).hidden=i!==aba);
+ $('clis').innerHTML=Object.entries(CLI).map(([k,c])=>`<label class="cli"><input type="radio" name="cli" value="${k}" ${S.cli===k?'checked':''}><span><b>${c.nome}</b><small>${c.tipo}</small></span></label>`).join('');
+ const lv=livres(S.cli), ag=creds(S.cli).filter(c=>c.st==='aguardando');
+ $('saldo').innerHTML=`<small>Crédito de ${CLI[S.cli].nome}</small><strong>${R(lv.reduce((t,c)=>t+c.valor,0))}</strong>`+
+  (lv.length||ag.length?'<ul>'+lv.map(c=>`<li><span>Vale até ${BR(c.vence)}</span><b>${R(c.valor)}</b></li>`).join('')+ag.map(c=>`<li><span>A caminho: libera com ${[!c.o.pago&&'o pagamento',!c.o.ent&&'a entrega'].filter(Boolean).join(' e ')}</span><b>${R(c.valor)}</b></li>`).join('')+'</ul>'
+   :`<p>${S.cli==='b'&&S.peds.filter(o=>o.cli==='b').length===1?'A compra de 2026 não gera crédito. A próxima já gera.':'O crédito aparece aqui depois da compra.'}</p>`);
+ $('prods').innerHTML=PROD.map((p,i)=>`<div class="prod"><img src="../assets/fotos/${p.foto}" alt="" loading="lazy" width="64" height="64"><div class="tx"><h3>${p.nome}</h3><div class="pr">${R(p.preco)}</div><div class="cb">Volta ${R(Math.round(p.preco*REG.pct/100))}</div></div><div class="qtd"><button data-q="${i}" data-d="-1" aria-label="Menos ${p.nome}">−</button><span>${q[p.nome]||0}</span><button data-q="${i}" data-d="1" aria-label="Mais ${p.nome}">+</button></div></div>`).join('');
+ resumo(); bastidores();
+}
+function resumo(){
+ const it=cart(), s=it.reduce((t,i)=>t+i.qtd*i.preco,0), n=it.reduce((t,i)=>t+i.qtd,0), lv=livres(S.cli), pode=s>=REG.minimo;
+ if(!pode||!lv.some(c=>c.o.id===usa))usa=null;
+ const c=lv.find(c=>c.o.id===usa), d=c?Math.min(c.valor,s):0, g=S.hoje<REG.inicio?0:Math.round((s-d)*REG.pct/100);
+ $('usar').innerHTML=!lv.length?'<p class="peq">Nenhum crédito disponível agora.</p>':
+  `<label class="cli"><input type="radio" name="usa" value="" ${usa===null?'checked':''}><span><b>Guardar para depois</b></span></label>`+
+  lv.map(c=>`<label class="cli ${pode?'':'off'}"><input type="radio" name="usa" value="${c.o.id}" ${usa===c.o.id?'checked':''} ${pode?'':'disabled'}><span><b>Usar ${R(c.valor)}</b><small>Vale até ${BR(c.vence)}</small></span></label>`).join('')+
+  (pode?'':`<div class="av">${s?'Faltam '+R(REG.minimo-s)+' em kokedamas para usar o crédito.':'O crédito vale em pedidos a partir de '+R(REG.minimo)+' em kokedamas.'}</div>`);
+ $('res').innerHTML=!n?'<p class="peq">Escolha uma kokedama para ver a conta.</p>':
+  it.map(i=>`<div class="ln"><span>${i.qtd}× ${i.nome}</span><span>${R(i.qtd*i.preco)}</span></div>`).join('')+(d?`<div class="ln"><span>Crédito usado</span><span>− ${R(d)}</span></div>`:'')+
+  `<div class="ln"><span>Frete</span><span>à parte</span></div><div class="ln t"><span>Total</span><span>${R(s-d)}</span></div><div class="ganha">Este pedido gera ${R(g)} de crédito para a próxima compra.</div>`;
+ $('bq').textContent=n?un(n,'kokedama'):'Nenhuma escolhida';$('bt').textContent=R(s-d);$('fazer').disabled=!n;
+ $('barra').hidden=aba!=='cliente'||$('loja').hidden;
+}
+function bastidores(){
+ const cs=creds(), som=st=>R(cs.filter(c=>c.st===st).reduce((t,c)=>t+c.valor,0));
+ $('num').innerHTML=[['Disponível','livre'],['A liberar','aguardando'],['Usado','usado'],['Vencido','vencido']].map(([t,s])=>`<div><small>${t}</small><b>${som(s)}</b></div>`).join('');
+ const av=cs.filter(c=>c.st==='livre'&&dif(S.hoje,c.vence)<=REG.avisar);
+ $('avisos').innerHTML=av.length?av.map(c=>`<div class="cx"><p><b>${CLI[c.o.cli].nome}</b>: ${R(c.valor)} ${dif(S.hoje,c.vence)?(dif(S.hoje,c.vence)===1?'vence em 1 dia':'vencem em '+dif(S.hoje,c.vence)+' dias'):'vencem hoje'}</p><div class="msg">Oi, ${CLI[c.o.cli].nome}! 🌿 Seu crédito de ${R(c.valor)} na Kokelove vale até ${BR(c.vence)}. Quer escolher a próxima kokedama? kokelovebrasil.com.br</div><button class="btn claro" data-copia>Copiar mensagem</button></div>`).join(''):`<div class="cx"><p class="peq">Ninguém para avisar. O aviso aparece ${REG.avisar} dias antes de o crédito vencer.</p></div>`;
+ $('peds').innerHTML=S.peds.slice().reverse().map(o=>{const c=cred(o);
+  const t={fora:'Pedido de 2026: não gera crédito.',cancelado:'Crédito cancelado junto com o pedido.',zero:'Pago todo com crédito: não gera cashback.',usado:c.u&&`Crédito de ${R(c.valor)} usado no pedido T-${c.u.id}.`,aguardando:`Crédito de ${R(c.valor)} libera após pagamento e entrega.`,vencido:c.vence&&`Crédito de ${R(c.valor)} venceu em ${BR(c.vence)}.`,livre:c.vence&&`Crédito de ${R(c.valor)} disponível até ${BR(c.vence)}.`}[c.st];
+  const orig=o.usou&&S.peds.find(x=>x.id===o.usou);
+  return `<div class="cx"><div class="ph"><div><b>T-${o.id} · ${CLI[o.cli].nome}</b><p class="peq">${BR(o.data)}<br>${o.itens.map(i=>i.qtd+'× '+i.nome).join(', ')}<br>Total ${R(sub(o)-o.desc)}${o.desc?` (crédito de ${R(o.desc)})`:''}</p></div><div class="selos">${o.canc?'<span class="selo s-ci">Cancelado</span>':`<span class="selo ${o.pago?'s-ok':'s-be'}">${o.pago?'Pago':'A pagar'}</span><span class="selo ${o.ent?'s-ok':'s-te'}">${o.ent?'Entregue':'Falta entregar'}</span>`}</div></div>
+  <div class="cred">${t}${o.canc&&orig?` O crédito de ${R(cred(orig).valor)} que ele usou ${({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]?({livre:'voltou e vale até ',vencido:'voltou, mas venceu em '})[cred(orig).st]+BR(cred(orig).vence):'voltou e já foi usado em outro pedido'}.`:''}${o.canc&&c.u?` Atenção: ele já tinha sido usado no pedido T-${c.u.id}.`:''}</div>
+  ${o.canc||o.data<REG.inicio?'':`<div class="ac">${o.pago?'':`<button class="btn" data-a="pago" data-id="${o.id}">Marcar pago</button>`}${o.ent?'':`<button class="btn" data-a="ent" data-id="${o.id}">Marcar entregue</button>`}<button class="btn claro" data-a="canc" data-id="${o.id}">${o.ent?'Devolver':'Cancelar'}</button></div>`}</div>`}).join('');
+}
+function abrir(a){aba=a;tela()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.av){S.hoje=mais(S.hoje,+d.av);tela()}
+ else if(d.cen){aba=d.cen==='vence'||d.cen==='canc'?'bast':'cliente';novo(CEN[d.cen]());document.querySelector('.abas').scrollIntoView({block:'start'})}
+ else if(d.aba)abrir(d.aba);
+ else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);b.parentNode.querySelector('span').textContent=q[n];resumo()}
+ else if(d.a){const o=S.peds.find(x=>x.id===+d.id);if(d.a==='ent')o.ent=S.hoje;else o[d.a]=true;tela()}
+ else if('copia' in d){const t=b.previousElementSibling.textContent,ok=()=>{b.textContent='Mensagem copiada'},no=()=>{b.textContent='Selecione o texto acima para copiar'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}
+ else if(b.id==='outro'){$('feito').hidden=true;$('loja').hidden=false;tela()}
+ else if(b.id==='verbast'){abrir('bast');document.querySelector('.abas').scrollIntoView({block:'start'})}
+ else if(b.id==='fazer'){
+  const it=cart(),s=it.reduce((t,i)=>t+i.qtd*i.preco,0),c=livres(S.cli).find(c=>c.o.id===usa),id=Math.max(...S.peds.map(o=>o.id))+1;
+  const o={id,cli:S.cli,data:S.hoje,itens:it,usou:c?usa:null,desc:c?Math.min(c.valor,s):0,pago:false,ent:null,canc:false};
+  S.peds.push(o);q={};usa=null;
+  $('feito').innerHTML=`<div class="cx" style="margin-top:12px"><h2>Pedido T-${id} recebido!</h2><p style="margin-top:10px">Total de ${R(s-o.desc)}, com frete à parte.</p><div class="ganha">Depois do pagamento e da entrega, ${CLI[S.cli].nome} ganha ${R(cred(o).valor)} de crédito.</div><div class="ac"><button class="btn" id="verbast">Ver nos Bastidores</button><button class="btn claro" id="outro">Fazer outro pedido</button></div></div>`;
+  $('feito').hidden=false;$('loja').hidden=true;tela();$('saldo').scrollIntoView({block:'start'});$('feito').focus({preventScroll:true})}
+});
+document.addEventListener('change',e=>{if(e.target.name==='cli'){S.cli=e.target.value;q={};usa=null;$('feito').hidden=true;$('loja').hidden=false;tela()}
+ if(e.target.name==='usa'){usa=e.target.value?+e.target.value:null;resumo()}});
+try{S=JSON.parse(localStorage.getItem('kl_teste'))}catch(e){}
+if(!S||!Array.isArray(S.peds)||!S.peds.length)S=base();
+tela();
+</script></body></html>
