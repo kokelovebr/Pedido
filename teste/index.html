@@ -90,6 +90,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .ext .ln{padding:3px 0}.ext .mv+.ln{padding-top:11px}
 .cred{border-top:1px solid var(--l);margin-top:12px;padding-top:12px;font-size:14px;line-height:1.45}
 .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg.zap{display:block;color:inherit;text-decoration:none;padding:0;overflow:hidden;border:1.5px solid var(--l)}.zap span{display:block;padding:12px 14px}.zap b{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--v);color:var(--c);min-height:46px;padding:8px 14px;font-size:14.5px}.zap:hover b{background:var(--v2)}
 .num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .num div{background:var(--v);color:var(--c);border-radius:16px;padding:13px 14px}
 .num small{font-size:12.5px;font-weight:600;opacity:.85}.num b{display:block;font-size:20px;margin-top:3px}
@@ -131,7 +132,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
   <div class="sec">Resumo do programa</div><div class="num" id="num"></div>
   <div class="sec">Cashback por cliente</div>
   <div class="cx pc"><label for="busca" class="peq">Buscar por nome ou código</label><input id="busca" type="search" autocomplete="off" placeholder="Ex.: Ana ou KL-T1"><div id="porcli"></div></div>
-  <div class="sec">Mensagens para enviar no WhatsApp</div><div id="avisos"></div>
+  <div class="sec">Mensagens para enviar no WhatsApp</div><p class="peq" style="margin:-4px 0 12px">Toque na mensagem: o WhatsApp do cliente abre com o texto pronto. No teste, abre no número da própria Kokelove.</p><div id="avisos"></div>
   <div class="sec">Pedidos</div><div id="peds"></div>
 </main>
 
@@ -158,6 +159,7 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 const REG={inicio:'2027-01-04',pct:10,dias:90,minimo:6590,cada:15,aumento:1.10};
 const PROD=KL_PRODUTOS.map(p=>({nome:p.nome,foto:p.foto,preco:Math.floor(+(p.atual*REG.aumento).toFixed(2))*100+90})); // centavos, final ,90
 const CLI={a:{nome:'Ana',cod:'KL-T1',tipo:'Cliente nova'},b:{nome:'Bia',cod:'KL-T2',tipo:'Já comprou em 2026'},c:{nome:'Caio',cod:'KL-T3',team:true},d:{nome:'Dora',cod:'KL-T4',team:true}};
+const ZAP='5521974373020'; // no teste, todas as conversas abrem no número da própria Kokelove
 const $=i=>document.getElementById(i), R=c=>'R$\u00a0'+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.');
 const BR=d=>d.split('-').reverse().join('/');
 const mais=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
@@ -233,7 +235,7 @@ function bastidores(){
  const av=Object.keys(CLI).map(k=>livres(k)[0]).filter(Boolean).map(c=>{const falta=dif(S.hoje,c.vence),et=Math.floor((REG.dias-falta)/REG.cada),ch=c.o.id+'-'+et;return{c,falta,et,ch}}).filter(x=>x.et>=1).sort((a,b)=>a.falta-b.falta);
  const pend=av.filter(x=>!S.env[x.ch]),feitos=av.filter(x=>S.env[x.ch]);
  const txt=x=>{const o=livres(x.c.o.cli).slice(1).reduce((t,c)=>t+c.valor,0);return `Oi, ${CLI[x.c.o.cli].nome}! 🌿 Você tem ${R(x.c.valor)} de cashback na Kokelove. Ele ${x.falta?'vale até '+BR(x.c.vence):'vale só até hoje'}.${o?` E ainda tem mais ${R(o)} guardados para depois.`:''} Quer escolher a próxima kokedama? https://kokelovebrasil.com.br/pedido/`};
- $('avisos').innerHTML=(pend.length?pend.map(x=>`<div class="cx"><div class="ph"><div><b>${CLI[x.c.o.cli].nome}</b><p class="peq">Aviso ${x.et} de ${REG.dias/REG.cada} · ${x.falta?(x.falta===1?'falta 1 dia':'faltam '+x.falta+' dias'):'último dia'}</p></div><div class="selos"><span class="selo s-ok">E-mail enviado</span><span class="selo s-be">WhatsApp pronto</span></div></div><div class="msg">${txt(x)}</div><div class="ac"><button class="btn claro" data-copia>Copiar mensagem</button><button class="btn" data-env="${x.ch}">Marcar enviada</button></div></div>`).join('')
+ $('avisos').innerHTML=(pend.length?pend.map(x=>`<div class="cx"><div class="ph"><div><b>${CLI[x.c.o.cli].nome}</b><p class="peq">Aviso ${x.et} de ${REG.dias/REG.cada} · ${x.falta?(x.falta===1?'falta 1 dia':'faltam '+x.falta+' dias'):'último dia'}</p></div><div class="selos"><span class="selo s-ok">E-mail enviado</span><span class="selo s-be">WhatsApp pronto</span></div></div><a class="msg zap" href="https://wa.me/${ZAP}?text=${encodeURIComponent(txt(x))}" target="_blank" rel="noopener" aria-label="Abrir o WhatsApp de ${CLI[x.c.o.cli].nome} com a mensagem pronta"><span>${txt(x)}</span><b><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Abrir WhatsApp de ${CLI[x.c.o.cli].nome}</b></a><button class="lk" data-env="${x.ch}">Já enviei, marcar como enviada</button></div>`).join('')
   :`<div class="cx"><p class="peq">Nenhuma mensagem para enviar hoje. Elas aparecem a cada ${REG.cada} dias depois da entrega, até o cashback ser usado ou vencer.</p></div>`)+
   (feitos.length?`<div class="cx">${feitos.map(x=>`<div class="ln"><span>${CLI[x.c.o.cli].nome} · aviso ${x.et} enviado</span><span>${x.et<REG.dias/REG.cada?'próximo em '+BR(mais(x.c.o.ent,(x.et+1)*REG.cada)):'último aviso'}</span></div>`).join('')}</div>`:'');
  porCliente();
@@ -266,7 +268,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.aba)abrir(d.aba);
  else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);b.parentNode.querySelector('span').textContent=q[n];resumo()}
  else if(d.a){const o=S.peds.find(x=>x.id===+d.id);if(d.a==='ent')o.ent=S.hoje;else o[d.a]=true;tela()}
- else if('copia' in d){const t=b.closest('.cx').querySelector('.msg').textContent,ok=()=>{b.textContent='Mensagem copiada'},no=()=>{b.textContent='Selecione o texto acima para copiar'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}
  else if(b.id==='outro'){$('feito').hidden=true;$('loja').hidden=false;tela()}
  else if(b.id==='verbast'){abrir('bast');document.querySelector('.abas').scrollIntoView({block:'start'})}
  else if(b.id==='fazer'){
