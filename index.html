@@ -19,10 +19,8 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 .top nav a:hover{background:#fff;color:var(--v)}
 .top .btn{padding:11px 18px;font-size:14px}
 .top .btn{white-space:nowrap}
-.top .team{font-size:12px;font-weight:600;color:#8C8873;text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--l);white-space:nowrap;letter-spacing:.02em}
-.top .team:hover{color:var(--v);background:#fff}
-@media (max-width:1140px){.top nav{display:none}.top .team{margin-left:auto}}
-@media (max-width:420px){.top .w{gap:10px}.top .team{padding:5px 9px;font-size:11px}.top .btn{padding:10px 14px}}
+@media (max-width:1140px){.top nav{display:none}.top .entrar{margin-left:auto}}
+@media (max-width:420px){.top .w{gap:10px}.top .btn{padding:10px 14px}}
 /* capa (banners) */
 .capa{position:relative;background:#efe6d3;padding:0}
 .slides{position:relative;overflow:hidden}
@@ -167,24 +165,24 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 .top .entrar{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--v);text-decoration:none;min-height:44px;white-space:nowrap}
 .top .entrar:hover{text-decoration:underline;text-underline-offset:3px}
 .top .entrar svg{flex:none}.top .entrar span{max-width:72px;overflow:hidden;text-overflow:ellipsis}
-.top .team-cel,.top .entrar .cel{display:none}
-@media (min-width:1141px){.top .w{gap:14px}.top nav{gap:0}.top nav a{padding:8px 6px;font-size:13.5px}}
-/* celular na vertical: o coração depois do "Fazer pedido" abre o painel da equipe */
-@media (max-width:480px){.top .w{padding:0 10px 0 16px;gap:8px}.top>.w>a:first-child img{height:26px}.top .team{display:none}.top .entrar{margin-left:auto}
+.top .entrar .cel{display:none}
+/* o coração depois do "Fazer pedido" abre o painel da equipe */
+.top .coracao{display:grid;place-items:center;width:34px;height:44px;flex:none;margin:0 -6px 0 -4px}.top .coracao img{width:22px;height:auto;opacity:.42;transition:opacity .2s}.top .coracao:hover img{opacity:.75}
+@media (min-width:1141px){.top .w{gap:14px}.top nav{gap:0}.top nav a{padding:8px 9px;font-size:13.5px}}
+@media (max-width:480px){.top .w{padding:0 10px 0 16px;gap:8px}.top>.w>a:first-child img{height:26px}.top .coracao{margin:0}
  .top .entrar.on span{display:none}.top .entrar.on .cel{display:inline}
- .top .team-cel{display:grid;place-items:center;width:34px;height:44px;flex:none}.top .team-cel img{width:22px;height:auto;opacity:.42}}
+}
 @media (max-width:379px){.top .w{padding:0 8px 0 14px}.top .entrar span,.top .entrar.on .cel{display:none}.top .entrar{min-width:40px;justify-content:center}}
-@media (max-width:339px){.top .w{gap:4px;padding:0 6px 0 12px}.top>.w>a:first-child img{height:24px}.top .btn{padding:10px 11px;font-size:13px}.top .team-cel{width:30px}}
+@media (max-width:339px){.top .w{gap:4px;padding:0 6px 0 12px}.top>.w>a:first-child img{height:24px}.top .btn{padding:10px 11px;font-size:13px}.top .coracao{width:30px}}
 </style><script src="/assets/track.js?v=1" defer></script>
 </head><body>
 
 <header class="top"><div class="w">
   <a href="./" aria-label="Kokelove — início"><img src="assets/logo.png" alt="kokelove" width="126" height="30"></a>
   <nav aria-label="Seções"><a href="#kokedamas">Kokedamas</a><a href="#tabela" onclick="document.getElementById('tabela').open=true">Preços e cuidados</a><a href="#moradas">Quem recebeu</a><a href="#como">Como funciona</a><a href="#cuidados">Cuidados</a><a href="siga/">Instagram</a></nav>
-  <a class="team" href="painel/" rel="nofollow">Team</a>
   <a class="entrar" id="entrar" href="conta/"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Entrar</span></a>
   <a class="btn" href="pedido/">Fazer pedido</a>
-  <a class="team-cel" href="painel/" rel="nofollow" aria-label="Team"><img src="assets/coracao.png" alt="" width="24" height="24"></a>
+  <a class="coracao" href="painel/" rel="nofollow" aria-label="Equipe Kokelove"><img src="assets/coracao.png" alt="" width="24" height="24"></a>
 </div></header>
 <script>try{const c=JSON.parse(localStorage.getItem("kl_cliente")||"null");if(c&&c.email){const a=document.getElementById("entrar"),n=String(c.nome||"").trim().split(/\s+/)[0];a.querySelector("span").textContent=n?(n===n.toUpperCase()?n[0]+n.slice(1).toLowerCase():n):"Minha conta";a.querySelector("span").insertAdjacentHTML("afterend","<span class=cel>Conta</span>");a.classList.add("on");a.setAttribute("aria-label","Minha conta")}else document.getElementById("entrar").setAttribute("aria-label","Entrar na minha conta")}catch(e){}</script>
 <a class="aviso-promo so-promo" href="pedido/" hidden><span class="hand">Encomendas de Natal abertas!</span> <span>Kokedamas com preços especiais da Promo Festas.</span> <i>Fazer pedido &rarr;</i></a>
