@@ -52,9 +52,9 @@ window.KL_PRODUTOS = [
   "preco": 59.9,
   "atual": 59.9,
   "promo": false,
-  "foto": "kalanchoe.jpg?v=5",
+  "foto": "kalanchoe.jpg?v=6",
   "cores": [
-   {"nome": "Rosa", "hex": "#E8468A", "foto": "kalanchoe.jpg?v=5"},
+   {"nome": "Rosa", "hex": "#E8468A", "foto": "kalanchoe.jpg?v=6"},
    {"nome": "Amarela", "hex": "#F3BE12", "foto": "kalanchoe-amarela.jpg?v=1"},
    {"nome": "Branca", "hex": "#F7F4EC", "foto": "kalanchoe-branca.jpg?v=1"},
    {"nome": "Vermelha", "hex": "#CA1E1E", "foto": "kalanchoe-vermelha.jpg?v=1"}
