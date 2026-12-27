@@ -117,6 +117,22 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .oc button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--c)}
 .prod .pq{text-wrap:balance;font-size:13px;line-height:1.4;margin-top:3px}
 .prod .des{width:64px;height:64px;border-radius:12px;background:var(--c);flex:none;display:block}
+/* Consultoria Kokelove: dicas por pessoa e por data */
+.ck{background:var(--v);border-radius:22px;padding:22px 8px 8px;margin-top:16px;scroll-margin-top:12px}
+.ck .cb1{padding:0 12px;color:var(--c)}.ck .cb1 h2{color:var(--c);font-size:36px}.ck .cb1 p{text-wrap:balance;font-size:15px;line-height:1.45;margin-top:6px}
+.qm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 8px;margin:16px 0}
+.qm button{border:1.5px solid rgba(246,238,221,.4);background:none;border-radius:14px;min-height:52px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;line-height:1.25;color:var(--c);cursor:pointer;text-wrap:balance}
+.qm button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--v)}
+.dk{background:var(--c2);border-radius:16px;padding:18px 14px 14px}
+.dk small{display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#7A5A2C}
+.dk h3{font-family:Caveat;font-size:30px;line-height:1.05;color:var(--v);margin-top:5px}
+.dk>p{font-size:15px;line-height:1.5;margin-top:7px;text-wrap:pretty}
+.dk .pz{background:#E7EEDB;color:var(--v2);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;margin-top:12px}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tr>div{display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;text-align:center}
+.tr img{width:100%;aspect-ratio:1;object-fit:cover}.tr b{font-size:13.5px;line-height:1.2;padding:9px 4px 0}.tr span{font-size:13px;color:var(--s);padding:3px 2px 9px;margin-top:auto}
+.tr button{border:0;border-top:1px solid var(--l);background:none;min-height:44px;font:inherit;font-size:13px;font-weight:700;color:var(--v);cursor:pointer}.tr button.tem{background:var(--v);color:var(--c)}
+.dk .pt{font-size:13.5px;color:var(--s);margin-top:14px}.dk .btn{width:100%;margin-top:14px;font-size:14.5px;text-align:center}
 /* Consultor de presentes */
 .pf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
 .pf button{border:1.5px solid var(--l);background:var(--c2);border-radius:14px;min-height:52px;padding:8px 6px;font:inherit;font-size:13px;font-weight:700;line-height:1.25;color:var(--v);cursor:pointer;text-wrap:balance}
@@ -168,7 +184,7 @@ html:has(.bv[open]){overflow:hidden}
 </div>
 <div class="cx">
   <p><b>Ver uma situação pronta</b></p>
-  <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com cashback</button><button class="btn claro" data-cen="vence">Cashback vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button></div>
+  <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com cashback</button><button class="btn claro" data-cen="vence">Cashback vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button><button class="btn claro" data-perto="maes">Perto do Dia das Mães</button><button class="btn claro" data-perto="nam">Perto dos Namorados</button></div>
 </div>
 
 <div class="cx">
@@ -186,7 +202,9 @@ html:has(.bv[open]){overflow:hidden}
   <div id="lmA"></div>
   <div id="feito" tabindex="-1" hidden></div>
   <div id="loja">
-    <div class="sec">Qual é a ocasião?</div>
+    <section class="ck" id="ck" aria-labelledby="ckT"><div class="cb1"><h2 id="ckT">Consultoria Kokelove</h2><p>Quem você quer presentear? A gente ajuda a acertar.</p></div>
+      <div class="qm" id="qm"></div><div class="dk" id="dk"></div></section>
+    <div class="sec">Ou escolha pela ocasião</div>
     <div class="oc" id="ocs"></div>
     <div class="sec" id="ocT">Escolha a kokedama (preços de 2027)</div>
     <div class="cx" id="prods"></div>
@@ -324,8 +342,30 @@ $('lmF').addEventListener('submit',e=>{e.preventDefault();const qm=$('lmQ').valu
  const er=!qm?'Escreva para quem é.':!d||!m?'Escolha o dia e o mês.':d>diasMes(m)?`${MES[m-1][0].toUpperCase()+MES[m-1].slice(1)} não tem dia ${d}.`:'';
  $('lmE').hidden=!er;$('lmE').textContent=er;if(er)return;
  S.lem=S.lem||[];S.lem.push({id:Date.now(),cli:S.cli,q:qm,t:+$('lmT').value,d,m});$('lmF').reset();tela()});
-function novo(s){S=s;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
+function novo(s){S=s;q={};dica=null;usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
 
+/* ===== Dicas da Kokelove: [botão, título, texto, 3 kokedamas] ===== */
+const DICA=[
+ {b:'Meu amor',t:'Para o seu amor',x:'Se você quer surpreender esposa, marido, namorada ou namorado, estas são ótimas escolhas. O antúrio lembra um coração, a orquídea é pura delicadeza e a kalanchoe chega cheia de flores.',p:['Antúrio','Orquídea','Kalanchoe']},
+ {b:'Alguém especial',t:'Para se aproximar de alguém',x:'O segredo é a leveza: um presente bonito, que diz “pensei em você” sem parecer exagero. Estas acertam a medida.',p:['Kalanchoe','Jiboia Enjoy Mini','Bromélia']},
+ {b:'Mãe, avó ou tia',t:'Para mãe, avó ou tia',x:'Para quem sempre cuidou de todo mundo, prefira flores que ficam. A orquídea pode florescer de novo, a cor da bromélia dura meses e a kalanchoe quase não dá trabalho.',p:['Orquídea','Bromélia','Kalanchoe']},
+ {b:'Pai ou avô',t:'Para pai ou avô',x:'Plantas firmes e fáceis de cuidar costumam agradar. A zamioculca e a espadinha pedem pouca água, e a tuia adora uma varanda com sol.',p:['Zamioculca','Espadinha','Tuia']},
+ {b:'Amigo ou amiga',t:'Para uma grande amizade',x:'Amizade boa cresce junto. As jiboias são muito fáceis de cuidar, e o filodendro tem folhas que parecem pintadas à mão.',p:['Jiboia Limão','Jiboia Enjoy Mini','Filodendro Birkin']},
+ {b:'Trabalho ou escola',t:'Para trabalho ou escola',x:'Para colegas, clientes ou professores, vá no elegante e prático. A zamioculca e a espadinha pedem pouca água, e a bromélia leva cor para a mesa.',p:['Zamioculca','Espadinha','Bromélia']}
+];
+// datas que destacam uma dica sozinhas, de 30 a 7 dias antes (7 = prazo de produção)
+const dom2=(a,m)=>{const w=new Date(Date.UTC(a,m-1,1)).getUTCDay();return `${a}-${String(m).padStart(2,'0')}-${String(8+(7-w)%7).padStart(2,'0')}`};
+const DATAS=a=>[['Dia da Mulher',a+'-03-08',2],['Dia das Mães',dom2(a,5),2],['Dia dos Namorados',a+'-06-12',0],['Dia do Amigo',a+'-07-20',4],['Dia dos Pais',dom2(a,8),3],['Dia dos Professores',a+'-10-15',5]];
+let dica=null;
+function dicas(){
+ const dt=DATAS(+S.hoje.slice(0,4)).find(d=>{const f=dif(S.hoje,d[1]);return f>=LEM.prazo&&f<=30}), n=dica===null?(dt?dt[2]:0):dica, D=DICA[n], ed=dt&&dt[2]===n;
+ $('qm').innerHTML=DICA.map((d,i)=>`<button data-dk="${i}" aria-pressed="${i===n}">${d.b}</button>`).join('');
+ const m='Oi, Kokelove! Quero ajuda para escolher um presente. '+D.t+'.';
+ $('dk').innerHTML=`<small>${ed?'Dica para o '+dt[0]:'Dica da Kokelove'}</small><h3>${D.t}</h3><p>${D.x}</p>${ed?`<div class="pz">O ${dt[0]} é ${+dt[1].slice(8)} de ${MES[+dt[1].slice(5,7)-1]}. Peça até ${BR(mais(dt[1],-LEM.prazo)).slice(0,5)}.</div>`:''}
+ <div class="tr">${D.p.map(x=>{const p=P(x);if(!p)return'';const k=PROD.indexOf(p);return `<div><img src="../assets/fotos/${p.foto}" alt="Kokedama de ${x}" loading="lazy" width="110" height="110"><b>${x}</b><span>${R(p.preco)}</span><button data-leva="${k}" data-tr="1"${q[x]?' class="tem"':''} aria-label="Levar ${x}">${q[x]?q[x]+' no pedido':'Levar'}</button></div>`}).join('')}</div>
+ <p class="pt">Tem cão ou gato em casa? Prefira orquídea ou bromélia, seguras para pets.</p>
+ <a class="btn claro" href="https://wa.me/${ZAP}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Pedir ajuda no WhatsApp</a>`;
+}
 function consultor(O,linha){
  const g=SUG[oc],[n,pq]=g.s[perf===null?0:perf+1],p=P(n),c=CUID[n],f=PROD.find(x=>x.ac),i=PROD.indexOf(p),k=PROD.indexOf(f),tem=q[n]||0;
  const serve=x=>x!==n&&P(x)&&(perf===null||CUID[x][perf]);
@@ -351,7 +391,7 @@ function tela(){
  $('ocT').textContent=O?'Nossa sugestão para '+O.n.toLowerCase():'Escolha a kokedama (preços de 2027)';
  $('prods').innerHTML=O?consultor(O,linha):PROD.filter(p=>!p.ac).map(p=>linha(p)).join('');
  $('acs').innerHTML=PROD.filter(p=>p.ac).map(p=>linha(p)).join('');
- resumo(); bastidores(); lembretes(); if(C.passo==='dentro'||!$('conta').innerHTML)conta_();
+ resumo(); bastidores(); lembretes(); dicas(); if(C.passo==='dentro'||!$('conta').innerHTML)conta_();
 }
 function resumo(){
  const it=cart(), s=soma(it), x=acess(it), qt=a=>it.filter(i=>!!i.ac===a).reduce((t,i)=>t+i.qtd,0), nk=qt(false), na=qt(true), n=nk+na, tn=[nk&&un(nk,'kokedama'),na&&un(na,'acessório')].filter(Boolean).join(' + '), lv=livres(S.cli), pode=s>=REG.minimo;
@@ -464,8 +504,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.lx){S.lem=S.lem.filter(l=>l.id!==+d.lx);tela()}
  else if('oc' in d){if(d.abre){$('feito').hidden=true;$('loja').hidden=false}oc=d.oc===''||(+d.oc===oc&&!d.abre)?null:+d.oc;perf=null;tela();const f=oc===null?null:$('ocT');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(d.aba)abrir(d.aba);
- else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);if(oc===null){b.parentNode.querySelector('span').textContent=q[n];resumo()}else{const l=b.closest('#prods,#acs').id,a=b.getAttribute('aria-label');tela();const v=document.querySelector(`#${l} [aria-label="${a}"]`);if(v)v.focus({preventScroll:true})}}
- else if(d.leva){d.leva.split(',').forEach(x=>{const n=PROD[x].nome;q[n]=(q[n]||0)+1});tela()}
+ else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);if(oc===null){b.parentNode.querySelector('span').textContent=q[n];resumo();dicas()}else{const l=b.closest('#prods,#acs').id,a=b.getAttribute('aria-label');tela();const v=document.querySelector(`#${l} [aria-label="${a}"]`);if(v)v.focus({preventScroll:true})}}
+ else if(d.leva){d.leva.split(',').forEach(x=>{const n=PROD[x].nome;q[n]=(q[n]||0)+1});tela();if(d.tr)document.querySelector(`#dk [data-leva="${d.leva}"]`).focus({preventScroll:true})}
+ else if(d.dk){dica=+d.dk;tela();document.querySelector(`[data-dk="${d.dk}"]`).focus({preventScroll:true})}
+ else if(d.perto){const a=S.hoje.slice(0,4),i=d.perto==='maes'?1:2;let x=mais(DATAS(+a)[i][1],-20);if(x<S.hoje)x=mais(DATAS(+a+1)[i][1],-20);S.hoje=x;dica=null;aba='cliente';$('feito').hidden=true;$('loja').hidden=false;tela();$('ck').scrollIntoView({block:'start'})}
  else if(d.pf){perf=perf===+d.pf?null:+d.pf;tela();document.querySelector(`[data-pf="${d.pf}"]`).focus({preventScroll:true})}
  else if(d.a){const o=S.peds.find(x=>x.id===+d.id);if(d.a==='ent')o.ent=S.hoje;else o[d.a]=true;tela()}
  else if(b.id==='outro'){$('feito').hidden=true;$('loja').hidden=false;tela()}
