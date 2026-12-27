@@ -110,6 +110,26 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .reg h3{font-size:15px;color:var(--v);margin-bottom:3px}.reg>div{padding:12px 0;border-top:1px solid var(--l)}
 .reg>div:first-child{border:0;padding-top:0}.reg>div:last-child{padding-bottom:0}
 .txt h2{margin-bottom:10px}.txt ul{margin:10px 0 0 18px;font-size:14px;line-height:1.5}.txt li{margin-top:6px}
+/* Pop-up de boas-vindas */
+.bv{border:0;padding:0;margin:auto;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:24px;background:var(--c2);color:var(--t);box-shadow:0 30px 70px -20px rgba(35,42,23,.6)}
+.bv::backdrop{background:rgba(35,42,23,.55)}
+.bv[open]{animation:bv .35s ease-out}@keyframes bv{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.bv[open]{animation:none}}
+.bv .foto{width:100%;height:auto;aspect-ratio:1200/682;object-fit:cover}
+.bv .fig::after{right:auto;left:7px}
+.bv .tx b{white-space:nowrap}.bv h2:focus{outline:none}
+html:has(.bv[open]){overflow:hidden}
+.bv .fx{position:absolute;right:10px;top:10px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:var(--c2);color:var(--v);display:grid;place-items:center;cursor:pointer}
+.bv .mi{padding:22px 22px 20px;text-align:center}
+.bv h2{font-size:36px;text-wrap:balance}
+.bv .tx{font-size:16px;line-height:1.5;margin-top:10px;text-wrap:balance}
+.bv form{margin-top:16px;text-align:left}
+.bv label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.bv input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--k);border-radius:12px;background:#fff;color:var(--t)}
+.bv .btn.g{width:100%;margin-top:12px;font-size:16px;min-height:50px}
+.bv .rg{font-size:12.5px;line-height:1.5;color:var(--s);margin-top:14px;text-wrap:balance}
+.bv .er{margin-top:8px}
+@media (max-height:640px){.bv .foto{aspect-ratio:auto;height:135px;object-position:50% 20%}}
 </style></head><body>
 <div class="faixa">Ambiente de teste. Nenhum pedido, cliente ou pagamento aqui é real.</div>
 <div class="wrap">
@@ -122,6 +142,12 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 <div class="cx">
   <p><b>Ver uma situação pronta</b></p>
   <div class="g2" style="margin-top:10px"><button class="btn claro" data-cen="zero">Começar do zero</button><button class="btn claro" data-cen="volta">Volta com cashback</button><button class="btn claro" data-cen="vence">Cashback vencendo</button><button class="btn claro" data-cen="canc">Cancelamento</button></div>
+</div>
+
+<div class="cx">
+  <p><b>Pop-up de boas-vindas</b></p>
+  <p class="peq" style="margin-top:3px">Abre sozinho 20 segundos depois da chegada, uma vez por aparelho.</p>
+  <button class="btn claro" id="verbv" style="width:100%;margin-top:10px">Ver o pop-up agora</button>
 </div>
 
 <div class="abas" role="tablist"><button role="tab" data-aba="cliente">Loja</button><button role="tab" data-aba="conta">Conta</button><button role="tab" data-aba="bast">Team</button><button role="tab" data-aba="regras">Regras</button></div>
@@ -166,6 +192,12 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 </main>
 </div>
 <div class="barra" id="barra"><div class="cta" id="cta" hidden></div><div class="in"><div><small id="bq"></small><strong id="bt"></strong></div><button class="btn" id="fazer">Fazer pedido de teste</button></div></div>
+
+<dialog class="bv" id="bv" aria-labelledby="bvT">
+  <button class="fx" id="bvX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  <span class="fig esc"><img class="foto" src="../assets/fotos/orquidea.jpg" alt="Kokedama de orquídea" width="1200" height="682"></span>
+  <div class="mi" id="bvC"></div>
+</dialog>
 
 <script src="../assets/produtos.js?v=13"></script>
 <script>
@@ -338,4 +370,22 @@ document.addEventListener('change',e=>{if(e.target.name==='cli'){S.cli=e.target.
 try{S=JSON.parse(localStorage.getItem('kl_teste_cashback'))}catch(e){}
 if(!S||!Array.isArray(S.peds)||!S.peds.length)S=base();
 tela();
+
+/* ===== Pop-up de boas-vindas (teste: o e-mail não é guardado nem enviado) ===== */
+const BV={espera:20,chave:'kl_teste_boasvindas'};
+const bv=$('bv'), bvVisto=()=>{try{return localStorage.getItem(BV.chave)}catch(e){return null}}, bvMarca=()=>{try{localStorage.setItem(BV.chave,'1')}catch(e){}};
+function bvAbre(){
+ if(bv.open)return;
+ $('bvC').innerHTML=`<h2 id="bvT">Um presente que floresce de novo</h2><p class="tx">Cadastre-se e receba <b>${REG.pct}% de volta</b> na sua primeira kokedama, para usar no próximo presente.</p>
+ <form novalidate><label for="bvE">Seu e-mail</label><input id="bvE" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"><div class="er" id="bvR" role="alert" hidden>Confira o e-mail.</div><button class="btn g">Quero meu cashback</button></form>
+ <p class="rg">Liberado após o pagamento e a entrega. Vale por ${REG.dias} dias, em pedidos a partir de ${R(REG.minimo)} em kokedamas, sem contar o frete. Você também recebe nossas novidades por e-mail e pode sair quando quiser.</p>`;
+ bv.showModal();$('bvT').tabIndex=-1;$('bvT').focus({preventScroll:true});bvMarca();bv.scrollTop=0;
+}
+$('verbv').onclick=bvAbre; $('bvX').onclick=()=>bv.close();
+bv.addEventListener('click',e=>{if(e.target===bv||e.target.id==='bvOk')bv.close();if(e.target.id==='bvOk'){abrir('cliente');$('loja').scrollIntoView({block:'start'})}});
+bv.addEventListener('submit',e=>{e.preventDefault();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('bvE').value.trim())){$('bvR').hidden=false;$('bvE').focus();return}
+ $('bvC').innerHTML=`<h2 id="bvT">Que bom ter você aqui!</h2><p class="tx">Seu cadastro está pronto. Use este mesmo e-mail no pedido, e o cashback fica guardado para você.</p><button class="btn g" id="bvOk">Escolher minha kokedama</button><p class="rg">No teste, nenhum e-mail é guardado ou enviado.</p>`;$('bvOk').focus()});
+// não interrompe quem já está escolhendo ou digitando: tenta de novo a cada 5 segundos
+if(!bvVisto())setTimeout(function t(){if(bvVisto())return;const a=document.activeElement;if(aba!=='cliente'||cart().length||a&&a.matches('input:not([type=radio])'))return setTimeout(t,5000);bvAbre()},BV.espera*1000);
 </script></body></html>
