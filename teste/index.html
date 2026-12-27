@@ -115,11 +115,19 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .oc button{border:1.5px solid var(--l);background:#fff;border-radius:16px;min-height:78px;padding:11px 4px 10px;font:inherit;font-size:13.5px;font-weight:700;color:var(--v);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.1}
 .oc svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .oc button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--c)}
-.ocf{padding:2px 2px 14px;border-bottom:1px solid var(--l);margin-bottom:12px}.ocf p{font-size:14.5px;margin-top:5px}.ocf .lk{margin-top:4px}
-.ocf+.prod{border:0;padding-top:0}
-.ganha{text-wrap:balance}
 .prod .pq{text-wrap:balance;font-size:13px;line-height:1.4;margin-top:3px}
 .prod .des{width:64px;height:64px;border-radius:12px;background:var(--c);flex:none;display:block}
+/* Consultor de presentes */
+.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
+.pf button{border:1.5px solid var(--l);background:var(--c2);border-radius:14px;min-height:52px;padding:8px 6px;font:inherit;font-size:13px;font-weight:700;line-height:1.25;color:var(--v);cursor:pointer;text-wrap:balance}
+.pf button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--c)}
+.sg{background:var(--c2);border-radius:18px;overflow:hidden}.sg .fig img{width:100%;height:auto;aspect-ratio:1200/682;object-fit:cover}
+.sg .in{padding:16px}.sg h2{font-size:32px}.sg .in>p{font-size:15px;line-height:1.5;margin-top:6px;text-wrap:pretty}
+.sg ul{list-style:none;margin-top:12px;border-top:1px solid var(--l)}.sg li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--l);padding:9px 0;font-size:13.5px}.sg li span{color:var(--s)}.sg li b{text-align:right}
+.fr{margin-top:14px;font-size:13px;color:var(--s)}.fr q{display:block;font-family:Caveat;font-weight:700;font-size:25px;line-height:1.12;color:var(--v);margin-top:4px;quotes:"“" "”";text-wrap:balance}
+.sg .btn{width:100%;margin-top:14px;padding:12px 8px;font-size:clamp(13px,3.9vw,15px);min-height:50px}.sg .btn+.btn{margin-top:8px}
+.no{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:14.5px;font-weight:700;color:var(--v)}.no .qtd{background:#fff;color:var(--t)}
+.tb{font-size:15px;font-weight:700;color:var(--v);margin:22px 0 14px}.tb+.prod{border:0;padding-top:0}
 /* Lembre de mim */
 .lm form{margin-top:16px}.lm label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
 .lm input,.lm select{width:100%;height:48px;font:inherit;font-size:16px;padding:0 14px;border:1.5px solid var(--l);border-radius:12px;background-color:#FFFDF8;color:var(--t)}
@@ -247,6 +255,20 @@ const OC=[
  {n:'Proteção',f:'Para cuidar de quem você gosta.',i:'<path d="M12 3.500l7 2.700v5.300c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6.200zM9 12l2.200 2.200L15.200 10"/>',p:{'Espadinha':'Conhecida por proteger a casa.','Tuia':'Sempre verde, firme o ano todo.'}},
  {n:'Fortuna',f:'Para desejar tudo de bom.',i:'<path d="M12 3.500l2.500 5.300 5.800.7-4.300 4 1.100 5.800L12 16.500l-5.100 2.800L8 13.500l-4.300-4 5.800-.7z"/>',p:{'Kalanchoe':'Conhecida como flor da fortuna.','Zamioculca':'Ligada à prosperidade.','Jiboia Enjoy Mini':'Cresce sem parar, como um bom ano.'}}
 ];
+/* ===== Consultor: flor, fácil e pets seguem a tabela de cuidados do site ===== */
+const CUID={ // [floresce, muito fácil, segura para pets, água, luz]
+ 'Espadinha':[0,1,0,'Pouca','Boa claridade'],'Kalanchoe':[1,1,0,'Pouca','Boa claridade'],'Antúrio':[1,0,0,'Moderada','Boa claridade'],'Bico-de-papagaio':[1,0,0,'Moderada','Sol suave'],'Tuia':[0,0,0,'Moderada','Sol direto'],'Bromélia':[1,1,1,'Moderada','Boa claridade'],'Orquídea':[1,0,1,'Moderada','Boa claridade'],'Zamioculca':[0,1,0,'Pouca','Sol suave'],'Jiboia Limão':[0,1,0,'Moderada','Boa claridade'],'Jiboia Enjoy Mini':[0,1,0,'Moderada','Boa claridade'],'Filodendro Birkin':[0,0,0,'Moderada','Boa claridade']};
+const PERF=['Ama flores','Vive na correria','Tem pet em casa'];
+// por ocasião: frase para a tag e 4 indicações [sem perfil, ama flores, correria, pet]
+const SUG=[
+ {q:'Que o nosso amor floresça todos os dias.',s:[['Antúrio','O vermelho em forma de coração já diz tudo. É a escolha para quem quer ser direto no carinho.'],['Orquídea','Elegante e delicada, transforma um “te amo” em algo que se admira por semanas.'],['Zamioculca','Forte e discreta, pede pouco e está sempre lá. Como um amor tranquilo.'],['Bromélia','Cor quente de paixão, numa planta segura para cães e gatos.']]},
+ {q:'Que o seu novo ciclo venha cheio de vida.',s:[['Bromélia','Colorida como uma festa, e a cor dura meses. O aniversário passa, o presente continua.'],['Orquídea','Pode florescer de novo, e assim lembra a data outras vezes.'],['Kalanchoe','Cheia de flores e muito fácil de cuidar. Alegria sem dar trabalho.'],['Orquídea','Um presente marcante e seguro para cães e gatos.']]},
+ {q:'Que esta casa seja cheia de boas histórias.',s:[['Zamioculca','Vai bem até nos cantos com menos sol, ótima para quem ainda está arrumando tudo.'],['Bromélia','Leva cor para a sala nova e é muito fácil de cuidar.'],['Espadinha','Pede pouca água e é conhecida por proteger a casa. Perfeita em dias de mudança.'],['Bromélia','Dá vida à casa nova e é segura para cães e gatos.']]},
+ {q:'Você fez toda a diferença.',s:[['Kalanchoe','Muitas flores pequenas, como as muitas gentilezas que você quer agradecer.'],['Orquídea','Para um obrigado à altura de quem fez muito por você.'],['Bromélia','Bonita por meses e muito fácil de cuidar. Agradece sem dar trabalho.'],['Bromélia','Alegre, durável e segura para cães e gatos.']]},
+ {q:'Para proteger você e tudo o que você ama.',s:[['Espadinha','A mais lembrada quando o assunto é proteção. Firme, bonita e muito fácil de cuidar.'],['Antúrio','Flores vermelhas na entrada da casa, para cuidar de quem chega e de quem mora.'],['Espadinha','Protege pela tradição e ainda pede pouca água.'],['Bromélia','Aqui, proteger também é cuidar dos bichos: ela é segura para cães e gatos.']]},
+ {q:'Que não falte motivo para sorrir.',s:[['Kalanchoe','É conhecida como flor da fortuna. Um jeito delicado de desejar tudo de bom.'],['Kalanchoe','A flor da fortuna, com dezenas de florzinhas para desejar tudo de bom.'],['Zamioculca','Ligada à prosperidade e muito fácil de cuidar. A sorte de quem tem pouco tempo.'],['Orquídea','Um desejo de coisas boas que pode florescer de novo, seguro para cães e gatos.']]}
+];
+let perf=null;
 const FERRO='<svg class="des" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#2A2A28" stroke-width="2.600" stroke-linecap="round"><ellipse cx="32" cy="22" rx="18" ry="6"/><ellipse cx="32" cy="44" rx="18" ry="6"/><path d="M46 25.800v22"/></g></svg>';
 let oc=null;
 const CLI={a:{nome:'Ana',email:'ana@teste.com',cod:'KL-T1',tipo:'Cliente nova'},b:{nome:'Bia',email:'bia@teste.com',cod:'KL-T2',tipo:'Já comprou em 2026'},c:{nome:'Caio',cod:'KL-T3',team:true},d:{nome:'Dora',cod:'KL-T4',team:true}};
@@ -304,17 +326,31 @@ $('lmF').addEventListener('submit',e=>{e.preventDefault();const qm=$('lmQ').valu
  S.lem=S.lem||[];S.lem.push({id:Date.now(),cli:S.cli,q:qm,t:+$('lmT').value,d,m});$('lmF').reset();tela()});
 function novo(s){S=s;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
 
+function consultor(O,linha){
+ const g=SUG[oc],[n,pq]=g.s[perf===null?0:perf+1],p=P(n),c=CUID[n],f=PROD.find(x=>x.ac),i=PROD.indexOf(p),k=PROD.indexOf(f),tem=q[n]||0;
+ const serve=x=>x!==n&&P(x)&&(perf===null||CUID[x][perf]);
+ // com pet, mostra só as seguras; nos outros casos, as da ocasião que combinam com a pessoa
+ const mais_=(perf===2?Object.keys(CUID):Object.keys(O.p)).filter(serve);
+ return `<p><b>Como é quem vai receber?</b></p><div class="pf">${PERF.map((t,j)=>`<button data-pf="${j}" aria-pressed="${perf===j}">${t}</button>`).join('')}</div>
+ <div class="sg"><span class="fig${/^(Bromélia|Espadinha|Kalanchoe|Tuia)$/.test(n)?'':' esc'}"><img src="../assets/fotos/${p.foto}" alt="Kokedama de ${n}" width="1200" height="682"></span><div class="in"><h2>${n}</h2><p>${pq}</p>
+ <ul><li><span>Cuidado</span><b>${c[1]?'Muito fácil':'Intermediário'}</b></li><li><span>Água</span><b>${c[3]}</b></li><li><span>Luz</span><b>${c[4]}</b></li><li><span>Cães e gatos</span><b>${c[2]?'Segura':'Tóxica, manter longe'}</b></li></ul>
+ <div class="fr">Uma ideia para a tag do presente<q>${g.q}</q></div>
+ ${tem?`<div class="no" role="status"><span>No seu pedido</span><div class="qtd"><button data-q="${i}" data-d="-1" aria-label="Menos ${n}">−</button><span>${tem}</span><button data-q="${i}" data-d="1" aria-label="Mais ${n}">+</button></div></div>${q[f.nome]?'':`<button class="btn claro" data-leva="${k}">Juntar o suporte de ferro · ${R(f.preco)}</button>`}`
+ :`<button class="btn" data-leva="${i}">Levar esta sugestão · ${R(p.preco)}</button>${q[f.nome]?'':`<button class="btn claro" data-leva="${i},${k}">Levar com suporte · ${R(p.preco+f.preco)}</button>`}`}
+ </div></div>${mais_.length?`<p class="tb">Também combina${mais_.length>1?'m':''}</p>`+mais_.map(x=>linha(P(x),O.p[x]||(x==='Orquídea'?'Delicada e segura para pets.':'Colorida e segura para pets.'))).join(''):''}
+ <button class="lk" data-oc="" style="margin-top:14px">Ver todas as kokedamas</button>`;
+}
 function tela(){
  salvar();
  $('hoje').textContent=BR(S.hoje);
  document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===aba));
  ['cliente','conta','bast','regras'].forEach(i=>$(i).hidden=i!==aba);
  $('clis').innerHTML=Object.entries(CLI).filter(([,c])=>!c.team).map(([k,c])=>`<label class="cli"><input type="radio" name="cli" value="${k}" ${S.cli===k?'checked':''}><span><b>${c.nome}</b><small>${c.tipo}</small></span></label>`).join('');
- const O=OC[oc], linha=p=>{const i=PROD.indexOf(p);return `<div class="prod">${p.ac?FERRO:`<img src="../assets/fotos/${p.foto}" alt="" loading="lazy" width="64" height="64">`}<div class="tx"><h3>${p.nome}</h3>${p.ac||O?`<p class="pq">${p.ac?p.tx:O.p[p.nome]}</p>`:''}<div class="pr">${R(p.preco)}</div>${p.ac?'':`<div class="cb">Cashback ${R(Math.round(p.preco*REG.pct/100))}</div>`}</div><div class="qtd"><button data-q="${i}" data-d="-1" aria-label="Menos ${p.nome}">−</button><span>${q[p.nome]||0}</span><button data-q="${i}" data-d="1" aria-label="Mais ${p.nome}">+</button></div></div>`};
+ const O=OC[oc], linha=(p,pq)=>{const i=PROD.indexOf(p);return `<div class="prod">${p.ac?FERRO:`<img src="../assets/fotos/${p.foto}" alt="" loading="lazy" width="64" height="64">`}<div class="tx"><h3>${p.nome}</h3>${p.ac||pq?`<p class="pq">${p.ac?p.tx:pq}</p>`:''}<div class="pr">${R(p.preco)}</div>${p.ac?'':`<div class="cb">Cashback ${R(Math.round(p.preco*REG.pct/100))}</div>`}</div><div class="qtd"><button data-q="${i}" data-d="-1" aria-label="Menos ${p.nome}">−</button><span>${q[p.nome]||0}</span><button data-q="${i}" data-d="1" aria-label="Mais ${p.nome}">+</button></div></div>`};
  $('ocs').innerHTML=OC.map((o,i)=>`<button data-oc="${i}" aria-pressed="${oc===i}"><svg viewBox="0 0 24 24" aria-hidden="true">${o.i}</svg>${o.n}</button>`).join('');
- $('ocT').textContent=O?'Nossas sugestões':'Escolha a kokedama (preços de 2027)';
- $('prods').innerHTML=(O?`<div class="ocf"><h2>${O.n}</h2><p>${O.f}</p><button class="lk" data-oc="">Ver todas as kokedamas</button></div>`:'')+(O?Object.keys(O.p).map(P).filter(Boolean):PROD.filter(p=>!p.ac)).map(linha).join('');
- $('acs').innerHTML=PROD.filter(p=>p.ac).map(linha).join('');
+ $('ocT').textContent=O?'Nossa sugestão para '+O.n.toLowerCase():'Escolha a kokedama (preços de 2027)';
+ $('prods').innerHTML=O?consultor(O,linha):PROD.filter(p=>!p.ac).map(p=>linha(p)).join('');
+ $('acs').innerHTML=PROD.filter(p=>p.ac).map(p=>linha(p)).join('');
  resumo(); bastidores(); lembretes(); if(C.passo==='dentro'||!$('conta').innerHTML)conta_();
 }
 function resumo(){
@@ -426,9 +462,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('cup' in d){usa=d.cup||null;resumo()}
  else if(d.lv){S.hoje=d.lv;tela();$('lmA').scrollIntoView({block:'center'})}
  else if(d.lx){S.lem=S.lem.filter(l=>l.id!==+d.lx);tela()}
- else if('oc' in d){if(d.abre){$('feito').hidden=true;$('loja').hidden=false}oc=d.oc===''||(+d.oc===oc&&!d.abre)?null:+d.oc;tela();const f=oc===null?null:$('ocT');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})}
+ else if('oc' in d){if(d.abre){$('feito').hidden=true;$('loja').hidden=false}oc=d.oc===''||(+d.oc===oc&&!d.abre)?null:+d.oc;perf=null;tela();const f=oc===null?null:$('ocT');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(d.aba)abrir(d.aba);
- else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);b.parentNode.querySelector('span').textContent=q[n];resumo()}
+ else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);if(oc===null){b.parentNode.querySelector('span').textContent=q[n];resumo()}else{const l=b.closest('#prods,#acs').id,a=b.getAttribute('aria-label');tela();const v=document.querySelector(`#${l} [aria-label="${a}"]`);if(v)v.focus({preventScroll:true})}}
+ else if(d.leva){d.leva.split(',').forEach(x=>{const n=PROD[x].nome;q[n]=(q[n]||0)+1});tela()}
+ else if(d.pf){perf=perf===+d.pf?null:+d.pf;tela();document.querySelector(`[data-pf="${d.pf}"]`).focus({preventScroll:true})}
  else if(d.a){const o=S.peds.find(x=>x.id===+d.id);if(d.a==='ent')o.ent=S.hoje;else o[d.a]=true;tela()}
  else if(b.id==='outro'){$('feito').hidden=true;$('loja').hidden=false;tela()}
  else if(b.id==='verbast'){abrir('bast');document.querySelector('.abas').scrollIntoView({block:'start'})}
