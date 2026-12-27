@@ -120,6 +120,15 @@ h2{font-family:Caveat;font-size:30px;line-height:1;color:var(--v)}
 .ganha{text-wrap:balance}
 .prod .pq{text-wrap:balance;font-size:13px;line-height:1.4;margin-top:3px}
 .prod .des{width:64px;height:64px;border-radius:12px;background:var(--c);flex:none;display:block}
+/* Lembre de mim */
+.lm form{margin-top:16px}.lm label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+.lm input,.lm select{width:100%;height:48px;font:inherit;font-size:16px;padding:0 14px;border:1.5px solid var(--l);border-radius:12px;background-color:#FFFDF8;color:var(--t)}
+.lm select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2335461F' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.lm .dm{display:grid;grid-template-columns:2fr 3fr;gap:8px}.lm form .btn{width:100%;margin-top:16px;font-size:15px}
+.lm h2+p{margin-top:8px}.lm form+.peq{margin-top:12px}
+.li{border-top:1px solid var(--l);margin-top:16px;padding-top:14px}.li b{display:block;font-size:15px;color:var(--v)}.li+.li{margin-top:10px}.li .cl{margin-top:2px}
+.avl{background:#E7EEDB;border-radius:18px;padding:16px;margin-bottom:12px}.avl b{display:block;font-size:16px;color:var(--v2);line-height:1.35}.avl p{font-size:14px;line-height:1.45;margin-top:4px;text-wrap:balance}.avl .btn{margin-top:12px}
+#lmA{margin-top:12px}#lmA:empty{display:none}#lmA .avl:last-child{margin-bottom:0}
 /* Pop-up de boas-vindas */
 .bv{border:0;padding:0;margin:auto;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:24px;background:var(--c2);color:var(--t);box-shadow:0 30px 70px -20px rgba(35,42,23,.6)}
 .bv::backdrop{background:rgba(35,42,23,.55)}
@@ -166,6 +175,7 @@ html:has(.bv[open]){overflow:hidden}
   <div class="sec">Quem está comprando</div>
   <div class="cx" id="clis"></div>
   <div class="saldo" id="saldo"></div>
+  <div id="lmA"></div>
   <div id="feito" tabindex="-1" hidden></div>
   <div id="loja">
     <div class="sec">Qual é a ocasião?</div>
@@ -178,6 +188,13 @@ html:has(.bv[open]){overflow:hidden}
     <div class="sec">Resumo</div>
     <div class="cx" id="res"></div>
   </div>
+  <div class="sec">Datas especiais</div>
+  <div class="cx lm"><h2>Lembre de mim</h2><p>Salve as datas de quem você ama. A gente avisa 15 dias antes, com sugestões de presente.</p>
+    <form id="lmF" novalidate autocomplete="off"><label for="lmQ">Para quem?</label><input id="lmQ" maxlength="40" placeholder="Ex.: mãe, Helena">
+      <label for="lmT">O que vamos celebrar?</label><select id="lmT"></select>
+      <div class="dm"><div><label for="lmD">Dia</label><select id="lmD"></select></div><div><label for="lmM">Mês</label><select id="lmM"></select></div></div>
+      <div class="er" id="lmE" role="alert" hidden></div><button class="btn">Salvar esta data</button></form>
+    <div id="lmL" aria-live="polite"></div></div>
 </main>
 
 <main id="conta" role="tabpanel" hidden></main>
@@ -187,6 +204,7 @@ html:has(.bv[open]){overflow:hidden}
   <div class="sec">Cashback por cliente</div>
   <div class="cx pc"><label for="busca" class="peq">Buscar por nome ou código</label><input id="busca" type="search" autocomplete="off" placeholder="Ex.: Ana ou KL-T1"><div id="porcli"></div></div>
   <div class="sec">Mensagens para enviar no WhatsApp</div><p class="peq" style="margin:-4px 0 12px">Toque na mensagem: o WhatsApp do cliente abre com o texto pronto. No teste, abre no número da própria Kokelove.</p><div id="avisos"></div>
+  <div class="sec">Lembretes de datas especiais</div><div id="lmS"></div>
   <div class="sec">Pedidos</div><div id="peds"></div>
 </main>
 
@@ -262,6 +280,28 @@ const livres=cli=>creds(cli).filter(c=>c.st==='livre').sort((a,b)=>a.vence<b.ven
 const cart=()=>PROD.filter(p=>q[p.nome]).map(p=>({nome:p.nome,qtd:q[p.nome],preco:p.preco,ac:!!p.ac}));
 
 function salvar(){try{localStorage.setItem('kl_teste_cashback',JSON.stringify(S))}catch(e){}}
+/* ===== Lembre de mim: avisa 15 dias antes; o prazo de produção é de 7 dias ===== */
+const LEM={antes:15,prazo:7}, LT=[['Aniversário',1],['Aniversário de namoro',0],['Aniversário de casamento',0],['Outra data especial',3]], MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const esc_=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'), diasMes=m=>new Date(Date.UTC(2028,m,0)).getUTCDate();
+const op=(a,t)=>`<option value="">${t}</option>`+a.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');
+$('lmT').innerHTML=LT.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');$('lmD').innerHTML=op([...Array(31).keys()].map(i=>i+1),'Dia');$('lmM').innerHTML=op(MES,'Mês');
+// próxima vez que a data acontece (29/02 vira 28/02 nos anos comuns)
+function prox(l){for(let a=+S.hoje.slice(0,4);;a++){const u=new Date(Date.UTC(a,l.m,0)).getUTCDate(),d=a+'-'+String(l.m).padStart(2,'0')+'-'+String(Math.min(l.d,u)).padStart(2,'0');if(d>=S.hoje)return d}}
+const lemb=cli=>(S.lem||[]).filter(l=>!cli||l.cli===cli).map(l=>{const dt=prox(l);return{l,dt,falta:dif(S.hoje,dt),ch:'L'+l.id+'-'+dt}}).sort((a,b)=>a.falta-b.falta);
+const fal=n=>n===0?'É hoje':n===1?'É amanhã':'Faltam '+n+' dias', dm=l=>l.d+' de '+MES[l.m-1];
+const prz=x=>x.falta>=LEM.prazo?`Peça até ${BR(mais(x.dt,-LEM.prazo))} para chegar a tempo.`:'Está em cima da hora. Fale com a gente no WhatsApp para ver se dá tempo.';
+function lembretes(){
+ const m=lemb(S.cli), a=m.filter(x=>x.falta<=LEM.antes);
+ $('lmA').innerHTML=a.map(x=>`<div class="avl"><b>${fal(x.falta)}: ${LT[x.l.t][0].toLowerCase()} (${esc_(x.l.q)})</b><p>${prz(x)}</p><button class="btn" data-oc="${LT[x.l.t][1]}" data-abre="1">Ver sugestões</button></div>`).join('');
+ $('lmL').innerHTML=m.map(x=>`<div class="li"><b>${esc_(x.l.q)}</b><p class="peq">${LT[x.l.t][0]}, ${dm(x.l)}</p><div class="cl">${x.falta>LEM.antes?`<button class="lk" data-lv="${mais(x.dt,-LEM.antes)}">Testar o aviso</button>`:''}<button class="lk" data-lx="${x.l.id}">Remover</button></div></div>`).join('');
+ const e=S.env||{}, t=lemb().filter(x=>x.falta<=LEM.antes), pd=t.filter(x=>!e[x.ch]);
+ const txt=x=>`Oi, ${CLI[x.l.cli].nome}! 🌿 Você pediu para a gente lembrar: ${LT[x.l.t][0].toLowerCase()} (${x.l.q}), dia ${BR(x.dt).slice(0,5)}. ${x.falta>=LEM.prazo?`Pedindo até ${BR(mais(x.dt,-LEM.prazo)).slice(0,5)}, a kokedama chega a tempo.`:'Quer que a gente veja se ainda dá tempo?'} Escolha aqui: https://kokelovebrasil.com.br/pedido/`;
+ $('lmS').innerHTML=pd.length?pd.map(x=>`<div class="cx"><div class="ph"><div><b>${CLI[x.l.cli].nome}</b><p class="peq">${LT[x.l.t][0]} (${esc_(x.l.q)})<br>${fal(x.falta)}</p></div><div class="selos"><span class="selo s-be">WhatsApp pronto</span></div></div><a class="msg zap" href="https://wa.me/${ZAP}?text=${encodeURIComponent(txt(x))}" target="_blank" rel="noopener"><span>${esc_(txt(x))}</span><b>Abrir WhatsApp de ${CLI[x.l.cli].nome}</b></a><button class="lk" data-env="${x.ch}">Já enviei, marcar como enviada</button></div>`).join(''):`<div class="cx"><p class="peq">${t.length?'Todos os lembretes de hoje já foram enviados.':'Nenhum lembrete para enviar hoje. Eles aparecem 15 dias antes de cada data salva.'}</p></div>`;
+}
+$('lmF').addEventListener('submit',e=>{e.preventDefault();const qm=$('lmQ').value.trim(),d=+$('lmD').value,m=+$('lmM').value;
+ const er=!qm?'Escreva para quem é.':!d||!m?'Escolha o dia e o mês.':d>diasMes(m)?`${MES[m-1][0].toUpperCase()+MES[m-1].slice(1)} não tem dia ${d}.`:'';
+ $('lmE').hidden=!er;$('lmE').textContent=er;if(er)return;
+ S.lem=S.lem||[];S.lem.push({id:Date.now(),cli:S.cli,q:qm,t:+$('lmT').value,d,m});$('lmF').reset();tela()});
 function novo(s){S=s;q={};usa='auto';$('feito').hidden=true;$('loja').hidden=false;tela()}
 
 function tela(){
@@ -275,7 +315,7 @@ function tela(){
  $('ocT').textContent=O?'Nossas sugestões':'Escolha a kokedama (preços de 2027)';
  $('prods').innerHTML=(O?`<div class="ocf"><h2>${O.n}</h2><p>${O.f}</p><button class="lk" data-oc="">Ver todas as kokedamas</button></div>`:'')+(O?Object.keys(O.p).map(P).filter(Boolean):PROD.filter(p=>!p.ac)).map(linha).join('');
  $('acs').innerHTML=PROD.filter(p=>p.ac).map(linha).join('');
- resumo(); bastidores(); if(C.passo==='dentro'||!$('conta').innerHTML)conta_();
+ resumo(); bastidores(); lembretes(); if(C.passo==='dentro'||!$('conta').innerHTML)conta_();
 }
 function resumo(){
  const it=cart(), s=soma(it), x=acess(it), qt=a=>it.filter(i=>!!i.ac===a).reduce((t,i)=>t+i.qtd,0), nk=qt(false), na=qt(true), n=nk+na, tn=[nk&&un(nk,'kokedama'),na&&un(na,'acessório')].filter(Boolean).join(' + '), lv=livres(S.cli), pode=s>=REG.minimo;
@@ -381,10 +421,12 @@ $('conta').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
 function abrir(a){aba=a;tela()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.av){S.hoje=mais(S.hoje,+d.av);tela()}
- else if(d.cen){aba=d.cen==='vence'||d.cen==='canc'?'bast':'cliente';novo(CEN[d.cen]());document.querySelector('.abas').scrollIntoView({block:'start'})}
+ else if(d.cen){aba=d.cen==='vence'||d.cen==='canc'?'bast':'cliente';novo(Object.assign(CEN[d.cen](),d.cen==='zero'?{}:{lem:S.lem}));document.querySelector('.abas').scrollIntoView({block:'start'})}
  else if(d.env){S.env[d.env]=true;tela()}
  else if('cup' in d){usa=d.cup||null;resumo()}
- else if('oc' in d){oc=d.oc===''||+d.oc===oc?null:+d.oc;tela();const f=oc===null?null:$('ocT');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})}
+ else if(d.lv){S.hoje=d.lv;tela();$('lmA').scrollIntoView({block:'center'})}
+ else if(d.lx){S.lem=S.lem.filter(l=>l.id!==+d.lx);tela()}
+ else if('oc' in d){if(d.abre){$('feito').hidden=true;$('loja').hidden=false}oc=d.oc===''||(+d.oc===oc&&!d.abre)?null:+d.oc;tela();const f=oc===null?null:$('ocT');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(d.aba)abrir(d.aba);
  else if(d.q){const n=PROD[d.q].nome;q[n]=Math.max(0,(q[n]||0)+ +d.d);b.parentNode.querySelector('span').textContent=q[n];resumo()}
  else if(d.a){const o=S.peds.find(x=>x.id===+d.id);if(d.a==='ent')o.ent=S.hoje;else o[d.a]=true;tela()}
@@ -419,5 +461,5 @@ bv.addEventListener('submit',e=>{e.preventDefault();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('bvE').value.trim())){$('bvR').hidden=false;$('bvE').focus();return}
  $('bvC').innerHTML=`<h2 id="bvT">Que bom ter você aqui!</h2><p class="tx">Seu cadastro está pronto. Use este mesmo e-mail no pedido, e o cashback fica guardado para você.</p><button class="btn g" id="bvOk">Escolher minha kokedama</button><p class="rg">No teste, nenhum e-mail é guardado ou enviado.</p>`;$('bvOk').focus()});
 // não interrompe quem já está escolhendo ou digitando: tenta de novo a cada 5 segundos
-if(!bvVisto())setTimeout(function t(){if(bvVisto())return;const a=document.activeElement;if(aba!=='cliente'||cart().length||a&&a.matches('input:not([type=radio])'))return setTimeout(t,5000);bvAbre()},BV.espera*1000);
+if(!bvVisto())setTimeout(function t(){if(bvVisto())return;const a=document.activeElement;if(aba!=='cliente'||cart().length||a&&a.matches('input:not([type=radio]),select'))return setTimeout(t,5000);bvAbre()},BV.espera*1000);
 </script></body></html>
