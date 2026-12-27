@@ -4,7 +4,7 @@
 window.KL_KIT = {
   nome: 'Kit Kokelove Guardião',
   preco: null,          // ex.: 129.9
-  vale: true,
+  vale: false,
   plantas: ['Peperômia', 'Fitônia', 'Clorofito', 'Pilea', 'Surpresa (a gente escolhe)'],
   foto: 'kids/kit.jpg'
 };
