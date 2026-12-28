@@ -77,7 +77,7 @@ footer span:first-child::before{content:''}
 <script src="../assets/config.js?v=3"></script>
 <script src="../assets/produtos.js?v=13"></script>
 <script>
-try{sessionStorage.setItem('kl_bazar','1');localStorage.removeItem('kl_cliente')}catch(e){}
+try{sessionStorage.setItem('kl_bazar','1');localStorage.removeItem('kl_cliente');localStorage.removeItem('kl_sessao')}catch(e){}
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
 const P=KL_PRODUTOS.map(p=>Object.assign({},p)), G=document.getElementById('grade');
 function desenha(){

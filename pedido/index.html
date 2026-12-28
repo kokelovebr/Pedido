@@ -61,6 +61,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .tabela-link small{display:block;color:var(--s);font-size:12.5px;margin-top:2px}
 .tabela-link .seta{margin-left:auto;flex:none;color:var(--v)}
 .tabela-link summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.tabela-link summary::-webkit-details-marker{display:none}.tabela-link .seta{transition:transform .25s}.tabela-link[open] .seta{transform:rotate(180deg)}.tab-img{margin-top:14px;border-top:1px solid var(--l);padding-top:14px;text-align:center}.tab-img img{width:100%;height:auto;border-radius:12px}.tab-img a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--v)}
+.repete{background:var(--v);color:var(--c);border-radius:18px;padding:15px 18px;margin-bottom:12px;font-size:14px;line-height:1.5}.repete b{display:block;font-family:Caveat;font-size:27px;line-height:1.05;margin-bottom:3px}
+.so-esc .card:not(.fica){display:none}
+.mais-k{width:100%;margin:2px 0 12px}
 /* conta */
 .conta{background:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
 .conta .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:var(--v)}
@@ -188,7 +191,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 const API=KL.api, ZAP=KL.zap, CHAVE='kl_cliente';
 /* Modo bazar (tablet compartilhado): não lembra o cliente no aparelho e volta para a tabela */
 const BAZAR=(()=>{try{if(/[?&]bazar=1/.test(location.search))sessionStorage.setItem('kl_bazar','1');return sessionStorage.getItem('kl_bazar')==='1'}catch(e){return /[?&]bazar=1/.test(location.search)}})();
-if(BAZAR){document.getElementById('linkConta').remove();try{localStorage.removeItem('kl_cliente')}catch(e){}
+if(BAZAR){document.getElementById('linkConta').remove();try{localStorage.removeItem('kl_cliente');localStorage.removeItem('kl_sessao')}catch(e){}
  addEventListener('DOMContentLoaded',()=>{const b=document.createElement('a');b.href='../bazar/';b.textContent='← Voltar à tabela';
   b.style.cssText='position:fixed;left:14px;bottom:96px;z-index:60;background:#fff;color:#35461F;border:1.5px solid #35461F;border-radius:999px;padding:10px 18px;font:600 15px Quicksand,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)';
   document.body.appendChild(b)});
@@ -278,7 +281,7 @@ if(pre){const i=D.lista.findIndex(p=>p.nome===pre); if(i>=0) setTimeout(()=>L.ch
 let cli=null; // {nome,zap,email,end,bairro,cidade}
 function lerCli(){if(BAZAR)return null;try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){return null}}
 function gravarCli(c){if(BAZAR)return;try{localStorage.setItem(CHAVE,JSON.stringify(c))}catch(e){}}
-function apagarCli(){try{localStorage.removeItem(CHAVE)}catch(e){}}
+function apagarCli(){try{localStorage.removeItem(CHAVE);localStorage.removeItem('kl_sessao')}catch(e){}}
 function setCidade(v){const s=$('cidade');if(!v)return;if(![...s.options].some(o=>o.value===v)){const o=document.createElement('option');o.textContent=v;s.appendChild(o)}s.value=v}
 function modoConhecido(c){
  cli=c; ['convite','login'].forEach(id=>$(id).classList.add('oculto')); $('ola').classList.remove('oculto');
@@ -338,7 +341,7 @@ function entrar(){
  const b=$('entrar'); b.disabled=true; b.textContent='Entrando…'; erroL('');
  post({acao:'entrar',email:emailLogin,codigo:c}).then(r=>{
    b.disabled=false; b.textContent='Entrar';
-   if(r&&r.ok&&r.cliente){gravarCli(r.cliente);modoConhecido(r.cliente);return}
+   if(r&&r.ok&&r.cliente){gravarCli(r.cliente);try{if(r.token&&!BAZAR)localStorage.setItem('kl_sessao',r.token)}catch(e){}modoConhecido(r.cliente);return}
    erroL(r&&r.erro==='expirou'?'O código expirou. Peça um novo.':'Código incorreto. Confira e tente de novo.');
  }).catch(()=>{b.disabled=false;b.textContent='Entrar';erroL('Não conseguimos entrar agora. Tente de novo em instantes.')});
 }
@@ -392,4 +395,28 @@ function fim(r,dados){
   setTimeout(()=>location.href='../bazar/',90000);
  }
 }
+/* ---------- comprar novamente (vem de /conta/ com ?repetir=1) ---------- */
+(function(){
+ if(KS.get('repetir')!=='1'||BAZAR)return;
+ let d=null;try{d=JSON.parse(sessionStorage.getItem('kl_repetir')||'null')}catch(e){}
+ if(!d||!d.itens)return;
+ const fora=[];
+ d.itens.forEach(x=>{const i=D.lista.findIndex(p=>p.nome===x.nome);
+  if(i<0){fora.push(x.qtd+'× '+x.nome);return}
+  const c=L.children[i];c.classList.add('fica');q[i]+=x.qtd;
+  if(qc[i]){const k=Math.max(0,D.lista[i].cores.findIndex(y=>y.nome===x.cor));qc[i][k]+=x.qtd;
+   c.querySelectorAll('.cor .qtd span').forEach((e,n)=>e.textContent=qc[i][n]);c.querySelector('img').src='../assets/fotos/'+D.lista[i].cores[k].foto}
+  else c.querySelector('.qtd span').textContent=q[i]});
+ if(fora.length)$('outra').value=fora.join(', ');
+ const n=document.createElement('div');n.className='repete';n.innerHTML='<b>Sua escolha já está aqui</b>';n.append('Agora é só escolher a data de entrega e conferir o endereço.');$('tabela').before(n);
+ if(L.querySelector('.fica')){L.classList.add('so-esc');const b=document.createElement('button');b.type='button';b.className='btn claro mais-k';b.textContent='Adicionar outra kokedama';b.onclick=()=>{L.classList.remove('so-esc');b.remove()};L.after(b)}
+ if(d.onde&&d.onde!=='cad'){
+  const temCad=!$('escolhaEnd').classList.contains('oculto');
+  if(temCad){document.querySelector('input[name=onde][value=outro]').checked=true;onde();document.activeElement&&document.activeElement.blur()}
+  if(d.onde.end){$('end').value=d.onde.end;$('bairro').value=d.onde.bairro||'';setCidade(d.onde.cidade)}
+  else if(!temCad){$('end').value='';$('bairro').value=''}}
+ atual();scrollTo(0,0);
+ if(d.previa){const v=document.createElement('div');v.className='erro ok';v.style.display='block';v.textContent='Isto é uma prévia: nenhum pedido será enviado.';n.after(v);
+  $('enviar').onclick=()=>{alert('Prévia: aqui o pedido seria enviado normalmente. Nada foi enviado.')}}
+})();
 </script></body></html>
