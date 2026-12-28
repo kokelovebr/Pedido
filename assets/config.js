@@ -12,6 +12,8 @@ window.KL = {
   // Preços em vigor (sem promoção à mostra): valem por cima da planilha e da lista padrão.
   // Para mudar o preço de uma kokedama, troque aqui. Para voltar ao preço da planilha, apague a linha.
   precos: {'Espadinha':59.9,'Kalanchoe':59.9,'Antúrio':79.9,'Bico-de-papagaio':79.9,'Tuia':99.9,'Bromélia':89.9,'Orquídea':129.9},
+  // Meus pedidos e Comprar novamente em /conta/ (false esconde o convite para quem já estava logado).
+  historico: true,
   api: 'https://script.google.com/macros/s/AKfycbyNbGJhBDS9WP8kTfOo0nV-3DLWWVVq2QpuI9a8ksqDs1ItTk-Hz6CmSTRB_de2BrMU-Q/exec'
 };
 
