@@ -1,30 +1,13 @@
-/* Meus pedidos + Comprar novamente (página /conta/).
+/* Minhas compras + Comprar novamente (página /conta/).
    Os pedidos vêm da planilha pela ação "meusPedidos" (arquivo Historico.gs no Apps Script) e só
    aparecem para quem confirmou o e-mail com o código, que devolve a chave guardada em kl_sessao.
    Quem já estava logado antes do lançamento não tem chave: com  historico: true  no config.js,
    aparece para essa pessoa o convite para confirmar o e-mail.
    Prévia com pedidos de exemplo: /conta/?previa=1 */
 (function(){
- const $=i=>document.getElementById(i), P=window.KL_PRODUTOS||[], FOTOS='../assets/fotos/';
+ const $=i=>document.getElementById(i), {el,dia,itens,foto,EXEMPLO}=KLCompras;
  const previa=new URLSearchParams(location.search).get('previa')==='1';
  const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
- const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
- const folhinha='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-13 14M5 21c1-5 4-8 9-11"/></svg>';
- const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
- const dia=t=>{const m=String(t||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?+m[1]+' de '+MES[m[2]-1]+(+m[3]===new Date().getFullYear()?'':' de '+m[3]):''};
- const prod=n=>P.find(p=>p.nome.toLowerCase()===n.toLowerCase());
- const sing=t=>t.toLowerCase().replace(/ns$/,'m').replace(/s$/,'');
- // "1× Orquídea\nSob consulta: 1× Jiboia Limão (R$ 79,90)" + "Orquídea: 1 branca" -> itens separados por cor
- function itens(o){
-  const l=[];String(o.itens||'').split(/\n| · /).forEach(t=>{t=t.replace(/^\s*Sob consulta:\s*/i,'').trim();if(!t)return;
-   const m=t.match(/^(\d+)\s*[×x]\s*(.+)$/i),qtd=m?+m[1]:1,nome=(m?m[2]:t).replace(/\s*\((?:R\$|valor|Mini Kokedama).*$/i,'').trim(),p=prod(nome);
-   if(!p||!p.cores){l.push({qtd,nome:p?p.nome:nome,p});return}
-   let falta=qtd;const c=(o.cores||{})[p.nome]||'';
-   c.split(',').forEach(x=>{const y=x.trim().match(/^(\d+)\s+(.+)$/);if(!y)return;const k=p.cores.find(z=>sing(z.nome)===sing(y[2]));if(!k||!falta)return;const n=Math.min(+y[1],falta);falta-=n;l.push({qtd:n,nome:p.nome,p,cor:k.nome})});
-   if(falta>0)l.push({qtd:falta,nome:p.nome,p,cor:null})});
-  return l}
- function foto(x){if(!x.p){const i=el('i');i.innerHTML=folhinha;return i}
-  const g=el('img');g.alt='';g.loading='lazy';const c=x.cor&&x.p.cores.find(k=>k.nome===x.cor);g.src=FOTOS+(c?c.foto:x.p.foto);return g}
  function situacao(o){if(/cancel/i.test(o.status+o.pagamento))return['Cancelado','canc'];if(/entreg/i.test(o.status))return['Entregue',''];
   return /^pago/i.test(o.pagamento)?['Em preparação','']:['Aguardando pagamento','pend']}
  // Pedidos antigos têm bairro e cidade dentro do endereço
@@ -91,15 +74,10 @@
  function falhou(){const v=el('div','cx'),k=el('button','btn claro g','Tentar de novo');k.type='button';k.onclick=busca;v.append(el('p','','Não conseguimos carregar seus pedidos agora.'),k);$('pedidos').replaceChildren(v)}
  function busca(){$('pedidos').replaceChildren(el('div','carrega','Carregando seus pedidos…'));
   const dono=cli;
-  post({acao:'meusPedidos',token:chave()}).then(r=>{if(cli!==dono)return;if(r&&r.ok&&r.pedidos){todos=r.pedidos;desenha()}else if(r&&r.erro==='sessao'){try{localStorage.removeItem('kl_sessao')}catch(e){}confirma()}else falhou()}).catch(()=>{if(cli===dono)falhou()})}
+  post({acao:'meusPedidos',token:chave()}).then(r=>{if(cli!==dono)return;if(r&&r.ok&&r.pedidos){todos=r.pedidos;KLCompras.guarda(todos);window.senhaTxt&&senhaTxt(r.temSenha);desenha()}else if(r&&r.erro==='sessao'){try{KLCompras.sair()}catch(e){}confirma()}else falhou()}).catch(()=>{if(cli===dono)falhou()})}
  window.Historico={previa,
   cliente:{nome:'Marcelo',zap:'21900000000',email:'exemplo@kokelove.com',end:'Rua das Flores, 100, apto 201',bairro:'Icaraí',cidade:'Niterói'},
   abrir(c){cli=c;todos=[];const on=previa||!!chave()||!!KL.historico;$('meus').hidden=!on;if(!on)return;
    $('sub').textContent='Peça de novo o que você já comprou ou escolha uma kokedama diferente.';
-   if(previa){todos=EXEMPLO;desenha()}else if(chave())busca();else confirma()}};
- const EXEMPLO=[
-  {os:'nº 0004',data:'22/12/2026',itens:'1× Orquídea\n2× Kalanchoe',cores:{'Orquídea':'1 branca','Kalanchoe':'1 amarela, 1 rosa'},total:249.7,pagamento:'Pago',status:'Novo',end:'Rua das Flores, 100, apto 201',bairro:'Icaraí',cidade:'Niterói'},
-  {os:'nº 0003',data:'16/12/2026',itens:'1× Espadinha',cores:{},total:59.9,pagamento:'Pago',status:'Entregue',end:'Rua do Sol, 45',bairro:'Tijuca',cidade:'Rio de Janeiro'},
-  {os:'nº 0002',data:'10/12/2026',itens:'1× Antúrio\nSob consulta: 1× Jiboia Limão (R$ 79,90)',cores:{},total:159.8,pagamento:'Pago',status:'Entregue',end:'Rua das Flores, 100, apto 201',bairro:'Icaraí',cidade:'Niterói'},
-  {os:'nº 0001',data:'30/11/2026',itens:'1× Orquídea',cores:{},total:129.9,pagamento:'Pago',status:'Entregue',end:'Rua das Flores, 100, apto 201',bairro:'Icaraí',cidade:'Niterói'}];
+   if(previa){todos=EXEMPLO;document.querySelector('#dentro .btn').href='../pedido/?previa=1';desenha()}else if(chave())busca();else confirma()}};
 })();

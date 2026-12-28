@@ -32,7 +32,10 @@ input:focus{outline:none;border-color:var(--v)}
 dl{display:grid;gap:14px}
 dt{font-size:13px;color:var(--s)}dd{font-size:15px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;margin-top:2px}
 .sig{text-align:center;font-family:Caveat;font-weight:700;font-size:23px;color:var(--v);margin-top:26px}
-/* meus pedidos */
+.sn{position:relative}.sn input{padding-right:92px}.ver{position:absolute;right:4px;top:0;bottom:0;border:0;background:none;padding:0 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--v);cursor:pointer}
+.ou{border-top:1px solid var(--l);margin-top:20px;padding-top:14px;text-align:center}.ou p{font-size:14px;color:var(--s)}
+.okk{background:#EAF0DB;color:var(--v);border-radius:14px;padding:12px 16px;font-size:14.5px;font-weight:700;text-align:center;margin-bottom:12px}
+/* minhas compras */
 .pd{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 0 var(--l);margin-bottom:12px}
 .pd-t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--s)}
 .pd-t b{display:block;font-size:15px;color:var(--t)}
@@ -93,11 +96,14 @@ dt{font-size:13px;color:var(--s)}dd{font-size:15px;font-weight:600;line-height:1
   <main>
     <form class="cx" id="pEmail" hidden novalidate>
       <h1>Minha conta</h1>
-      <p>Entre com o e-mail que você usou no pedido. Não precisa de senha: enviamos um código.</p>
+      <p>Entre para ver suas compras e pedir de novo.</p>
       <label for="email">Seu e-mail</label>
       <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="voce@email.com">
+      <label for="senha">Sua senha</label>
+      <div class="sn"><input id="senha" type="password" autocomplete="current-password" maxlength="100"><button type="button" class="ver" aria-pressed="false">Mostrar</button></div>
       <div class="erro" role="alert" hidden></div>
-      <button class="btn g">Enviar código</button>
+      <button class="btn g">Entrar</button>
+      <div class="ou"><p>Primeiro acesso ou esqueceu a senha?</p><button class="lk" type="button" id="porCodigo">Receber um código por e-mail</button></div>
     </form>
     <p class="fora" id="primeira" hidden>É sua primeira compra? <a href="../pedido/">Faça seu pedido</a> e sua conta é criada junto.</p>
 
@@ -112,11 +118,24 @@ dt{font-size:13px;color:var(--s)}dd{font-size:15px;font-weight:600;line-height:1
       <div class="lks"><button class="lk" type="button" id="reenviar">Enviar outro código</button><button class="lk" type="button" id="trocar">Trocar e-mail</button></div>
     </form>
 
+    <form class="cx" id="pSenha" hidden novalidate>
+      <h1 id="snT">Crie sua senha</h1>
+      <p>Assim você entra direto da próxima vez, sem esperar o código.</p>
+      <input type="text" id="snUser" autocomplete="username" hidden>
+      <label for="nova">Nova senha</label>
+      <div class="sn"><input id="nova" type="password" autocomplete="new-password" maxlength="100" aria-describedby="snD"><button type="button" class="ver" aria-pressed="false">Mostrar</button></div>
+      <p class="nota" id="snD" style="margin-top:6px">Pelo menos 8 caracteres.</p>
+      <div class="erro" role="alert" hidden></div>
+      <button class="btn g">Salvar senha</button>
+      <div class="lks" style="justify-content:center"><button class="lk" type="button" id="pular">Agora não</button></div>
+    </form>
+
     <section id="dentro" hidden>
+      <div class="okk" id="aviso" role="status" hidden></div>
       <div class="cx"><h1 tabindex="-1" id="ola"></h1><p id="sub">Que bom ter você por aqui. No próximo pedido, seus dados já aparecem preenchidos.</p><a class="btn g" href="../pedido/">Fazer um pedido</a></div>
-      <div id="meus" hidden><div class="sec">Meus pedidos</div><div id="pedidos" aria-live="polite"></div></div>
+      <div id="meus" hidden><div class="sec">Minhas compras</div><div id="pedidos" aria-live="polite"></div></div>
       <div class="sec">Meus dados</div>
-      <div class="cx"><dl id="dados"></dl><p class="nota">Mudou alguma coisa? Atualize em “Editar dados” no seu próximo pedido ou <a id="zap" target="_blank" rel="noopener" style="font-weight:700;color:var(--v)">fale com a gente</a>.</p></div>
+      <div class="cx"><dl id="dados"></dl><p class="nota">Mudou alguma coisa? Atualize em “Editar dados” no seu próximo pedido ou <a id="zap" target="_blank" rel="noopener" style="font-weight:700;color:var(--v)">fale com a gente</a>.</p><button class="lk" type="button" id="mudaSenha" hidden>Criar senha</button></div>
       <div style="text-align:center"><button class="lk" type="button" id="sair">Sair deste aparelho</button></div>
     </section>
   </main>
@@ -130,20 +149,21 @@ dt{font-size:13px;color:var(--s)}dd{font-size:15px;font-weight:600;line-height:1
 </div>
 <script src="../assets/config.js?v=4"></script>
 <script src="../assets/produtos.js?v=13"></script>
-<script src="../assets/historico.js?v=1"></script>
+<script src="../assets/compras.js?v=1"></script>
+<script src="../assets/historico.js?v=2"></script>
 <script>
-/* Login por código no e-mail. Usa as mesmas ações da página de pedido (codigo / entrar)
+/* Login por senha ou por código no e-mail (primeiro acesso e senha esquecida). Usa as ações entrarSenha / codigo / entrar / criarSenha
    e guarda o cliente no mesmo lugar (kl_cliente), para o pedido já abrir preenchido. */
 const CHAVE='kl_cliente', $=i=>document.getElementById(i);
 const post=o=>fetch(KL.api,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
 let email='';
-function tela(id,foco){['pEmail','pCodigo','dentro'].forEach(x=>$(x).hidden=x!==id);$('primeira').hidden=id!=='pEmail';document.querySelectorAll('.erro').forEach(e=>e.hidden=true);if(foco)$(foco).focus()}
+function tela(id,foco){['pEmail','pCodigo','pSenha','dentro'].forEach(x=>$(x).hidden=x!==id);$('primeira').hidden=id!=='pEmail';document.querySelectorAll('.erro').forEach(e=>e.hidden=true);if(foco)$(foco).focus()}
 function erro(id,t,link){const e=$(id).querySelector('.erro');e.textContent=t;if(link){const a=document.createElement('a');a.href='../pedido/';a.textContent=link;e.append(' ',a)}e.hidden=false}
 function ocupado(id,t){const b=$(id).querySelector('.btn');if(t){b.dataset.t=b.dataset.t||b.textContent;b.textContent=t;b.disabled=true}else{b.textContent=b.dataset.t||b.textContent;b.disabled=false}}
 const zap=n=>{const d=String(n||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:String(n||'')};
 const nome=s=>{const p=String(s||'').trim().split(/\s+/)[0]||'';return p===p.toUpperCase()?p.charAt(0)+p.slice(1).toLowerCase():p};
 function mostra(c,foco){
- $('ola').textContent='Oi'+(nome(c.nome)?', '+nome(c.nome):'')+'!';
+ $('aviso').hidden=true;$('ola').textContent='Oi'+(nome(c.nome)?', '+nome(c.nome):'')+'!';
  const d=$('dados');d.textContent='';
  [['Nome',c.nome],['WhatsApp',zap(c.zap)],['E-mail',c.email],['Endereço',[c.end,c.bairro,c.cidade].filter(Boolean).join(', ')]].filter(x=>x[1]).forEach(([t,v])=>{const l=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t;b.textContent=v;l.append(a,b);d.append(l)});
  tela('dentro',foco&&'ola');
@@ -158,7 +178,29 @@ function pedir(de){
   $('para').textContent=email;$('codigo').value='';tela('pCodigo','codigo');
  }).catch(()=>{ocupado(de);erro(de,'Não conseguimos enviar agora. Tente de novo em instantes.')});
 }
-$('pEmail').onsubmit=e=>{e.preventDefault();email=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){erro('pEmail','Confira o e-mail.');$('email').focus();return}if(email===KL.email){erro('pEmail','Este é o e-mail da equipe. O painel abre pelo coração, no topo do site.');return}pedir('pEmail')};
+$('pEmail').onsubmit=e=>{e.preventDefault();if(!validaEmail())return;const sn=$('senha').value;if(!sn){erro('pEmail','Digite sua senha ou peça um código por e-mail.');$('senha').focus();return}
+ ocupado('pEmail','Entrando…');
+ post({acao:'entrarSenha',email,senha:sn}).then(r=>{ocupado('pEmail');
+  if(r&&r.ok&&r.cliente&&r.token){$('senha').value='';dentro(r);return}
+  erro('pEmail',r&&r.erro==='limite'?'Muitas tentativas. Espere 15 minutos ou entre com o código por e-mail.':'E-mail ou senha não conferem. Se ainda não criou uma senha, peça um código por e-mail.');
+ }).catch(()=>{ocupado('pEmail');erro('pEmail','Não conseguimos entrar agora. Tente de novo em instantes.')})};
+function validaEmail(){email=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){erro('pEmail','Confira o e-mail.');$('email').focus();return false}if(email===KL.email){erro('pEmail','Este é o e-mail da equipe. O painel abre pelo coração, no topo do site.');return false}return true}
+$('porCodigo').onclick=()=>{if(!validaEmail())return;const b=$('porCodigo');b.disabled=true;b.textContent='Enviando…';pedir('pEmail').then(()=>{b.disabled=false;b.textContent='Receber um código por e-mail'})};
+/* entrou: guarda o cliente e a chave; quem veio pelo código e não tem senha é convidado a criar */
+function dentro(r,codigo){try{localStorage.setItem(CHAVE,JSON.stringify(r.cliente))}catch(e){}KLCompras.entrou(r.token);senhaTxt(r.temSenha!==false);
+ if(codigo&&r.token&&r.temSenha===false){novaSenha(r.cliente,false);return}mostra(r.cliente,true)}
+window.senhaTxt=tem=>{$('mudaSenha').textContent=tem?'Trocar senha':'Criar senha';$('mudaSenha').hidden=!KLCompras.chave()};
+let depois=null;
+function novaSenha(c,troca){depois=c;$('snUser').value=c.email||'';$('snT').textContent=troca?'Sua nova senha':'Crie sua senha';$('pular').textContent=troca?'Voltar':'Agora não';$('nova').value='';tela('pSenha','nova')}
+$('mudaSenha').onclick=()=>{let c=null;try{c=JSON.parse(localStorage.getItem(CHAVE))}catch(e){}if(c)novaSenha(c,$('mudaSenha').textContent==='Trocar senha')};
+$('pular').onclick=()=>mostra(depois,true);
+$('pSenha').onsubmit=e=>{e.preventDefault();const v=$('nova').value;if(v.length<8){erro('pSenha','A senha precisa ter pelo menos 8 caracteres.');$('nova').focus();return}
+ ocupado('pSenha','Salvando…');
+ post({acao:'criarSenha',token:KLCompras.chave(),senha:v}).then(r=>{ocupado('pSenha');
+  if(r&&r.ok){$('nova').value='';senhaTxt(true);mostra(depois,true);$('aviso').textContent='Senha salva! Ela já vale no próximo acesso.';$('aviso').hidden=false;return}
+  erro('pSenha',r&&r.erro==='sessao'?'Sua sessão terminou. Saia e entre de novo com o código.':'Não conseguimos salvar. Tente de novo em instantes.');
+ }).catch(()=>{ocupado('pSenha');erro('pSenha','Não conseguimos salvar agora. Tente de novo em instantes.')})};
+document.querySelectorAll('.ver').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,m=i.type==='password';i.type=m?'text':'password';b.textContent=m?'Ocultar':'Mostrar';b.setAttribute('aria-pressed',m)});
 $('reenviar').onclick=()=>pedir('pCodigo');
 $('trocar').onclick=()=>tela('pEmail','email');
 let indo=false;
@@ -167,13 +209,13 @@ function entrar(){
  if(c.length!==6){erro('pCodigo','O código tem 6 números.');return}
  indo=true;ocupado('pCodigo','Entrando…');
  post({acao:'entrar',email,codigo:c}).then(r=>{indo=false;ocupado('pCodigo');
-  if(r&&r.ok&&r.cliente){try{localStorage.setItem(CHAVE,JSON.stringify(r.cliente));if(r.token)localStorage.setItem('kl_sessao',r.token);else localStorage.removeItem('kl_sessao')}catch(e){}mostra(r.cliente,true);return}
+  if(r&&r.ok&&r.cliente){dentro(r,true);return}
   erro('pCodigo',r&&r.erro==='expirou'?'O código expirou. Peça outro.':r&&r.erro==='limite'?'Muitas tentativas. Espere alguns minutos e tente de novo.':'Código incorreto. Confira e tente de novo.');$('codigo').focus();
  }).catch(()=>{indo=false;ocupado('pCodigo');erro('pCodigo','Não conseguimos entrar agora. Tente de novo em instantes.')});
 }
 $('pCodigo').onsubmit=e=>{e.preventDefault();entrar()};
 $('codigo').addEventListener('input',()=>{if($('codigo').value.replace(/\D/g,'').length===6)entrar()});
-$('sair').onclick=()=>{try{localStorage.removeItem(CHAVE);localStorage.removeItem('kl_sessao')}catch(e){}$('email').value='';tela('pEmail','email')};
+$('sair').onclick=()=>{try{localStorage.removeItem(CHAVE);KLCompras.sair()}catch(e){}$('mudaSenha').hidden=true;$('email').value='';tela('pEmail','email')};
 $('zap').href='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Quero atualizar meus dados.');
 let salvo=null;try{salvo=JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){}
 Historico.previa?mostra(Historico.cliente):salvo&&salvo.email?mostra(salvo):tela('pEmail');
