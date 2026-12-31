@@ -29,6 +29,7 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 @media (min-width:701px){.slide.so-cel{display:none!important}}
 @keyframes entra{from{opacity:.25}to{opacity:1}}
 .slide img{width:100%;height:auto;display:block}
+.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s}.slide video.on{opacity:1}
 @media (max-width:700px){.slide.fig::after{writing-mode:horizontal-tb;transform:none;right:8px;bottom:5px}}
 .pontos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
 .pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.65);box-shadow:0 0 0 1px rgba(35,42,23,.25);cursor:pointer}
@@ -191,7 +192,7 @@ footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255
 <section class="capa" aria-label="Destaques">
   <div class="slides" id="slides">
     <!-- Para adicionar um banner: copie um <a class="slide"> e troque as imagens (computador 2400×1000 · celular 1080×1350). -->
-    <a class="slide ativo fig" href="pedido/" aria-label="O que você quer para 2027? Escolha a kokedama que combina com o seu desejo: orquídea branca para paz, espadinha para proteção, antúrio para amor e kalanchoe amarela para riqueza.">
+    <a class="slide ativo fig" data-video="assets/banner-ano-novo.mp4?v=1" data-video-cel="assets/banner-ano-novo-celular.mp4?v=1" href="pedido/" aria-label="O que você quer para 2027? Escolha a kokedama que combina com o seu desejo: orquídea branca para paz, espadinha para proteção, antúrio para amor e kalanchoe amarela para riqueza.">
       <picture>
         <source media="(max-width:700px)" srcset="assets/banner-ano-novo-celular.jpg?v=7" width="1080" height="1350">
         <img src="assets/banner-ano-novo.jpg?v=6" srcset="assets/banner-ano-novo-1200.jpg?v=6 1200w, assets/banner-ano-novo.jpg?v=6 1920w" sizes="100vw" width="1920" height="819" alt="O que você quer para 2027? Escolha a kokedama que combina com o seu desejo: orquídea branca para paz, espadinha para proteção, antúrio para amor e kalanchoe amarela para riqueza.">
@@ -348,6 +349,18 @@ fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||
   S.forEach((_,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Banner '+(n+1));b.onclick=()=>{vai(n);re()};P.appendChild(b)});marca();re()}
  monta(); mq.addEventListener('change',monta);
  let x0=null;sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});sl.addEventListener('touchend',e=>{if(x0==null||S.length<2)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){vai(i+(dx<0?1:-1));re()}x0=null});
+})();
+/* banner animado: a imagem aparece primeiro e o vídeo (sem som, em loop) entra por cima quando estiver pronto.
+   Fica só a imagem para quem pediu menos movimento ou economia de dados. Para tirar a animação, apague data-video e data-video-cel do slide. */
+(function(){
+ const c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))return;
+ const mq=matchMedia('(max-width:700px)');
+ function poe(){document.querySelectorAll('.slide[data-video]').forEach(a=>{const o=a.querySelector('video');if(o)o.remove();
+  const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=true;
+  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src=mq.matches?a.dataset.videoCel:a.dataset.video;a.appendChild(v);
+  const p=v.play();if(p)p.catch(()=>v.remove());
+  if('IntersectionObserver'in window)new IntersectionObserver(e=>{if(!v.isConnected)return;e[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(a)})}
+ if(document.readyState==='complete')poe();else addEventListener('load',poe);mq.addEventListener('change',poe);
 })();
 </script>
 </body></html>
