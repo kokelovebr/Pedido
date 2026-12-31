@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><base href="../"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokelove · Teste do banner</title>
+<meta name="description" content="Kokedamas feitas à mão no Rio de Janeiro para presentear quem você ama. Entregamos no Rio e Grande Rio. Your piece of Love & Nature.">
+<meta property="og:title" content="Kokelove · Your piece of Love & Nature.">
+<meta property="og:description" content="Kokedamas feitas à mão para presentear. Rio e Grande Rio.">
+<meta property="og:image" content="https://kokelovebrasil.com.br/assets/og-ano-novo.jpg">
+<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="stylesheet" href="assets/base.css?v=9">
+<style>
+html{scroll-padding-top:66px;scroll-behavior:smooth}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,238,221,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
+.top .w{display:flex;align-items:center;gap:18px;height:66px}
+.top img{height:30px;width:auto}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{font-size:14px;font-weight:600;color:var(--s);text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:#fff;color:var(--v)}
+.top .btn{padding:11px 18px;font-size:14px}
+.top .btn{white-space:nowrap}
+@media (max-width:1140px){.top nav{display:none}.top .entrar{margin-left:auto}}
+@media (max-width:420px){.top .w{gap:10px}.top .btn{padding:10px 14px}}
+/* capa (banners) */
+.capa{position:relative;background:#efe6d3;padding:0}
+.slides{position:relative;overflow:hidden}
+.slide{display:none}
+.slide.ativo{display:block;animation:entra .7s ease}
+@media (min-width:701px){.slide.so-cel{display:none!important}}
+@keyframes entra{from{opacity:.25}to{opacity:1}}
+.slide img{width:100%;height:auto;display:block}
+.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s}.slide video.on{opacity:1}
+@media (max-width:700px){.slide.fig::after{writing-mode:horizontal-tb;transform:none;right:8px;bottom:5px}}
+.pontos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.pontos button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.65);box-shadow:0 0 0 1px rgba(35,42,23,.25);cursor:pointer}
+.pontos button[aria-current="true"]{background:var(--v);width:22px;border-radius:99px}
+.capa-acoes{padding:22px 0 8px}
+.capa-acoes .w{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.capa-acoes p{font-size:15px;color:var(--s);line-height:1.5;max-width:60ch}
+.capa-acoes .hand{font-size:24px;color:var(--v);margin-right:6px}
+.capa-acoes .acoes{margin-top:0}
+@media (max-width:700px){.capa-acoes .w{flex-direction:column;align-items:stretch;text-align:center}.capa-acoes .acoes{justify-content:center}
+ .capa-acoes{background:var(--v2);padding:22px 0 30px;margin-top:-1px}
+ .capa-acoes p{color:rgba(246,238,221,.82)}
+ .capa-acoes .hand{color:#F6EEDD;display:block;margin:0 0 4px;font-size:28px}
+ .capa-acoes .btn{background:#F6EEDD;color:var(--v2)}
+ .capa-acoes .btn.claro{background:transparent;color:#F6EEDD;box-shadow:inset 0 0 0 1.5px rgba(246,238,221,.6)}
+ .pontos{bottom:16px}}
+/* hero */
+.hero{padding:56px 0 64px}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--v)}
+.hero h1{font-family:Caveat;font-weight:700;font-size:clamp(46px,6.4vw,76px);line-height:.95;color:var(--v);margin:14px 0 0}
+.hero .lead{font-size:17px;line-height:1.6;color:var(--t);margin:18px 0 0;max-width:46ch}
+.hero .en{font-size:14px;color:var(--s);font-style:italic;margin-top:8px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero .foto{position:relative}
+.hero .foto img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;box-shadow:0 30px 60px -34px rgba(35,42,23,.55)}
+.hero .tag{position:absolute;left:-6px;bottom:8%;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 14px 30px -18px rgba(35,42,23,.5);font-family:Caveat;font-weight:700;font-size:24px;color:var(--v);line-height:1;transform:rotate(-3deg)}
+@media (max-width:820px){.hero{padding:28px 0 44px}.hero .w{grid-template-columns:1fr;gap:26px}.hero .foto{max-width:340px;margin:0 auto;order:-1;width:100%}}
+/* blocos */
+section{padding:64px 0}
+.sec-h{max-width:640px}
+.sec-h h2{font-family:Caveat;font-weight:700;font-size:clamp(38px,5vw,52px);line-height:1;color:var(--v);margin-top:10px}
+.sec-h p{font-size:16px;line-height:1.6;color:var(--s);margin-top:12px}
+.branco{background:rgba(255,255,255,.72)}
+/* essência */
+.ess{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.ess blockquote{font-family:Caveat;font-weight:700;font-size:clamp(30px,3.6vw,40px);line-height:1.1;color:var(--v)}
+.ess blockquote small{display:block;font-family:Quicksand;font-weight:500;font-size:14px;font-style:italic;color:var(--s);margin-top:12px;line-height:1.5}
+.ess p{font-size:16px;line-height:1.7;margin-top:14px}
+.ess blockquote{margin-bottom:22px}
+.ess-foto{width:100%;height:auto;border-radius:24px;box-shadow:0 26px 50px -34px rgba(35,42,23,.55)}
+.ess-sig{display:block;width:30px;height:auto;margin:6px auto 22px;opacity:.9}
+@media (max-width:820px){.ess{grid-template-columns:1fr;gap:20px}}
+/* produtos */
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+@media (max-width:1040px){.grade{grid-template-columns:repeat(3,1fr)}}
+.prod{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--l);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.prod:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(35,42,23,.45)}
+.prod img{width:100%;height:auto;flex:none;aspect-ratio:760/432;object-fit:cover;background:var(--l)}
+.prod .b{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.prod h3{font-family:Caveat;font-weight:700;font-size:30px;line-height:1;color:var(--v)}
+.prod .d{font-size:13.5px;color:var(--s);margin-top:6px;line-height:1.45;flex:1}
+.prod .pr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.prod .pr span{font-size:13px;color:var(--s)}.prod .pr s{margin-right:6px}.prod .pr b{font-size:17px;color:var(--v)}
+.prod .pr i{font-style:normal;font-size:13px;font-weight:700;color:var(--v);border:1.5px solid var(--l);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.prod:hover .pr i{background:var(--v);color:var(--c);border-color:var(--v)}
+.consulta{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;background:var(--c);border:1.5px dashed var(--k);box-shadow:none}
+.consulta h3{font-size:30px}.consulta p{font-size:14px;color:var(--s);margin-top:8px;line-height:1.5}
+.consulta .pr{justify-content:center}
+@media (max-width:900px){.grade{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grade{grid-template-columns:1fr}}
+.ilu{font-size:12px;color:var(--s);margin-top:14px}
+.tabela-link{display:block;margin-top:22px;background:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;color:inherit;box-shadow:0 1px 0 var(--l);max-width:560px;transition:box-shadow .2s}
+.tabela-link:hover{box-shadow:0 0 0 2px var(--v)}
+.tabela-link .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c);display:grid;place-items:center;color:var(--v)}
+.tabela-link b{display:block;color:var(--v);font-size:15px}
+.tabela-link small{display:block;color:var(--s);font-size:13px;margin-top:2px;line-height:1.4}
+.tabela-link .seta{margin-left:auto;flex:none;color:var(--v)}
+.tabela-link summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.tabela-link summary::-webkit-details-marker{display:none}.tabela-link .seta{transition:transform .25s}.tabela-link[open] .seta{transform:rotate(180deg)}.tabela-link[open]{max-width:780px}.tab-img{margin-top:14px;border-top:1px solid var(--l);padding-top:14px;text-align:center}.tab-img img{width:100%;height:auto;border-radius:12px}.tab-img a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--v)}
+/* onde a kokelove mora */
+.moradas[hidden]{display:none}
+.mor-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mor-grade{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:18px;margin-top:30px;list-style:none}
+.mor-grade li{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--l)}
+.mor-grade img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--l)}
+.mor-grade .leg{padding:12px 16px 14px}
+.mor-grade b{display:block;font-family:Caveat;font-weight:700;font-size:26px;line-height:1;color:var(--v)}
+.mor-grade small{display:block;font-size:13px;color:var(--s);margin-top:6px;line-height:1.45;white-space:pre-line}
+.mor-envie{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-top:22px;background:var(--c);border:1.5px dashed var(--k);border-radius:20px;padding:16px 20px}
+.mor-envie p{font-size:14.5px;color:var(--s);line-height:1.5}
+.mor-envie p b{color:var(--v)}
+.mor-envie .btn{padding:11px 18px;font-size:14px}
+@media (max-width:900px){.mor-grade{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.mor-grade{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:14px;margin:26px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+ .mor-grade::-webkit-scrollbar{display:none}
+ .mor-grade li{flex:0 0 72%;scroll-snap-align:start}
+ .mor-envie{flex-direction:column;align-items:stretch;text-align:center}}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;background:#fff;border-radius:20px;padding:20px 18px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--v);color:var(--c);font-weight:700;margin-bottom:12px}
+.passos b{display:block;font-size:16px;color:var(--v)}
+.passos span{display:block;font-size:14px;color:var(--s);margin-top:6px;line-height:1.5}
+@media (max-width:900px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.passos{grid-template-columns:1fr}}
+/* presente */
+.pres{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.pres img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.pres ul{list-style:none;margin-top:18px}
+.pres li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--l);font-size:15px;line-height:1.5}
+.pres li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--k);transform:translateY(-1px)}
+@media (max-width:820px){.pres{grid-template-columns:1fr}}
+/* cuidados */
+.cuid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.cuid article{background:#fff;border-radius:20px;padding:22px 20px}
+.cuid .pic{width:58px;height:58px;border-radius:50%;background:var(--c);display:grid;place-items:center;margin-bottom:14px}
+.cuid .pic svg{width:34px;height:34px}
+.cuid h3{font-family:Caveat;font-weight:700;font-size:30px;line-height:1;color:var(--v)}
+.cuid p{font-size:14.5px;color:var(--s);line-height:1.6;margin-top:10px}
+@media (max-width:820px){.cuid{grid-template-columns:1fr}}
+/* faixa insta */
+.faixa{background:var(--v2);color:var(--c);border-radius:28px;padding:40px clamp(22px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.faixa h2{font-family:Caveat;font-weight:700;font-size:clamp(36px,4.6vw,48px);line-height:1}
+.faixa p{font-size:15px;opacity:.85;margin-top:8px;max-width:44ch;line-height:1.55}
+.faixa .btn{background:var(--c);color:var(--v2)}
+.faixa .ig{display:flex;align-items:center;gap:22px}
+.faixa .ig svg{width:64px;height:64px;flex:none}
+@media (max-width:560px){.faixa .ig{gap:16px}.faixa .ig svg{width:48px;height:48px}}
+.faixa .btn:hover{background:#fff}
+/* rodapé */
+footer{padding:48px 0 90px;border-top:1px solid var(--l);background:rgba(255,255,255,.6)}
+.rod{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font-size:14px;color:var(--s);line-height:1.7}
+.rod img{height:34px;width:auto}
+.rod .sig{font-family:Caveat;font-weight:700;font-size:24px;color:var(--v);margin-top:10px}
+.rod h4{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--v);margin-bottom:8px}
+.rod a{text-decoration:none}.rod a:hover{color:var(--v);text-decoration:underline}
+.cores-mini{display:flex;align-items:center;gap:7px;margin-top:10px}
+.cores-mini button{width:18px;height:18px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(35,42,23,.2)}
+.cores-mini button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--v)}
+.cores-mini span{font-size:12.5px;color:var(--s);margin-left:3px}
+.copy{font-size:12px;color:var(--s);margin-top:30px}
+@media (max-width:720px){.rod{grid-template-columns:1fr}}
+.rod-qs{margin-top:6px}.rod-qs a{font-weight:700;color:var(--v);text-decoration:none;border-bottom:2px solid var(--lima,#C8DA4A);padding-bottom:1px}
+/* entrar / minha conta */
+.top .entrar{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--v);text-decoration:none;min-height:44px;white-space:nowrap}
+.top .entrar:hover{text-decoration:underline;text-underline-offset:3px}
+.top .entrar svg{flex:none}.top .entrar span{max-width:72px;overflow:hidden;text-overflow:ellipsis}
+/* o coração depois do "Fazer pedido" abre o painel da equipe */
+.top .coracao{display:grid;place-items:center;width:34px;height:44px;flex:none;margin:0 -6px 0 -4px}.top .coracao img{width:22px;height:auto;opacity:.42;transition:opacity .2s}.top .coracao:hover img{opacity:.75}
+@media (min-width:1141px){.top .w{gap:14px}.top nav{gap:0}.top nav a{padding:8px 9px;font-size:13.5px}}
+@media (max-width:480px){.top .w{padding:0 10px 0 16px;gap:8px}.top>.w>a:first-child img{height:26px}.top .coracao{margin:0}
+}
+@media (max-width:379px){.top .w{padding:0 8px 0 14px}.top .entrar:not(.on) span{display:none}.top .entrar{min-width:40px;justify-content:center}.top .entrar.on{font-size:13px}.top .entrar.on span{max-width:54px}}
+/* conectado: em telas estreitas, o nome ocupa o lugar do ícone */
+@media (max-width:409px){.top .entrar.on svg{display:none}}
+@media (max-width:339px){.top .entrar.on svg{display:block}.top .entrar.on span{display:none}.top .w{gap:4px;padding:0 6px 0 12px}.top>.w>a:first-child img{height:24px}.top .btn{padding:10px 11px;font-size:13px}.top .coracao{width:30px}}
+</style>
+<style>@media (max-width:700px){.slide.fig.nota-lado::after{writing-mode:vertical-rl;transform:rotate(180deg);right:5px;bottom:10px}}</style></head><body>
+
+<header class="top"><div class="w">
+  <a href="./" aria-label="Kokelove — início"><img src="assets/logo.png" alt="kokelove" width="126" height="30"></a>
+  <nav aria-label="Seções"><a href="teste-banner/#kokedamas">Kokedamas</a><a href="teste-banner/#moradas">Quem recebeu</a><a href="teste-banner/#como">Como funciona</a><a href="cuidados/">Cuidados</a><a href="siga/">Instagram</a></nav>
+  <a class="entrar" id="entrar" href="conta/"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Entrar</span></a>
+  <a class="btn" href="pedido/">Fazer pedido</a>
+  <a class="coracao" href="painel/" rel="nofollow" aria-label="Equipe Kokelove"><img src="assets/coracao.png" alt="" width="24" height="24"></a>
+</div></header>
+<script>try{const c=JSON.parse(localStorage.getItem("kl_cliente")||"null");if(c&&c.email){const a=document.getElementById("entrar"),n=String(c.nome||"").trim().split(/\s+/)[0];a.querySelector("span").textContent=n?(n===n.toUpperCase()?n[0]+n.slice(1).toLowerCase():n):"Minha conta";a.classList.add("on");a.setAttribute("aria-label","Minha conta")}else document.getElementById("entrar").setAttribute("aria-label","Entrar na minha conta")}catch(e){}</script>
+
+<main>
+<section class="capa" aria-label="Destaques">
+  <div class="slides" id="slides">
+    <!-- Para adicionar um banner: copie um <a class="slide"> e troque as imagens (computador 2400×1000 · celular 1080×1350). -->
+    <a class="slide ativo fig nota-lado" data-video="assets/banner-comeco-ano.mp4?v=1" data-video-cel="assets/banner-comeco-ano-celular.mp4?v=1" href="teste-banner/#kokedamas" aria-label="Deixe novas ideias florescerem. Encontre a sua kokedama.">
+      <picture>
+        <source media="(max-width:700px)" srcset="assets/banner-comeco-ano-celular.jpg?v=1" width="1080" height="1350">
+        <img src="assets/banner-comeco-ano.jpg?v=1" srcset="assets/banner-comeco-ano-1200.jpg?v=1 1200w, assets/banner-comeco-ano.jpg?v=1 1920w" sizes="100vw" width="1920" height="800" alt="Deixe novas ideias florescerem. Encontre a sua kokedama.">
+      </picture>
+    </a>
+  </div>
+  <div class="pontos" id="pontos"></div>
+</section>
+<div class="capa-acoes"><div class="w">
+  <p><span class="hand">Your piece of Love &amp; Nature.</span> Kokedamas feitas à mão no Rio de Janeiro, entregues no Rio e Grande Rio.</p>
+  <div class="acoes"><a class="btn" href="pedido/">Fazer meu pedido</a><a class="btn claro" href="teste-banner/#kokedamas">Ver as kokedamas</a></div>
+</div></div>
+
+<section class="branco" id="sobre"><div class="w ess">
+  <div class="fig ess-fig"><img class="ess-foto" src="assets/maos-que-nutrem.jpg" width="1122" height="960" loading="lazy" alt="Mãos segurando uma muda com terra e raízes"></div>
+  <div>
+    <blockquote>A Kokelove não é só sobre kokedamas.<small>It's not just about kokedamas. It's about the meeting between nature and us.</small></blockquote>
+    <img class="ess-sig" src="assets/coracao.png" width="77" height="113" alt="">
+    <p>É sobre parar um instante para apreciar a natureza. Usamos a arte japonesa da kokedama para criar esse encontro entre a planta e a gente, e para encher de significado o momento de presentear.</p>
+    <p>Por isso cada peça é feita sem pressa, uma de cada vez, e vai embalada para presente. Quem recebe ganha uma planta viva e um gesto de carinho.</p>
+  </div>
+</div></section>
+
+<section id="kokedamas"><div class="w">
+  <div class="sec-h"><div class="eyebrow">Nossa linha</div><h2>Escolha a sua kokedama</h2><p>Toque em uma delas para fazer o pedido. Também fazemos com outras plantas, sob consulta.</p></div>
+  <details class="tabela-link" id="tabela">
+    <summary><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg></span>
+    <span><b>Tabela de preços e cuidados</b><small>Água, luz, flor, cuidado e pets de cada kokedama</small></span>
+    <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="tab-img"><img src="assets/tabela-kokedamas.jpg?v=3" width="2284" height="3230" loading="lazy" alt="Tabela Nossas kokedamas, página 1: Espadinha, Kalanchoe, Antúrio, Bico-de-papagaio, Tuia e Bromélia, com água, luz, flor, cuidado, pets e preço."><a href="assets/tabela-kokedamas.jpg?v=3" target="_blank" rel="noopener">Abrir em tela cheia</a></div>
+    <div class="tab-img"><img src="assets/tabela-kokedamas-2.jpg?v=3" width="2284" height="3230" loading="lazy" alt="Tabela Nossas kokedamas, página 2: Orquídea, Zamioculca, Jiboia Limão, Jiboia Enjoy Mini e Filodendro Birkin, com água, luz, flor, cuidado, pets e preço."><a href="assets/tabela-kokedamas-2.jpg?v=3" target="_blank" rel="noopener">Abrir em tela cheia</a></div>
+  </details>
+  <div class="grade" id="grade"></div>
+  <p class="ilu">Imagens meramente ilustrativas. Cada kokedama é única, porque é feita à mão.</p>
+</div></section>
+
+<section class="moradas" id="moradas" hidden><div class="w">
+  <div class="mor-topo">
+    <div class="sec-h"><div class="eyebrow">Quem já recebeu</div><h2>Onde a Kokelove mora</h2><p>Cada kokedama vai morar numa casa diferente. Estas são algumas delas, nas fotos de quem recebeu.</p></div>
+    <a class="btn claro" href="siga/">Ver mais no Instagram</a>
+  </div>
+  <ul class="mor-grade" id="morGrade"></ul>
+  <div class="mor-envie"><p><b>Recebeu a sua?</b> Manda pelo WhatsApp uma foto de onde ela foi morar. A gente escolhe algumas para mostrar aqui.</p><a class="btn" id="morZap" href="teste-banner/#" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
+</div></section>
+
+<section class="branco" id="como"><div class="w">
+  <div class="sec-h"><div class="eyebrow">Como funciona</div><h2>Do pedido à entrega</h2></div>
+  <ol class="passos">
+    <li><b>Escolha e peça pelo site</b><span>Monte seu pedido e escolha a data de entrega. Quem já comprou entra só com o e-mail.</span></li>
+    <li><b>Confirmação no WhatsApp</b><span>A gente responde com o valor do frete e os dados para o pagamento.</span></li>
+    <li><b>Feita à mão para você</b><span>Sua kokedama é modelada com calma. Por isso pedimos no mínimo 1 semana de antecedência.</span></li>
+    <li><b>Entrega no Rio e Grande Rio</b><span>Chega embalada para presente, no endereço e na data combinados.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="w pres">
+  <div class="fig esc"><img src="assets/fotos/orquidea.jpg?v=5" alt="Kokedama de orquídea" width="760" height="432" loading="lazy"></div>
+  <div>
+    <div class="eyebrow">Pronta para presentear</div>
+    <div class="sec-h"><h2>Embalada com o mesmo cuidado</h2></div>
+    <ul>
+      <li>Papel de seda com o coração da Kokelove</li>
+      <li>Laço de cetim e tag "De / Para" para a sua dedicatória</li>
+      <li>Sacola kraft para levar e entregar</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="branco" id="cuidados"><div class="w">
+  <div class="sec-h"><div class="eyebrow">Cuidados</div><h2>Fácil de cuidar</h2><p>Kokedama gosta de atenção simples. E cada planta tem o seu jeito: escolha a sua e veja o guia completo.</p><a class="btn" style="margin-top:18px" href="cuidados/">Ver os cuidados da minha planta</a></div>
+  <div class="cuid">
+    <article><div class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.2 4.2-6 7.7-6 11.2a6 6 0 0 0 12 0c0-3.5-2.8-7-6-11.2z" fill="#35461F"/></svg></div><h3>Água</h3><p>Quando a bola de musgo estiver leve, mergulhe em água por cerca de 10 minutos, escorra bem e devolva ao lugar. No calor, a sede aumenta.</p></article>
+    <article><div class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#35461F" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></div><h3>Luz</h3><p>Lugar claro, mas sem sol forte direto o dia todo. Perto de uma janela costuma ser perfeito.</p></article>
+    <article><div class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="#35461F"/><path d="M5 19L14 10" stroke="#FBF6EC" stroke-width="1.3" stroke-linecap="round"/></svg></div><h3>Lugar</h3><p>Longe do vento do ar-condicionado. Borrifar água nas folhas de vez em quando ajuda nos dias secos.</p></article>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="faixa">
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg><div><h2>Siga a Kokelove</h2><p>Novidades, bastidores da produção e ideias de presente. Acompanhe a gente no Instagram.</p></div></div>
+    <a class="btn" href="siga/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Seguir no Instagram</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="rod">
+    <div><img src="assets/logo.png" alt="kokelove" width="143" height="34"><div class="sig">Your piece of Love &amp; Nature.</div><p>Kokedamas feitas à mão no Rio de Janeiro.</p></div>
+    <div><h4>Fale com a gente</h4>
+      <a id="rodZap" href="teste-banner/#" target="_blank" rel="noopener">WhatsApp (21) 97437-3020</a><br>
+      <a href="mailto:kokelove.br@gmail.com">kokelove.br@gmail.com</a><br>
+      <a href="cuidados/">Cuidados para a sua kokedama</a><br>
+      <a href="siga/">Instagram</a></div>
+    <div><h4>Entregas</h4>Rio de Janeiro e Grande Rio.<br>Frete combinado no WhatsApp.<br>Pedidos com no mínimo 1 semana.</div>
+  </div>
+  <p class="copy">© <span id="ano">2026</span> Kokelove</p>
+</div></footer>
+
+<a class="zapfix" id="zapfix" href="teste-banner/#" target="_blank" rel="noopener" aria-label="Fale com a Kokelove no WhatsApp"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script src="assets/config.js?v=3"></script>
+<script src="assets/produtos.js?v=13"></script>
+<script src="assets/kit.js?v=2"></script>
+<script src="assets/carrinho.js?v=4"></script>
+<script src="assets/moradas.js?v=6"></script>
+<script>
+const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
+const zapUrl='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Vim pelo site.');
+document.getElementById('zapfix').href=zapUrl; document.getElementById('rodZap').href=zapUrl;
+document.getElementById('ano').textContent=new Date().getFullYear();
+const P=KL_PRODUTOS.map(p=>Object.assign({},p)); const G=document.getElementById('grade');
+function desenha(){G.innerHTML='';
+ P.forEach(p=>{const a=document.createElement('a');a.className='prod';a.href='pedido/?p='+encodeURIComponent(p.nome);
+  a.innerHTML='<div class="fig"><img width="760" height="432" alt=""></div><div class="b"><h3></h3><div class="d"></div><div class="pr"><span></span><i>Pedir</i></div></div>';
+  a.querySelector('img').src='assets/fotos/'+p.foto; if(p.novo){const s=document.createElement('span');s.className='novo';s.textContent='Novidade';a.querySelector('.fig').appendChild(s)} if(/^(orquidea|anturio|bico-de-papagaio|zamioculca|jiboia|filodendro)/.test(p.foto))a.querySelector('.fig').classList.add('esc'); a.querySelector('img').alt='Kokedama de '+p.nome;
+  a.querySelector('h3').textContent=p.nome; a.querySelector('.d').textContent=p.desc;
+  if(p.cores&&p.cores.length){const cm=document.createElement('div');cm.className='cores-mini';
+   p.cores.forEach(cor=>{const b=document.createElement('button');b.type='button';b.title=cor.nome;b.setAttribute('aria-label','Ver '+p.nome+' '+cor.nome.toLowerCase());b.style.background=cor.hex;
+    b.onclick=e=>{e.preventDefault();e.stopPropagation();a.querySelector('img').src='assets/fotos/'+cor.foto;a.href='pedido/?p='+encodeURIComponent(p.nome)+'&cor='+encodeURIComponent(cor.nome);cm.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};cm.appendChild(b)});
+   cm.firstChild.classList.add('on');const t=document.createElement('span');t.textContent=p.cores.length+' cores';cm.appendChild(t);a.querySelector('.d').after(cm)}
+  a.querySelector('.pr span').innerHTML=(p.promo?'<s>'+R(p.preco)+'</s>':'')+'<b>'+R(p.atual)+'</b>';
+  if(window.Sacola&&Sacola.ativo){a.querySelector('.pr i').textContent='Adicionar';a.onclick=e=>{e.preventDefault();Sacola.add({tipo:'p',nome:p.nome,preco:p.atual})}}
+  G.appendChild(a)});
+ const c=document.createElement('a');c.className='prod consulta';c.href=zapUrl;c.target='_blank';c.rel='noopener';
+ c.innerHTML='<h3>Outra planta?</h3><p>Samambaia, jabuticabeira, costela-de-adão… Fazemos kokedamas com outras plantas, sob consulta.</p><div class="pr"><i>Consultar no WhatsApp</i></div>';
+ G.appendChild(c)}
+if(window.Sacola&&Sacola.ativo)G.classList.add('com-sacola');
+desenha();
+fetch(KL.api+'?dados=1',{credentials:'omit'}).then(r=>r.json()).then(n=>{if(!n||!n.lista)return;
+ n.lista.forEach(x=>{const p=P.find(y=>y.nome===x.nome);if(p)Object.assign(p,{desc:x.desc,preco:x.preco,atual:x.atual,promo:x.promo})});KL.semPromo(P);desenha()}).catch(()=>{});
+
+/* onde a kokelove mora: só aparece quando houver fotos em assets/moradas.js */
+(()=>{const L=window.KL_MORADAS||[], s=document.getElementById('moradas'); if(!L.length)return;
+ const g=document.getElementById('morGrade');
+ L.forEach(m=>{const li=document.createElement('li');
+  li.innerHTML='<img loading="lazy" width="1080" height="1080"><div class="leg"><b></b><small></small></div>';
+  li.querySelector('img').src='assets/moradas/'+m.foto;
+  li.querySelector('img').alt='Kokedama Kokelove: '+m.planta+(m.quem?' na casa de '+m.quem:'')+(m.onde?', em '+m.onde:'');
+  li.querySelector('b').textContent=m.planta;
+  const sub=[m.quem,m.onde].filter(Boolean).join('\n'); if(sub)li.querySelector('small').textContent=sub; else li.querySelector('small').remove();
+  g.appendChild(li)});
+ if(L.length<=5)g.style.setProperty('--n',L.length); else if(L.length%4&&L.length%3===0)g.style.setProperty('--n',3);
+ document.getElementById('morZap').href='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Quero mandar a foto de onde a minha kokedama foi morar.');
+ s.hidden=false})();
+
+/* banners da capa */
+(()=>{const todos=[...document.querySelectorAll('#slides .slide')], P=document.getElementById('pontos'), sl=document.getElementById('slides');
+ const mq=matchMedia('(max-width:700px)'); let S=[],i=0,t;
+ const marca=()=>{[...P.children].forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+ const vai=n=>{S[i].classList.remove('ativo');i=(n+S.length)%S.length;S[i].classList.add('ativo');marca()};
+ const re=()=>{clearInterval(t);if(S.length>1)t=setInterval(()=>vai(i+1),6000)};
+ function monta(){todos.forEach(s=>s.classList.remove('ativo'));S=todos.filter(s=>mq.matches||!s.classList.contains('so-cel'));i=0;S[0].classList.add('ativo');
+  P.innerHTML='';P.style.display=S.length>1?'':'none';
+  S.forEach((_,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Banner '+(n+1));b.onclick=()=>{vai(n);re()};P.appendChild(b)});marca();re()}
+ monta(); mq.addEventListener('change',monta);
+ let x0=null;sl.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});sl.addEventListener('touchend',e=>{if(x0==null||S.length<2)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){vai(i+(dx<0?1:-1));re()}x0=null});
+})();
+/* banner animado: a imagem aparece primeiro e o vídeo (sem som, em loop) entra por cima quando estiver pronto.
+   Fica só a imagem para quem pediu menos movimento ou economia de dados. Para tirar a animação, apague data-video e data-video-cel do slide. */
+(function(){
+ const c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))return;
+ const mq=matchMedia('(max-width:700px)');
+ function poe(){document.querySelectorAll('.slide[data-video]').forEach(a=>{const o=a.querySelector('video');if(o)o.remove();
+  const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=true;
+  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src=mq.matches?a.dataset.videoCel:a.dataset.video;a.appendChild(v);
+  const p=v.play();if(p)p.catch(()=>v.remove());
+  if('IntersectionObserver'in window)new IntersectionObserver(e=>{if(!v.isConnected)return;e[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(a)})}
+ if(document.readyState==='complete')poe();else addEventListener('load',poe);mq.addEventListener('change',poe);
+})();
+</script>
+</body></html>
