@@ -15,6 +15,8 @@
   return !end||/retirada|a combinar/i.test(end)?null:{end,bairro,cidade}}
  const txt=l=>[l.end,l.bairro,l.cidade].filter(Boolean).join(', ');
 
+ // guia de cuidados de cada planta (/cuidados/<planta>/)
+ const GUIA={'Espadinha':'espadinha','Kalanchoe':'kalanchoe','Antúrio':'anturio','Bico-de-papagaio':'bico-de-papagaio','Tuia':'tuia','Bromélia':'bromelia','Orquídea':'orquidea','Zamioculca':'zamioculca','Jiboia Limão':'jiboia-limao','Jiboia Enjoy Mini':'jiboia-enjoy-mini','Filodendro Birkin':'filodendro-birkin'};
  let cli=null, todos=[];
  function desenha(tudo){
   const b=$('pedidos');b.textContent='';
@@ -23,7 +25,7 @@
   (tudo?todos:todos.slice(0,3)).forEach(o=>{
    const c=el('article','pd'),t=el('div','pd-t'),e=el('div'),s=situacao(o);
    e.append(el('b','',dia(o.data)),'Pedido '+o.os);t.append(e,el('span','st '+s[1],s[0]));c.append(t);
-   const l=el('div','its');o.l=itens(o);o.l.forEach(x=>{const r=el('div','it'),d=el('div','',x.qtd+'× '+x.nome);if(x.cor)d.append(el('small','',x.cor));r.append(foto(x),d);l.append(r)});c.append(l);
+   const l=el('div','its');o.l=itens(o);o.l.forEach(x=>{const r=el('div','it'),d=el('div','',x.qtd+'× '+x.nome);if(x.cor)d.append(el('small','',x.cor));const g=GUIA[x.nome];if(g){const k=el('a','','Como cuidar');k.href='../cuidados/'+g+'/';k.style.cssText='display:inline-block;padding:6px 0;font-size:13.5px;font-weight:700;color:var(--v);text-underline-offset:3px';k.setAttribute('aria-label','Como cuidar: '+x.nome);if(!x.cor)d.append(document.createElement('br'));d.append(k)}r.append(foto(x),d);l.append(r)});c.append(l);
    if(o.total){const r=el('div','pd-r');r.append('Total',el('b','',R(o.total)));c.append(r)}
    const k=el('button','btn g','Comprar novamente');k.type='button';k.onclick=()=>abre(o,k);c.append(k);
    const a=el('a','lk aj','Ajuda com este pedido');a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+KL.zap+'?text='+encodeURIComponent('Oi, Kokelove! 🌿 Preciso de ajuda com o pedido '+o.os+'.');c.append(a);
